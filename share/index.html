@@ -102,7 +102,26 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:var(--hand);min-height:36px;text-align:start}
 .presets button:hover{border-color:var(--plum);color:var(--plum)}
 .go{margin-top:16px}.go .btn{min-height:52px}.go .btn:first-child{flex:1}
-.out>h2{font-size:26px;margin-bottom:14px}
+.out{scroll-margin-top:84px}@media(max-width:760px){.out{scroll-margin-top:112px}}
+.oh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:10px}.oh h2{font-size:26px}
+/* the pick, as the game shows it: same cards in the same order, face down until they are recognised, a crown on the winner */
+.rh{display:grid;grid-template-columns:repeat(var(--n),minmax(0,190px));justify-content:center;gap:12px;padding-top:34px}
+.rc{position:relative;min-height:216px;padding:14px 6px 0;border:3px solid var(--soft2);border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 var(--soft2)}
+.rc b{font:700 17px/1.25 "CookieRun","Pretendard Variable",sans-serif;word-break:keep-all}.rc small{font-size:13px;color:var(--mute)}
+.rc .tr{display:flex;justify-content:center;gap:2px;min-height:32px}
+.rc .rk{align-self:stretch;margin:auto -6px 0;padding:5px 0 6px;border-radius:0 0 14px 14px;background:var(--soft2);font:700 15px/20px "CookieRun","Pretendard Variable",sans-serif}
+.rc.win{border-color:var(--yel);box-shadow:0 6px 0 var(--ginger);transform:translateY(-10px)}.rc.win .rk{background:var(--yel);color:var(--yel-ink)}
+.rc .crown{position:absolute;top:-33px;left:50%;margin-left:-25px}
+.rc.back{background:var(--hdr);border-color:var(--yel);box-shadow:0 6px 0 var(--ginger);justify-content:center;padding:0;color:var(--yel);font:900 58px/1 "CookieRun"}
+.rw{margin:18px 0 0;font:700 21px/1.4 "CookieRun","Pretendard Variable",sans-serif;text-align:center;word-break:keep-all}
+.ro{list-style:none;margin:10px auto 0;padding:0;width:fit-content;max-width:100%;font-size:15px;color:var(--mute);display:grid;gap:4px}.ro b{color:var(--ink)}
+#res:not([hidden]){margin-bottom:20px}
+.fix{margin:0 0 20px}.fix summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;list-style:none}.fix summary::-webkit-details-marker{display:none}.fix summary.warn{color:var(--nerf);font-weight:700}
+@media(max-width:760px){.rh{gap:7px}.rc{min-height:176px;border-radius:14px;padding:8px 3px 0}.rc .spr.c,.rc .noimg{--s:78px!important}.rc .tr .spr{--s:26px!important}.rc .tr{gap:0;min-height:26px}.rc b{font-size:14px}.rc .rk{margin-inline:-3px;border-radius:0 0 10px 10px;font-size:14px}.rc.back{font-size:44px}.rw{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){
+.rc.back{animation:wait 1.3s ease-in-out infinite}.rc.back:nth-child(2){animation-delay:.14s}.rc.back:nth-child(3){animation-delay:.28s}@keyframes wait{30%{transform:translateY(-9px)}60%{transform:none}}
+.rc.flip{animation:flip .42s ease-out backwards}.rc.flip:nth-child(2){animation-delay:.1s}.rc.flip:nth-child(3){animation-delay:.2s}@keyframes flip{from{transform:perspective(700px) rotateY(90deg)}}
+.rc .crown.new{animation:crown .5s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes crown{from{transform:translateY(-46px) rotate(-18deg);opacity:0}}}
 .answer{white-space:pre-wrap;font-size:17px;line-height:1.75;max-width:68ch}
 .answer.empty{white-space:normal}
 .answer b{font-weight:700}.answer .mh{display:block;color:var(--plum);line-height:1.4;margin-bottom:6px;font-family:"CookieRun","Pretendard Variable",sans-serif;font-size:18px;margin-top:4px}
@@ -111,7 +130,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:54px;bottom:6px;border-inline-start:4px dotted var(--ginger)}
 .steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--buff);display:grid;place-items:center;font:900 21px "CookieRun"}
 .steps b{display:block;font-size:17px;margin-top:2px}.steps span{color:var(--mute);font-size:15px}
-.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.found[hidden]{display:none}.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:4px 0 12px}
 .found>p{grid-column:1/-1}
 .fc{border-radius:14px;padding:14px;background:var(--bg)}
 .fc h3{font-size:18px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
@@ -233,28 +252,31 @@ footer p{margin:0 0 4px}
     <div class="ask">
       <div class="panel">
         <div class="drop" id="drop" tabindex="0" role="button" aria-label="캡처 올리기">
-          <div id="dropTxt"><div class="up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><b>랜챌 화면 캡처 올리기</b><span class="hint">끌어 놓거나, 눌러서 고르거나, Ctrl+V로 붙여 넣어요. 최대 4장.</span></div>
+          <div id="dropTxt"><div class="up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><b>랜챌 화면 캡처 올리기</b><span class="hint">올리면 바로 셋 중 누구를 고를지 알려 드려요. 끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. 최대 4장.</span></div>
         </div>
         <input type="file" id="file" accept="image/*" multiple hidden>
         <datalist id="allNames"></datalist>
         <div class="row" style="margin-top:8px"><button class="btn alt" id="pasteImg">복사한 이미지 붙여넣기</button><button class="btn alt" id="clearImg" hidden>사진 지우기</button></div>
-        <label class="l" for="q">질문</label>
+        <label class="l" for="q">더 물어볼 것 <span class="hint" style="font-weight:400">안 적어도 돼요</span></label>
         <textarea id="q" rows="3" placeholder="예: 1주자 선택인데 셋 중 누구 고르는 게 좋아?"></textarea>
         <div class="row presets" id="presets"></div>
         <label class="l">비교할 쿠키 <span class="hint" style="font-weight:400">도감에서 쿠키를 눌러 추가해요</span></label>
         <div class="chips" id="picked"><span class="hint">아직 없어요</span></div>
-        <div class="row go"><button class="btn" id="go">물어보기</button><button class="btn alt" id="stop" hidden>멈추기</button></div>
-        <p class="hint" style="margin:12px 0 0">질문하기는 각자의 Claude 계정으로 작동해요. 로그인한 뒤 AI 사용을 허용해 주세요. 도감과 추천 쿠키는 그냥 볼 수 있어요.</p>
+        <div class="row go"><button class="btn" id="go">물어보기</button></div>
+        <p class="hint" style="margin:12px 0 0">캡처를 올리면 각자의 Claude 계정으로 바로 물어봐요. 로그인한 뒤 AI 사용을 허용해 주세요. 도감과 추천 쿠키는 그냥 볼 수 있어요.</p>
         <p class="status" id="askStatus"></p>
       </div>
       <div class="out" aria-live="polite">
-        <h2>답변</h2>
-        <div id="found" class="found" hidden></div>
-        <div class="row" id="redoRow" hidden style="margin:-4px 0 16px"><button class="btn alt" id="redo">고친 이름으로 다시 답하기</button></div>
+        <div class="oh"><h2>답변</h2><button class="btn alt" id="stop" hidden>멈추기</button></div>
+        <div id="res" hidden></div>
+        <details class="fix" id="fix" hidden><summary id="fixT">이름이 틀렸나요? 고치기</summary>
+          <div id="found" class="found"></div>
+          <button class="btn alt" id="redo">고친 이름으로 다시 답하기</button>
+        </details>
         <div class="answer empty" id="ans"><ol class="steps">
-          <li><div><b>캡처를 올려요</b><span>쿠키 선택 화면이나 덱 화면이면 돼요.</span></div></li>
-          <li><div><b>찾은 이름을 확인해요</b><span>사진 속 쿠키와 보물 이름이 여기 나와요. 틀리면 고칠 수 있어요.</span></div></li>
-          <li><div><b>추천을 받아요</b><span>도감과 시즌 정보를 함께 보고 누구를 고를지 알려줘요.</span></div></li>
+          <li><div><b>캡처를 올려요</b><span>올리면 바로 시작해요. 따로 누를 것은 없어요.</span></div></li>
+          <li><div><b>카드가 뒤집혀요</b><span>사진 속 쿠키와 보물을 찾아 카드로 보여줘요. 이름이 틀리면 고칠 수 있어요.</span></div></li>
+          <li><div><b>왕관을 확인해요</b><span>도감과 시즌 정보를 함께 보고 1순위에 왕관을 씌워요. 이유도 알려줘요.</span></div></li>
         </ol></div>
         <div class="row" style="margin-top:16px"><button class="btn alt" id="copy" hidden>답변 복사</button></div>
       </div>
@@ -478,25 +500,28 @@ $('presets').onclick=e=>{const b=e.target.closest('button');if(b){$('q').value=P
 function setImgs(list){imgs=list.slice(0,4);const d=$('drop');d.querySelectorAll('img').forEach(x=>{URL.revokeObjectURL(x.src);x.remove()});
   $('dropTxt').hidden=!!imgs.length;$('clearImg').hidden=!imgs.length;
   for(const f of imgs){const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='올린 캡처';d.appendChild(im)}}
+/* a capture is a question by itself: "which of the three?". Adding one more while Claude is answering starts over with all of them; after an answer, a new one replaces the old. */
+let busy=false,again=false,waiting=false;
+function addImgs(list,replace){if(!list.length)return;$('file').value='';setImgs(!replace&&(busy||waiting)?[...imgs,...list]:list);if(busy){again=true;ctrl.abort()}else run(true)}
 $('drop').onclick=()=>$('file').click();
 $('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
-$('file').onchange=()=>setImgs([...$('file').files]);
+$('file').onchange=()=>{addImgs([...$('file').files],true)};
 $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('on')};
 $('drop').ondragleave=()=>$('drop').classList.remove('on');
-$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('on');setImgs([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')))};
-addEventListener('paste',e=>{if($('v-ask').hidden)return;const cd=e.clipboardData;let f=[...(cd?.files||[])].filter(f=>f.type.startsWith('image/'));if(!f.length)f=[...(cd?.items||[])].filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);if(f.length){e.preventDefault();setImgs([...imgs,...f]);$('askStatus').textContent='이미지를 붙여 넣었어요.'}});
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('on');addImgs([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')),true)};
+addEventListener('paste',e=>{if($('v-ask').hidden)return;const cd=e.clipboardData;let f=[...(cd?.files||[])].filter(f=>f.type.startsWith('image/'));if(!f.length)f=[...(cd?.items||[])].filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);if(f.length){e.preventDefault();addImgs(f)}});
 $('pasteImg').onclick=async()=>{
   try{
     if(!navigator.clipboard?.read)throw 0;
     const out=[];for(const it of await navigator.clipboard.read()){const t=it.types.find(t=>t.startsWith('image/'));if(t){const b=await it.getType(t);out.push(new File([b],'paste.'+t.split('/')[1],{type:t}))}}
-    if(out.length){setImgs([...imgs,...out]);$('askStatus').textContent='이미지를 붙여 넣었어요.'}else $('askStatus').textContent='복사된 이미지가 없어요. 이미지를 복사한 뒤 다시 눌러 주세요.';
+    if(out.length)addImgs(out);else $('askStatus').textContent='복사된 이미지가 없어요. 이미지를 복사한 뒤 다시 눌러 주세요.';
   }catch{$('askStatus').textContent='이 화면에서는 버튼으로 붙여 넣을 수 없어요. 질문 칸을 누른 뒤 Ctrl+V(휴대폰은 길게 눌러 붙여넣기)를 해 주세요.'}
 };
-$('clearImg').onclick=()=>{$('file').value='';setImgs([])};
+$('clearImg').onclick=()=>{$('file').value='';again=false;ctrl?.abort();setImgs([])};
 
 function names(type){const g={};for(const r of D)if(type==='treasure'?r.treasure:r.cookie)(g[r.rarity]=g[r.rarity]||[]).push(r.name);return Object.entries(g).map(([k,v])=>`${k}: ${v.join(', ')}`).join('\n')}
 const byName=t=>D.find(r=>r.name===t)||D.find(r=>t&&(r.name.replace(/\s/g,'')===String(t).replace(/\s/g,'').replace(/(맛)?\s*쿠키$/,'')));
-let found=null,lastQ='';
+let found=null,lastQ='',verdict=null,shotsDone=null;
 
 /* sprite sheets as images, for candidate boards sent to Claude */
 const sheets={};
@@ -526,7 +551,7 @@ async function drawBoard(rows,crop,cropTitle){
     y+=S+lab+P}
   return await new Promise(ok=>cv.toBlob(ok,'image/png'));
 }
-const valid=(l,type)=>[...new Set((l||[]).map(n=>byName(n)).filter(r=>r&&(type==='treasure'?r.treasure:r.cookie)).map(r=>r.name))];
+const valid=(l,type)=>[...new Set([].concat(l||[]).map(n=>byName(n)).filter(r=>r&&(type==='treasure'?r.treasure:r.cookie)).map(r=>r.name))];
 /* captures: cut away black bars, so the game area keeps its full resolution */
 const loadImg=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
 async function trim(f){
@@ -714,8 +739,8 @@ JSON만 답해: {"cards":[{"label":"1번 카드","cookie":"이름 또는 null","
     return {label:c.label,pick:c.pick,bonus:c.bonus,buff:c.buff,cookie:ck||c.cookieC[0]||'',sure:!!ck&&k.sure!==false,alts:c.cookieC,trAlts:c.trC,treasures:uniqTr(c.trC,c.trC.map((l,j)=>valid([(k.treasures||[])[j]],'treasure')[0]||''))}})};
 }
 function renderFound(){
-  const f=$('found');if(!found||!found.cards.length){f.hidden=true;$('redoRow').hidden=true;return}
-  f.hidden=false;$('redoRow').hidden=false;
+  const f=$('found');if(!found||!found.cards.length){$('fix').hidden=true;return}
+  const un=found.cards.some(c=>!c.sure||!c.cookie);$('fix').hidden=false;$('fixT').className=un?'warn':'';$('fixT').textContent=un?'확실하지 않은 이름이 있어요. 확인하기':'이름이 틀렸나요? 고치기';
   f.innerHTML=`<p class="hint" style="margin:0">사진에서 찾은 것${found.screen?' · '+esc(found.screen):''}${found.reroll?' · 다시 뽑기 '+esc(found.reroll):''}. 쿠키나 보물이 틀리면 "틀렸어요, 다른 후보 보기"를 눌러 고르거나 이름을 고친 뒤 "고친 이름으로 다시 답하기"를 눌러 주세요.</p>`+found.cards.map((c,i)=>{const e=byName(c.cookie);
     return `<div class="fc"><h3>${esc(c.label)} ${c.pick?`<span class="hint">${esc(c.pick)}</span>`:''}</h3><div class="row">${e?face(e,48):''}<span>${!c.sure?'<span class="unsure">확실하지 않음</span>':''}</span></div>${c.buff?`<div class="fr"><span>버프</span><span style="color:var(--ink)">${esc(c.buff)}</span></div>`:''}
     <div class="fr"><span>쿠키</span><input list="allNames" data-c="${i}" data-f="cookie" value="${esc(c.cookie)}"></div>
@@ -723,12 +748,37 @@ function renderFound(){
     ${c.treasures.map((t,j)=>`<div class="fr"><span>보물 ${j+1}</span><input list="allNames" data-c="${i}" data-f="${j}" value="${esc(t)}"></div>${((c.trAlts||[])[j]||[]).length?`<button type="button" class="more" data-k="${i}-t${j}">${openAlts.has(i+'-t'+j)?'후보 닫기':'틀렸어요, 다른 후보 보기'}</button><div class="alts" aria-label="보물 ${j+1} 다른 후보"${openAlts.has(i+'-t'+j)?'':' hidden'}>${[...new Set([t,...c.trAlts[j]])].map(n=>byName(n)).filter(e=>e&&e.treasure).slice(0,6).map(e=>`<button type="button" class="alt${e.name===t?' on':''}" data-c="${i}" data-t="${j}" data-n="${esc(e.name)}" title="${esc(e.name)}">${face(e,40)}<small>${esc(e.name)}</small></button>`).join('')}</div>`:''}`).join('')}</div>`}).join('');
 }
 const openAlts=new Set();
-$('found').onclick=e=>{const m=e.target.closest('.more');if(m){const k=m.dataset.k;openAlts.has(k)?openAlts.delete(k):openAlts.add(k);renderFound();return}const b=e.target.closest('.alt');if(!b)return;openAlts.clear();const c=found.cards[b.dataset.c];if(b.dataset.t!==undefined)c.treasures[+b.dataset.t]=b.dataset.n;else{c.cookie=b.dataset.n;c.sure=true}renderFound();$('askStatus').textContent=(b.dataset.t!==undefined?'보물을':'쿠키를')+' 바꿨어요. "고친 이름으로 다시 답하기"를 누르면 이 이름으로 다시 답해요.'};
-$('found').oninput=e=>{const t=e.target;if(!t.dataset.f)return;const c=found.cards[t.dataset.c];if(t.dataset.f==='cookie'){c.cookie=t.value.trim();c.sure=true}else c.treasures[+t.dataset.f]=t.value.trim()};
+$('found').onclick=e=>{const m=e.target.closest('.more');if(m){const k=m.dataset.k;openAlts.has(k)?openAlts.delete(k):openAlts.add(k);renderFound();return}const b=e.target.closest('.alt');if(!b)return;openAlts.clear();const c=found.cards[b.dataset.c];if(b.dataset.t!==undefined)c.treasures[+b.dataset.t]=b.dataset.n;else{c.cookie=b.dataset.n;c.sure=true}verdict=null;renderFound();renderRes()};
+$('found').oninput=e=>{const t=e.target;if(!t.dataset.f)return;const c=found.cards[t.dataset.c];if(t.dataset.f==='cookie'){c.cookie=t.value.trim();c.sure=true}else c.treasures[+t.dataset.f]=t.value.trim();verdict=null;renderRes()};
 function kbFor(list){
   const want=new Set(list.filter(Boolean));
   const lines=D.filter(r=>want.has(r.name)||notes[r.id]?.change).map(r=>{const n=notes[r.id]||{};return `- ${r.type==='treasure'?'[보물] ':''}${r.name}(${r.rarity})${r.petName?' [펫: '+r.petName+(r.petName2?', '+r.petName2:'')+']':''}`+(n.ability?` | ${r.type==='treasure'?'효과':'능력'} 메모: ${n.ability}`:AB[r.id]?'':' | (메모 없음)')+(AB[r.id]?` | 도감 능력(${abDate} 기준): ${skillText(r)}`:'')+(tipOf(r)?` | 팁: ${tipOf(r)}`:'')+(n.change?` | 최근 ${n.change} ${n.changeDate||''}: ${n.changeNote||''}`:'')});
   return lines.join('\n')||'(없음)';
+}
+/* the cards being compared: from the capture, or the cookies picked in the dex when there is no capture */
+const resCards=()=>found?found.cards:picked.length>1&&picked.length<5?picked.map((id,i)=>({label:`${i+1}번`,cookie:byId[id].name,treasures:[],sure:true})):[];
+const CROWN='<svg class="crown" width="50" height="38" viewBox="0 0 50 38" aria-hidden="true"><path d="M5 32 3 11l11 8L25 4l11 15 11-8-2 21Z" fill="#ffd36e" stroke="#35231a" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="25" r="3.4" fill="#a3412c"/></svg>';
+/* wait: number of face-down cards to show; flip: cards were just recognised */
+function renderRes(wait,flip){
+  const el=$('res'),cs=wait?[]:resCards();el.hidden=!wait&&!cs.length;if(el.hidden){el.innerHTML='';return}
+  if(wait){el.innerHTML=`<div class="rh" style="--n:${wait}" role="img" aria-label="카드를 확인하는 중">${'<div class="rc back">?</div>'.repeat(wait)}</div>`;return}
+  const v=verdict||{},rank=v.rank||{},best=v.reroll?-1:cs.findIndex((c,i)=>rank[i]?.n===1),had=el.querySelector('.crown');
+  const nm=c=>c.cookie||'모르는 쿠키';
+  el.innerHTML=`<div class="rh" style="--n:${cs.length}">${cs.map((c,i)=>{const e=byName(c.cookie),k=rank[i];
+    return `<${e?'button type="button"':'div'} class="rc${i===best?' win':''}${flip?' flip':''}" data-id="${e?e.id:''}">${i===best?CROWN.replace('"crown"',had?'"crown"':'"crown new"'):''}<small>${esc(c.label)}</small>${e?face(e,96):'<span class="noimg" style="--s:96px">?</span>'}<b>${esc(nm(c))}</b>${c.sure?'':'<span class="unsure">확실하지 않음</span>'}${c.treasures.length?`<span class="tr">${c.treasures.map(t=>byName(t)).filter(Boolean).map(t=>`<span title="${esc(t.name)}">${face(t,32)}</span>`).join('')}</span>`:''}<span class="rk">${k?k.n+'순위':c.pick&&/%/.test(c.pick)?esc(c.pick.match(/[\d.]+\s*%/)?.[0]||''):'&nbsp;'}</span></${e?'button':'div'}>`}).join('')}</div>`
+    +(v.reroll?`<p class="rw">다시 뽑기를 추천해요. ${esc(v.reroll)}</p>`:best>=0?`<p class="rw">${esc(nm(cs[best]))}! ${esc(rank[best].why)}</p>`:'')
+    +(verdict&&!v.reroll?`<ul class="ro">${cs.map((c,i)=>[c,rank[i],i]).filter(x=>x[1]&&x[2]!==best).sort((a,b)=>a[1].n-b[1].n).map(([c,k])=>`<li><b>${k.n}순위 ${esc(nm(c))}</b> ${esc(k.why)}</li>`).join('')}</ul>`:'');
+}
+$('res').onclick=e=>{const b=e.target.closest('button.rc');if(b)openDlg(b.dataset.id)};
+/* the answer opens with machine lines, "@card|rank|reason" or "@R|reason"; they become the cards and never reach the text */
+function splitVerdict(t){
+  const n=resCards().length,rank={};let reroll='';const rest=[];
+  for(const l of t.split('\n')){const s=l.trim().replace(/^[`*]+|[`*]+$/g,'');
+    if(!/^[@＠]/.test(s)){rest.push(l);continue}
+    const [a,b,...c]=s.slice(1).split(/[|｜]/).map(x=>x.trim());
+    if(/^R$/i.test(a))reroll=[b,...c].filter(Boolean).join(' ');else{const i=+a-1,k=+b;if(i>=0&&i<n&&k>=1&&k<=n&&c.length)rank[i]={n:k,why:c.join(' ')}}}
+  const ns=Object.values(rank).map(x=>x.n),ok=ns.length===n&&n>1&&new Set(ns).size===n;
+  return {text:rest.join('\n').replace(/^\s+/,''),v:reroll?{reroll,rank:{}}:ok?{rank}:null};
 }
 async function answer(q){
   const ids=found?found.cards.flatMap(c=>[c.cookie,...c.treasures]):[];
@@ -778,6 +828,10 @@ G) 시즌 이벤트 선택: 카드가 아니라 시즌 이벤트(선택지가 �
 F) 다시 뽑기: 남은 다시 뽑기 횟수가 있고 세 카드가 모두 약하면(추천 목록·시즌 버프·좋은 등급 쿠키가 하나도 없으면) 고르지 말고 다시 뽑기를 권해. 횟수가 0이면 다시 뽑기는 권하지 말고 셋 중에서 골라. 다이아 다시 뽑기는 다이아가 드니 정말 나쁠 때만 덧붙여.
 
 [답하는 법]
+0) 카드(또는 비교하려고 고른 쿠키) 중에서 고르는 질문이면, 답 맨 앞에 카드마다 한 줄씩 정확히 이 형식으로 먼저 써. 화면이 이 줄을 읽어 카드 그림에 순위를 붙여.
+@카드번호|순위|이유
+카드번호는 위에 적힌 순서대로 1부터, 순위는 1부터 겹치지 않게, 이유는 가장 중요한 것 하나만 25자 안쪽의 "~해요"체 한 문장으로. 예: @2|1|최근 상향을 받아 점수가 높아요.
+다시 뽑기를 권할 때는 이 줄들 대신 @R|이유 한 줄만 써. 카드를 고르는 질문이 아니면(버프 목록, 이벤트 선택지, 규칙 질문 등) @ 줄을 쓰지 마. @ 줄 다음에는 한 줄 비우고 아래처럼 써.
 1) 추천 1순위와 이유 2~3개(위 기준 중 무엇으로 정했는지), 다른 선택지가 나은 경우를 짧게.
 2) 메모도 도감 능력도 없는 쿠키·보물은 네 기억에 기댄 것이라고 밝히고, 최신 밸런스와 다를 수 있다고 말해. 모르는 건 지어내지 마. 위 자료에 없는 평가나 질문에 없는 상황도 만들지 마(예: "없으면 완주가 어렵다", "앞 주자에서 부활 펫을 확보하지 못했다면"). 부활 펫 쿠키는 "부활할 수 있어서 좋다"까지만 말해.
 3) 버프·너프 목록을 물으면 위의 "최근 한 달 버프·너프 목록"만으로 답하고, 쿠키·펫·보물을 나눠서 빠짐없이 적어(쿠키만 물어도 그 쿠키의 펫 변경은 같이 적어). 기록이 없으면 없다고 말해.
@@ -786,26 +840,35 @@ F) 다시 뽑기: 남은 다시 뽑기 횟수가 있고 세 카드가 모두 약
 [질문]
 ${qq}`;
   $('ans').textContent=found?'3/3 추천을 쓰는 중…':'생각하는 중…';
-  const r=await sample(prompt,{signal:ctrl.signal,modelTier:'complex',cache:false,images:imgs.length&&(!found||!found.cards.length)?imgs:undefined,onText:({text})=>{$('ans').innerHTML=md(text)}});
-  $('ans').innerHTML=md(r.text);$('copy').hidden=false;
+  const r=await sample(prompt,{signal:ctrl.signal,modelTier:'complex',cache:false,images:imgs.length&&(!found||!found.cards.length)?imgs:undefined,onText:({text})=>{const o=splitVerdict(text);$('ans').innerHTML=md(o.text)||'추천을 쓰는 중…';setVerdict(o.v)}});
+  const o=splitVerdict(r.text);$('ans').innerHTML=md(o.text);setVerdict(o.v);$('copy').hidden=false;
 }
+function setVerdict(v){if(!v||JSON.stringify(v)===JSON.stringify(verdict))return;verdict=v;renderRes()}
+const toAnswer=()=>{const o=document.querySelector('.out'),t=o.getBoundingClientRect().top;if(t>innerHeight*.55||t<0)o.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 async function run(fresh){
   const q=fresh?$('q').value.trim():lastQ;
   if(fresh&&!q&&!imgs.length&&!picked.length){$('askStatus').textContent='캡처를 올리거나 질문을 적어 주세요.';return}
-  if(!sample){$('askStatus').textContent='AI를 연결하는 중이에요. 계속 안 되면 Claude에 로그인한 뒤 다시 열어 주세요.';return}
-  lastQ=q;ctrl=new AbortController();$('go').disabled=$('redo').disabled=true;$('stop').hidden=false;$('copy').hidden=true;
+  if(busy)return;
+  if(!sample){waiting=!!imgs.length;$('askStatus').textContent='AI를 연결하는 중이에요. 계속 안 되면 Claude에 로그인한 뒤 다시 열어 주세요.';return}
+  busy=true;waiting=false;lastQ=q;ctrl=new AbortController();$('go').disabled=$('redo').disabled=true;$('stop').hidden=false;$('copy').hidden=true;
   $('ans').classList.remove('empty');$('askStatus').textContent='';
+  /* a follow-up on the same capture keeps the recognised (and corrected) names */
+  const same=fresh&&found&&shotsDone===imgs;
   try{
+    if(!same){verdict=null;if(fresh){found=null;renderFound()}}
+    renderRes(fresh&&!same&&imgs.length?3:0);$('ans').textContent='생각하는 중…';$('fix').open=false;toAnswer();
     let canImg=false;try{canImg=!!(await sample.limits()).images}catch{}
-    if(fresh){found=null;renderFound();
-      if(imgs.length&&canImg){found=await recognize();renderFound()}
-      else if(imgs.length)$('askStatus').textContent='이 화면에서는 사진을 보낼 수 없어 글로만 물어봐요.'}
+    if(fresh&&!same&&imgs.length){
+      if(canImg){const mine=imgs;found=await recognize();shotsDone=mine;renderFound();renderRes(0,true)}
+      else{renderRes();$('askStatus').textContent='이 화면에서는 사진을 보낼 수 없어 글로만 물어봐요.'}}
     await answer(q);
   }catch(e){
-    if(e.text)$('ans').innerHTML=md(e.text);
-    $('askStatus').textContent=e.name==='AbortError'||e.code==='cancelled'?'멈췄어요.':e.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 눌러 주세요.':e.code==='not_granted'?'AI 사용이 허용되지 않았어요. 페이지를 새로 열고 허용해 주세요.':e.code==='session_expired'?'Claude에 다시 로그인해 주세요.':'답을 받지 못했어요: '+(e.message||'');
+    const m=e.name==='AbortError'||e.code==='cancelled'?'멈췄어요.':e.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 눌러 주세요.':e.code==='not_granted'?'AI 사용이 허용되지 않았어요. 페이지를 새로 열고 허용해 주세요.':e.code==='session_expired'?'Claude에 다시 로그인해 주세요.':'답을 받지 못했어요: '+(e.message||'');
+    if(e.text)$('ans').innerHTML=md(splitVerdict(e.text).text);else $('ans').textContent=m;
+    $('askStatus').textContent=m;if(!found)renderRes();
   }
-  $('go').disabled=$('redo').disabled=false;$('stop').hidden=true;
+  busy=false;$('go').disabled=$('redo').disabled=false;$('stop').hidden=true;
+  if(again){again=false;run(true)}
 }
 $('go').onclick=()=>run(true);
 $('redo').onclick=()=>run(false);
@@ -828,7 +891,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){selSeason=b.data
   fetch('ability.json?v=11').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
-  (window.claude?.use?claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;if(!s)$('askStatus').textContent='AI 질문을 쓰려면 Claude에 로그인해 주세요.'}).catch(()=>{});
+  (window.claude?.use?claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;if(s&&waiting)run(true);if(!s)$('askStatus').textContent='AI 질문을 쓰려면 Claude에 로그인해 주세요.'}).catch(()=>{});
   try{
     const g=await (await fetch('guide.json')).json();
     notes=g.notes||{};picks=g.picks||null;seasons=g.seasons||{};curSeason=selSeason=g.currentSeason||'';season=seasons[curSeason]?.text||'';common=g.common||'';tGuide=g.treasureGuide||'';
