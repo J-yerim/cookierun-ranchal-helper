@@ -16,6 +16,8 @@ P=Path('/mnt/project-files');data,out=Path(sys.argv[1]),Path(sys.argv[2])
 # 지팡이나 더듬이가 길어 쿠키 몸이 작아 보이는 스킨은 목록과 스킨 창에서 이만큼 키운다
 # file names that say only 한정, or nothing, for a skin whose event is known
 LIMITED={'불량 선도부장': '크럼블',
+    '빛나는 왕관': '로얄클럽',
+    '절차탁마': '시즌 11',
     '도넛행성 에일리언 도넛킹': '할로윈',
     '쇼콜라떼 F/W 컬렉션 모델': '패션위크',
     '에시드 F/W 컬렉션 모델': '패션위크',
