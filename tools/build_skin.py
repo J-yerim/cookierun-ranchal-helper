@@ -1,11 +1,12 @@
 """스킨 그림을 사이트용으로 묶는다.
   skin.webp   한 칸 128px, 한 줄 16칸 (목록과 캡처 비교용)
-  skinb/N.webp  한 칸 256px, 한 장에 16칸 (스킨 창에서 크게 보기용, 등급이 있는 쿠키 스킨만)
-  skin.json   {v, list:[{cookie, pet, name, g 스킨 등급, pn 쿠키 도감의 펫 이름, ps 펫 스킨 이름, b 큰 그림 번호, l 한정 종류, z 확대}]}
+  skinb/N.webp  한 칸 256px, 한 장에 16칸 (스킨 창에서 크게 보기용, 등급이 있는 스킨만, 쿠키 다음에 펫)
+  skin.json   {v, list:[{cookie, pet, name, g 스킨 등급, pn 쿠키 도감의 펫 이름, ps 펫 스킨 이름, m 짝 쿠키 스킨, b 큰 그림 번호, l 한정 종류, z 확대}]}
 읽는 곳: ALL/cookie/스킨/등급/  쿠키이름_스킨이름.png        예) 감초_해골비술사.png
                               한정 스킨은 뒤에 종류를 붙인다. 예) 난초_달콤한 마음의 해결사_발렌타인.png
                               (신년 발렌타인 화이트데이 할로윈 9주년 그챔 월챔 쿠림픽 시즌 쿠모탑 젬 산리오 티니핑 새우깡 한정)
         ALL/pet/스킨/등급/     쿠키이름_스킨이름_펫 스킨 전체 이름.png  예) 달빛술사_최초의 빛_새벽빛 선캐쳐 별빛 드림캐쳐.png
+                              한정 종류는 쿠키처럼 맨 뒤에 붙인다. 예) 알로에_행성 탐사대원_행성 탐사대원 알로드론_젬.png
         (스킨 이름을 모르면 감초_1.png 처럼 번호로 적는다. 사이트에는 "이름 확인 중"으로 나온다. F/W 처럼 / 가 든 이름은 F-W 로 적는다)
         cookie-ai/skin_from_captures/  캡처에서 오린 그림. 비교에만 쓰고 검색에는 안 나온다. 이름이 _펫 으로 끝나면 펫
 쓰는 법: python3 build_skin.py data.json 결과폴더"""
@@ -14,8 +15,10 @@ from pathlib import Path
 from PIL import Image
 P=Path('/mnt/project-files');data,out=Path(sys.argv[1]),Path(sys.argv[2])
 # 지팡이나 더듬이가 길어 쿠키 몸이 작아 보이는 스킨은 목록과 스킨 창에서 이만큼 키운다
-# '쿠키|스킨' -> the day the skin came out (from cookierun.wiki); the site sorts by it inside a grade
+# '쿠키|스킨', or '쿠키|펫|스킨' for a pet's -> the day the skin came out (from cookierun.wiki); the site sorts by it inside a grade
 DAYS=json.loads((Path(__file__).parent.parent/'data'/'skin_dates.json').read_text(encoding='utf-8'))
+# '쿠키|펫|펫 스킨' -> the cookie skin it comes with (from cookierun.wiki); a pet skin sold on its own is not listed
+PAIRS=json.loads((Path(__file__).parent.parent/'data'/'skin_pairs.json').read_text(encoding='utf-8'))
 # file names that say only 한정, or nothing, for a skin whose event is known
 LIMITED={'불량 선도부장': '크럼블',
     '빛나는 왕관': '로얄클럽',
@@ -49,7 +52,7 @@ for d,pet in((P/'ALL/cookie/스킨',0),(P/'ALL/pet/스킨',1),(P/'cookie-ai/skin
         c=owner(s,isp)
         if not c:bad.append(f.name);continue
         r=next(r for r in C if r['name']==c)
-        part=s.removesuffix('_펫').split('_',2)
+        part=s.removesuffix('_펫').split('_',3 if isp else 2)
         e={'cookie':c,'pet':isp,'name':(part[1] if len(part)>1 else '스킨').replace('F-W','F/W').replace('S-S','S/S')}
         g=next((g for g in GRADES if g in [n(x) for x in f.relative_to(d).parts[:-1]]),'')
         if g:e['g']=g
@@ -57,10 +60,13 @@ for d,pet in((P/'ALL/cookie/스킨',0),(P/'ALL/pet/스킨',1),(P/'cookie-ai/skin
         pn=next((r[k] for k in('petName2','petName') if isp and r.get('petName2') and flat(r[k]) in flat(s)),'')
         if pn:e['pn']=pn
         if isp and len(part)>2:e['ps']=part[2]
-        if not isp and len(part)>2:e['l']=part[2]
+        if len(part)>2+isp:e['l']=part[2+isp]
         if not isp and e['name'] in LIMITED:e['l']=LIMITED[e['name']]
-        if not isp and (day:=DAYS.get(c+'|'+e['name'])):e['d']=day
-        elif not isp and g:print('no release day in data/skin_dates.json:',c,e['name'])
+        # a legendary pet skin comes out with the cookie skin of the same name
+        day=DAYS.get('|'.join([c,pn or r['petName'],e['name']])) if isp else ''
+        if isp and (m:=PAIRS.get('|'.join([c,pn or r['petName'],e['name']]))):e['m']=m
+        if day:=day or DAYS.get(c+'|'+e['name']):e['d']=day
+        elif g:print('no release day in data/skin_dates.json:',c,e['name'])
         if not isp and (c,e['name']) in ZOOM:e['z']=ZOOM[c,e['name']]
         found.append((e,f))
 def trimmed(f,box):
@@ -73,7 +79,7 @@ def sheet(ims,cell):
     for i,im in enumerate(ims):S.paste(im,(i%16*cell+(cell-im.width)//2,i//16*cell+(cell-im.height)//2))
     return S
 S=sheet([trimmed(f,124) for _,f in found],128);S.save(out/'skin.webp',quality=80,method=6)
-big=[(e,f) for e,f in found if e.get('g') and not e['pet']]
+big=sorted(((e,f) for e,f in found if e.get('g')),key=lambda x:x[0]['pet'])
 (out/'skinb').mkdir(exist_ok=True)
 for old in (out/'skinb').glob('*.webp'):old.unlink()
 tot=0

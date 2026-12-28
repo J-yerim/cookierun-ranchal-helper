@@ -24,5 +24,5 @@ for i,r in enumerate(d):
     k='treasure' if r.get('treasure') else 'cookie' if r.get('cookie') else 'pet' if r.get('pet') else None
     if k: o[r['id']]=hue(S[k],r.get('si',i))
 for i,s in enumerate(sk):
-    if s.get('g') and not s.get('pet'): o[s['cookie']+'|'+s['name']]=hue(S['skin'],i)
+    if s.get('g'): o.setdefault(s['cookie']+'|'+s['name'],hue(S['skin'],i))  # 쿠키 스킨이 먼저 나온다. 펫 스킨은 이름이 다를 때만 새로 생긴다
 json.dump(o,open(A+'/hue.json','w'),ensure_ascii=False,separators=(',',':'));print(len(o))

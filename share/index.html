@@ -228,6 +228,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 /* limited skins wear a sticker: one shape for all of them, the picture and color tell which event */
 .lim{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px 0 6px;border-radius:999px;background:var(--lb);color:var(--lc,#fff);font:400 12.5px/1 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--le,color-mix(in srgb,var(--lb) 68%,#000))}
 .lim svg{width:15px;height:15px;flex:none}
+.pbox{display:grid;place-items:center;width:96px;height:96px}
 .cc>.lim{margin:auto 0 8px}.cc>.lim+.rar{margin-top:0}
 .lim.ny{--lb:#b3261e}.lim.va{--lb:#6b3a22}.lim.wh{--lb:#fff;--lc:#a83268;--le:#e58fb3}.lim.ha{--lb:#4a2a75}.lim.an{--lb:#ffd36e;--lc:#3b2118;--le:#d99a45}.lim.gc{--lb:#27406f}.lim.wc{--lb:#11636b}.lim.ol{--lb:#2b6a9e}.lim.se{--lb:#3d6b2f}.lim.to{--lb:#5b5470}.lim.rcl{--lb:#5b2140}.lim.fw{--lb:#7a2450}.lim.sp{--lb:#2f5a45}.lim.wt{--lb:#1d5c84}.lim.cr{--lb:#fff0d6;--lc:#5a2f14;--le:#d9a15e}.lim.gm{--lb:#8c3a05}.lim.clb{--lb:#ffe3ea;--lc:#9c1f3d;--le:#f09db0}.lim.ot{--lb:#5a3a2b}
 /* a rank (or a day) on the left, what belongs to it on the right */
@@ -296,7 +297,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
 .db{background:var(--bg);border-radius:22px;margin:0 28px 28px;padding:8px 26px 24px}
 .trio{grid-area:trio;align-self:start;display:flex;gap:14px;align-items:start}
 .trio figure{margin:0;width:100px;display:grid;justify-items:center;gap:4px;text-align:center;font-size:14.5px;line-height:1.3;color:var(--ink)}
-.trio .spr{--s:76px!important}
+.trio .spr{--s:76px!important}.trio figcaption:has(.pw){word-break:keep-all;overflow-wrap:anywhere}
 /* the cookie changes clothes in place */
 /* the game's own skin grade emblems, one strip in SRANK order */
 .gmk{display:inline-block;flex:none;width:var(--m,26px);height:var(--m,26px);background:url(grade.webp?v=1) calc(var(--g)*var(--m,26px)*-1) 0/auto 100% no-repeat}
@@ -325,7 +326,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
 .skill p{margin:0;line-height:1.6;white-space:pre-line}.skill h3 small{display:block;font:500 13px/1.4 "NanumSquareNeo","NanumSquareNeo Rare",sans-serif;color:var(--mute)}#dNote{border-top:2px dotted var(--soft2)}
 .skill .src{font-size:13px;color:var(--mute);margin:0 0 6px}
 /* skin window: the cookie's other skins to step through */
-.more{margin-top:20px}.more h3{font-size:16px;margin:0 0 8px;color:var(--plum)}.more>div{display:flex;flex-wrap:wrap;gap:8px}
+.more{margin-top:20px}.more h3{font-size:16px;margin:0 0 8px;color:var(--plum)}.more>div{display:flex;flex-wrap:wrap;gap:8px}.more>div+h3{margin-top:16px}
 .more button{font:inherit;font-size:14px;font-weight:600;line-height:1.3;text-align:start;color:inherit;border:2px solid var(--soft2);background:var(--soft);border-radius:14px;padding:4px 14px 4px 6px;min-height:52px;display:flex;align-items:center;gap:8px;cursor:var(--hand)}.more button:hover{background:var(--soft2)}
 .none{grid-column:1/-1;margin:12px 0;color:var(--mute)}
 .log{margin-top:20px}.log summary{font-weight:700;font-size:15px;cursor:var(--hand);min-height:44px;display:flex;align-items:center;gap:8px}.log summary::before{content:"+";font:900 20px/1 "CookieRun";color:var(--plum)}.log[open] summary::before{content:"−"}
@@ -396,6 +397,7 @@ footer p{margin:0 0 4px}
       <input id="search" type="search" placeholder="쿠키, 펫, 보물, 스킨 이름으로 찾기">
       <div class="segs">
         <div class="seg" id="ft" data-v="" role="group" aria-label="종류"><button data-v="" aria-pressed="true">전체</button><button data-v="cookie" aria-pressed="false">쿠키</button><button data-v="pet" aria-pressed="false">펫</button><button data-v="treasure" aria-pressed="false">보물</button><button data-v="skin" aria-pressed="false">스킨</button></div>
+        <div class="seg" id="fw" data-v="" role="group" aria-label="쿠키 스킨과 펫 스킨" hidden><button data-v="" aria-pressed="true">쿠키와 펫</button><button data-v="cookie" aria-pressed="false">쿠키만</button><button data-v="pet" aria-pressed="false">펫만</button></div>
         <div class="seg" id="fs" data-v="" role="group" aria-label="스킨 등급" hidden></div>
         <div class="seg" id="fl" data-v="" role="group" aria-label="한정 스킨" hidden><button data-v="" aria-pressed="true">모든 스킨</button><button data-v="1" aria-pressed="false">한정만</button></div>
         <div class="seg kinds" id="fk" data-v="" role="group" aria-label="한정 종류" hidden></div>
@@ -435,6 +437,7 @@ footer p{margin:0 0 4px}
   <div class="dh" id="dHead"><button class="x" id="dX" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="star" id="dStar"></div><div class="trio" id="dTrio"></div><div class="dn"><p class="no" id="dNo" title="출시 순서" style="margin:0"></p><h2 id="dName"></h2><span class="rar" id="dRar"></span><p class="when" id="dWhen" style="margin:0"></p></div></div>
   <div class="db">
     <div class="wear" id="dWear" hidden></div>
+    <div class="wear" id="dWearP" hidden></div>
     <div class="skill" id="dSkill" hidden></div>
     <div class="skill" id="dNote" hidden></div>
     <div class="row acts">
@@ -543,8 +546,8 @@ function renderDex(){
   const pcard=x=>`<button class="cc" data-id="${x.r.id}">${hasMemo(x.r.id)?'<span class="dot" title="팁 있음"></span>':''}${tagHtml(recentTag(x.r,x.k))}<span style="display:grid;place-items:center;width:96px;height:96px">${spr(x.r,x.k,72)}</span><span class="n">${esc(x.n)}</span>${x.r.cookie?`<span class="own">${esc(x.r.name)} 펫</span>`:''}<span class="rar r${RANK[x.rr]}">${esc(x.rr)}</span></button>`;
   const ck=C.filter(r=>r.type!=='treasure').sort(byDay),tr=C.filter(r=>r.type==='treasure').sort(byDay);
   /* skins have their own list; a plain search over everything finds them too */
-  const only=ft==='skin',sk=only||(!ft&&q&&!fr&&!fm)?findSkins(q,only?$('fs').dataset.v:'',only&&$('fl').dataset.v):[];
-  $('fr').hidden=$('fm').hidden=only;$('fs').hidden=$('fl').hidden=!only;
+  const only=ft==='skin',sk=only||(!ft&&q&&!fr&&!fm)?findSkins(q,only?$('fs').dataset.v:'',only&&$('fl').dataset.v,only?$('fw').dataset.v:''):[];
+  $('fr').hidden=$('fm').hidden=only;$('fw').hidden=$('fs').hidden=$('fl').hidden=!only;
   const kinds=only&&!!$('fl').dataset.v&&SK.ok;$('fk').hidden=!kinds;let skins=sk;
   if(kinds){
     const fk=$('fk'),v=fk.dataset.v,n=KINDS.map(()=>0);for(const s of sk)n[kindOf(s)]++;
@@ -557,18 +560,22 @@ function renderDex(){
 }
 /* skins: pictures and names listed in skin.json (cookie skins carry a grade; the few cut from captures have none and are only for comparing) */
 const SK={list:[],ok:false};let skP=null;
-const loadSkins=()=>skP||(skP=fetch('skin.json').then(r=>r.json()).then(j=>{SK.list=j.list||[];SK.v=j.v;SK.ok=true;document.documentElement.style.setProperty('--skins',`url("skin.webp?v=${j.v||1}")`)}).catch(()=>{skP=null}));
-const skName=s=>/^\d*$/.test(s.name)?'이름 확인 중':s.name;
-const petSkin=s=>SK.list.findIndex(x=>x.pet&&x.g===s.g&&x.cookie===s.cookie&&x.name===s.name);
-const skKey=s=>s.key??=flat([s.name,s.cookie,s.g,SK.list[petSkin(s)]?.ps,s.l&&'한정 '+s.l+limOf(s)[2]].filter(Boolean).join('|')).toLowerCase();
-/* grade first, then the day it came out (newest first); a skin without a known day goes last in its grade */
-const bySkin=(a,b)=>SGRADES.indexOf(a.g)-SGRADES.indexOf(b.g)||(b.d||'').localeCompare(a.d||'')||a.cookie.localeCompare(b.cookie,'ko')||a.name.localeCompare(b.name,'ko');
-function findSkins(q,g,lim){
+const loadSkins=()=>skP||(skP=fetch('skin.json?v=2').then(r=>r.json()).then(j=>{SK.list=j.list||[];SK.v=j.v;SK.ok=true;document.documentElement.style.setProperty('--skins',`url("skin.webp?v=${j.v||1}")`)}).catch(()=>{skP=null}));
+const skName=s=>s.pet&&s.g==='레전더리'?s.ps.replace(petName(s),'').trim():/^\d*$/.test(s.name)?'이름 확인 중':s.name;
+/* the pet skins that come with a cookie skin, and the cookie skin a pet skin comes with, as places in the list */
+const petSkins=s=>SK.list.flatMap((x,k)=>!s.pet&&x.pet&&x.cookie===s.cookie&&x.m===s.name?k:[]);
+const cookieSkin=s=>s.m?SK.list.findIndex(x=>x.g&&!x.pet&&x.cookie===s.cookie&&x.name===s.m):-1;
+/* the pet a pet skin belongs to; a cookie with two pets has the name in skin.json */
+const petName=s=>s.pn||byName(s.cookie)?.petName||'';
+const skKey=s=>s.key??=flat([s.name,s.cookie,s.g,s.pet&&petName(s)+'|'+s.ps+'|펫 스킨',...petSkins(s).map(k=>/^\d+$/.test(SK.list[k].name)?'':SK.list[k].ps),s.l&&'한정 '+s.l+limOf(s)[2]].filter(Boolean).join('|')).toLowerCase();
+/* grade first, cookies before pets, then the day it came out (newest first); a skin without a known day goes last in its grade */
+const bySkin=(a,b)=>SGRADES.indexOf(a.g)-SGRADES.indexOf(b.g)||a.pet-b.pet||(b.d||'').localeCompare(a.d||'')||a.cookie.localeCompare(b.cookie,'ko')||a.name.localeCompare(b.name,'ko');
+function findSkins(q,g,lim,w){
   const all=flat(q).toLowerCase(),t=q.toLowerCase().split(/\s+/).map(w=>w.replace(/맛?(쿠키)?$/,'')).filter(Boolean);
-  return SK.list.filter(s=>s.g&&!s.pet&&(!g||s.g===g)&&(!lim||s.l)&&(!all||skKey(s).includes(all)||t.length&&t.every(w=>skKey(s).includes(w))))
+  return SK.list.filter(s=>s.g&&(!w||(w==='pet')===!!s.pet)&&(!g||s.g===g)&&(!lim||s.l)&&(!all||skKey(s).includes(all)||t.length&&t.every(w=>skKey(s).includes(w))))
     .sort(bySkin);
 }
-const skinCard=s=>`<button class="cc" data-sk="${SK.list.indexOf(s)}">${spr({si:SK.list.indexOf(s),z:s.z},'s',96)}<span class="n">${esc(skName(s))}</span><span class="own">${esc(s.cookie)}</span>${limTag(s)}<span class="rar r${SRANK[s.g]}">${esc(s.g)}</span></button>`;
+const skinCard=s=>`<button class="cc" data-sk="${SK.list.indexOf(s)}">${s.pet?`<span class="pbox">${spr({si:SK.list.indexOf(s)},'s',76)}</span>`:spr({si:SK.list.indexOf(s),z:s.z},'s',96)}<span class="n">${esc(skName(s))}</span><span class="own">${esc(s.pet?petName(s):s.cookie)}</span>${limTag(s)}<span class="rar r${SRANK[s.g]}">${esc(s.g)}</span></button>`;
 /* limited kinds, as written at the end of the skin's file name: class, badge word, full wording, picture */
 const LIM=(()=>{const cup='<path d="M4.5 2h7v4.2a3.5 3.5 0 0 1-7 0z" fill="#ffd36e"/><path d="M4.5 3.2H2.3c0 2.4.9 3.6 2.5 3.9M11.5 3.2h2.200c0 2.400-.9 3.600-2.500 3.900" fill="none" stroke="#ffd36e" stroke-width="1.300"/><path d="M7.200 9.500h1.600v2.300H11V14H5v-2.200h2.200z" fill="#ffd36e"/>',cake='<path d="M2 9.500C2 8 3 7.300 4.200 7.300h7.600C13 7.300 14 8 14 9.500V14H2z" fill="#a3412c"/><path d="M2 9.500c1.500 1.600 2.500 1.600 4 0 1.500 1.600 2.500 1.600 4 0 1.500 1.600 2.500 1.600 4 0V8.800c0-1-.9-1.500-2.200-1.500H4.200C2.900 7.300 2 7.800 2 8.800z" fill="#fff"/><path d="M7.300 4h1.400v3.300H7.300z" fill="#a3412c"/><path d="M8 .8c1.200 1.300 1.200 2.700 0 2.700s-1.200-1.400 0-2.700z" fill="#d9480f"/>';return {
   '신년':['ny','신년','신년 한정','<path d="M5.600 4.600C3 6.300 1.800 8.600 1.800 10.700 1.800 13.200 4 14.300 8 14.300s6.200-1.100 6.200-3.600c0-2.100-1.200-4.400-3.800-6.100z" fill="#ffd36e"/><path d="M4.600 1.700 6.300 2.600 8 1.500l1.700 1.100 1.700-.9-1 2.900H5.600z" fill="#ffd36e"/><path d="M5 4.700h6" stroke="#b3261e" stroke-width="1.300" stroke-linecap="round"/><circle cx="8" cy="9.700" r="1.900" fill="#b3261e"/>'],
@@ -597,19 +604,23 @@ const kindOf=s=>{const i=KINDS.findIndex(k=>k[1].includes(s.l));return i<0?KINDS
 const kindIn=i=>`<svg viewBox="0 0 16 16" aria-hidden="true">${LIM[KINDS[i][1][0]][3]}</svg>${KINDS[i][0]}`;
 const limOf=s=>s.l?LIM[s.l]||['se',s.l,s.l+' 한정','']:null;
 const limTag=(s,full)=>{const l=limOf(s);return l?`<span class="lim ${l[0]}"${full?'':` title="${esc(l[2])}"`}>${l[3]?`<svg viewBox="0 0 16 16" aria-hidden="true">${l[3]}</svg>`:''}${esc(full?l[2]:l[1])}</span>`:''};
+/* a cookie's skins (w 0) or its pets' skins (w 1), as [skin, place in the list] */
+const skinsOf=(n,w)=>SK.list.map((x,k)=>[x,k]).filter(([x])=>x.g&&x.pet===w&&x.cookie===n).sort((a,b)=>bySkin(a[0],b[0]));
+/* skins of any pet the cookie runs with; a pet can be shared by two cookies */
+const petSkinsOf=r=>SK.list.map((x,k)=>[x,k]).filter(([x])=>x.g&&x.pet&&[r.petName,r.petName2].includes(petName(x))).sort((a,b)=>bySkin(a[0],b[0]));
 let curSkin=null;
 function openSkin(i){
-  const s=curSkin=SK.list[i],r=byName(s.cookie),p=petSkin(s),ps=SK.list[p];
+  const s=curSkin=SK.list[i],r=byName(s.cookie),ps=(s.pet?[cookieSkin(s)].filter(k=>k>=0):petSkins(s)).map(k=>[SK.list[k],k]),own=r&&(!s.pet?face(r,64):spr(r,r.petName2&&petName(s)===r.petName2?'q':'p',64));
   $('kName').textContent=skName(s);$('kRar').textContent=s.g;$('kRar').className='rar r'+SRANK[s.g];$('kHead').dataset.r=SRANK[s.g];$('kLim').innerHTML=limTag(s,1);
   $('kStar').innerHTML=spr({si:i,z:s.z},'s',200);tint('kDlg',s.cookie+'|'+s.name);
   /* the list's small picture first, then the sharp one, as in the cookie window */
   const e=$('kStar').firstChild,u=`skinb/${s.b>>4}.webp?v=${SK.v}`,im=new Image();im.src=u;im.decode().then(()=>{e.style.backgroundImage=`url(${u})`;e.style.setProperty('--x',s.b%16);e.style.setProperty('--y',0)}).catch(()=>{});
   const fig=(h,t)=>`<figure>${h}<figcaption>${t}</figcaption></figure>`;
-  $('kTrio').innerHTML=(r?fig(face(r,64),'기본 모습'):'')+(ps?fig(spr({si:p},'s',64),'펫 스킨'):'');
+  $('kTrio').innerHTML=(r?fig(own,'기본 모습'):'')+ps.map(([,k])=>fig(spr({si:k},'s',64),s.pet?'쿠키 스킨':'펫 스킨')).join('');
   const row=(t,x)=>x?`<div><h3>${t}</h3><p>${esc(x)}</p></div>`:'';
-  $('kInfo').innerHTML=row('쿠키',s.cookie+(r?` (${r.rarity})`:''))+row('펫 스킨',ps?.ps);
-  const o=SK.list.map((x,k)=>[x,k]).filter(([x,k])=>k!==i&&x.g&&!x.pet&&x.cookie===s.cookie).sort((a,b)=>bySkin(a[0],b[0]));
-  $('kMore').hidden=!o.length;$('kMore').innerHTML=o.length?`<h3>${esc(s.cookie)}의 다른 스킨</h3><div>${o.map(([x,k])=>`<button data-sk="${k}">${spr({si:k},'s',44)}${esc(skName(x))}</button>`).join('')}</div>`:'';
+  $('kInfo').innerHTML=(s.pet?row('펫',petName(s)):'')+row('쿠키',s.cookie+(r?` (${r.rarity})`:''))+(s.pet?row('쿠키 스킨',ps.map(([x])=>skName(x)).join(', ')):row('펫 스킨',ps.map(([x])=>x.ps).join(', ')));
+  const more=[0,1].map(w=>{const o=skinsOf(s.cookie,w).filter(([,k])=>k!==i);return o.length?`<h3>${esc(s.cookie)}의 ${w===+!!s.pet?'다른 ':''}${w?'펫 스킨':'스킨'}</h3><div>${o.map(([x,k])=>`<button data-sk="${k}">${spr({si:k},'s',44)}${esc(skName(x))}</button>`).join('')}</div>`:''});if(s.pet)more.reverse();
+  $('kMore').innerHTML=more.join('');$('kMore').hidden=!$('kMore').innerHTML;
   $('kDex').hidden=!r;if(!$('kDlg').open)$('kDlg').showModal();addStep();$('kDlg').scrollTop=0;
 }
 $('kMore').onclick=e=>{const b=e.target.closest('button');if(b){openSkin(+b.dataset.sk);$('kX').focus()}};
@@ -627,7 +638,7 @@ $('grid').addEventListener('pointercancel',unpress);
 $('grid').onclick=e=>{const b=e.target.closest('.cc');if(!b)return;const open=()=>b.dataset.sk?openSkin(+b.dataset.sk):openDlg(b.dataset.id);if(press!==b){unpress();return open()}
   clearTimeout(pressT);b.classList.add('on');requestAnimationFrame(()=>setTimeout(()=>{if(!$('dlg').open&&!$('kDlg').open)open();unpress()},0))};
 $('search').oninput=renderDex;
-for(const id of ['fr','fm','ft','fs','fl','fk'])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(id).dataset.v=b.dataset.v;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);renderDex()};
+for(const id of ['fr','fm','ft','fw','fs','fl','fk'])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(id).dataset.v=b.dataset.v;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);renderDex()};
 
 let picks=null,tGuide='';
 /* legendary treasures, newest release or buff first; the bear-jelly seal only works after eating bear jellies, so it goes right after the hourglass */
@@ -724,11 +735,21 @@ const relNo=r=>{const t=!!r.treasure;if(!t&&!r.cookie||!AB[r.id]?.r)return '';co
 const relText=r=>{const d=AB[r.id]?.r,m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일 출시${isRecent(d)?' (신규)':''}`:''};
 /* sharp picture over the small sheet's one */
 const sharpen=(e,u,x)=>{const im=new Image();im.src=u;im.decode().then(()=>{e.style.backgroundImage=`url(${u})`;e.style.setProperty('--x',x);e.style.setProperty('--y',0)}).catch(()=>{})};
-/* the small pictures beside the cookie; p: place in the list of the pet skin that belongs to the skin it wears */
-function trioHtml(p=-1){
-  const w=SK.list[p],two=w&&cur.petName2&&(w.pn||cur.petName)===cur.petName2?'q':'p',main=cur.cookie?'c':cur.pet?'p':'m';
-  const fig=(k,n)=>{const on=w&&k===two;return `<figure>${on?spr({si:p},'s',64):spr(cur,k,64)}<figcaption>${on?esc((w.ps||n).replace(n,'').trim())+` <span class="pw">${esc(n)}</span>`:esc(n)}</figcaption></figure>`};
+/* what the pets of the open cookie wear: {p,q} = place in the list of the skin on the first and the second pet */
+let petOn={};
+const petSlot=x=>cur.petName2&&petName(x)===cur.petName2?'q':'p';
+function trioHtml(){
+  const main=cur.cookie?'c':cur.pet?'p':'m';
+  const fig=(k,n)=>{const w=SK.list[petOn[k]];return `<figure>${w?spr({si:petOn[k]},'s',64):spr(cur,k,64)}<figcaption>${w?esc((w.ps||n).replace(n,'').trim())+` <span class="pw">${esc(n)}</span>`:esc(n)}</figcaption></figure>`};
   return cur.treasure?'':[cur.pet&&main!=='p'&&fig('p',cur.petName||'펫'),cur.petName2&&fig('q',cur.petName2),cur.candy&&main!=='m'&&fig('m','마법사탕')].filter(Boolean).join('');
+}
+function dressPet(i){
+  if(i<0)petOn={};else petOn[petSlot(SK.list[i])]=i;
+  drawPets();
+}
+function drawPets(){
+  $('dTrio').innerHTML=trioHtml();const on=Object.values(petOn);
+  for(const b of $('dWearP').querySelectorAll('button'))b.setAttribute('aria-pressed',on.length?on.includes(+b.dataset.w):b.dataset.w==='-1');
 }
 function dress(i){
   const s=SK.list[i],main=cur.treasure?'t':cur.cookie?'c':cur.pet?'p':'m';
@@ -736,17 +757,20 @@ function dress(i){
   $('dStar').innerHTML=s?spr({si:i,z:s.z},'s',200):spr(cur,main,200);
   if(s)sharpen($('dStar').firstChild,`skinb/${s.b>>4}.webp?v=${SK.v}`,s.b%16);
   else if(main!=='m'&&!cur.noimg)sharpen($('dStar').firstChild,`big/${cur.bi>>4}.webp?v=1`,cur.bi%16);
-  $('dTrio').innerHTML=trioHtml(s&&!s.pet?petSkin(s):-1);
+  petOn=Object.fromEntries((s?petSkins(s):[]).map(k=>[petSlot(SK.list[k]),k]));drawPets();
   $('dWhen').innerHTML=s?gmark(s.g)+esc(skName(s))+limTag(s):esc(relText(cur));
   for(const b of $('dWear').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.w===(s?i:-1));
 }
 const gmark=g=>SRANK[g]===undefined?'':`<span class="gmk${g==='레전더리'||g==='슈퍼에픽'?' gmk-l':''}" style="--g:${SRANK[g]}" role="img" aria-label="${g} 스킨" title="${g} 스킨"></span>`;
 function wearHtml(){
-  const o=cur.cookie?SK.list.map((x,k)=>[x,k]).filter(([x])=>x.g&&!x.pet&&x.cookie===cur.name).sort((a,b)=>bySkin(a[0],b[0])):[];
-  $('dWear').hidden=!o.length;
-  $('dWear').innerHTML=o.length?`<h3>스킨 ${o.length}벌</h3><div><button type="button" data-w="-1" title="기본 모습" aria-label="기본 모습">${face(cur,52)}</button>${o.map(([x,k])=>`<button type="button" data-w="${k}" title="${esc(skName(x))}, ${esc(x.g)}" aria-label="${esc(skName(x))}, ${esc(x.g)}">${spr({si:k},'s',52)}${gmark(x.g)}</button>`).join('')}</div>`:'';
+  const btn=(k,h,x)=>`<button type="button" data-w="${k}" title="${x}" aria-label="${x}">${h}</button>`,base=h=>btn(-1,h,'기본 모습');
+  const row=(t,o,first)=>`<h3>${t} ${o.length}벌</h3><div>${first}${o.map(([x,k])=>btn(k,spr({si:k},'s',52)+gmark(x.g),esc((x.pet?x.ps:skName(x))+', '+x.g))).join('')}</div>`;
+  const c=cur.cookie?skinsOf(cur.name,0):[],p=petSkinsOf(cur);
+  $('dWear').hidden=!c.length;$('dWear').innerHTML=c.length?row('스킨',c,base(face(cur,52))):'';
+  $('dWearP').hidden=!p.length;$('dWearP').innerHTML=p.length?row('펫 스킨',p,base([...new Set(p.map(([x])=>petSlot(x)))].map(k=>spr(cur,k,52))[0])):'';
 }
 $('dWear').onclick=e=>{const b=e.target.closest('button');if(b)dress(+b.dataset.w)};
+$('dWearP').onclick=e=>{const b=e.target.closest('button');if(b)dressPet(+b.dataset.w)};
 function openDlg(id){
   cur=byId[id];const n=notes[id]||{};
   $('dName').textContent=cur.name;$('dRar').textContent=cur.rarity;$('dRar').className='rar r'+RANK[cur.rarity];
@@ -1354,7 +1378,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   $('dexStatus').textContent='도감 불러오는 중…';
   try{D=await (await fetch('data.json?v=9')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>['커먼','레어','에픽','레전더리'].indexOf(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
   for(const r of D)byId[r.id]=r;
-  fetch('hue.json?v=1').then(r=>r.json()).then(h=>{HUE=h}).catch(()=>{});
+  fetch('hue.json?v=6').then(r=>r.json()).then(h=>{HUE=h}).catch(()=>{});
   fetch('ability.json?v=13').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
