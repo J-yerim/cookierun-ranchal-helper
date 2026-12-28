@@ -448,6 +448,14 @@ for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{location.hash=t.
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
 
+/* going back closes the open window and stays on the list under it. An open window owns one step of the history: "back" takes the step away and the window with it, and closing the window another way takes the step back itself */
+let step=false,leaving=false,after=null;
+const wins=()=>[$('dlg'),$('kDlg')].filter(d=>d.open);
+const addStep=()=>{if(step||leaving)return;try{history.pushState({win:1},'');step=true}catch{}};
+function stepGone(){if(!leaving)return;leaving=false;const f=after;after=null;f?.();if(wins().length)addStep()}
+addEventListener('popstate',()=>{if(leaving)return stepGone();if(step){step=false;for(const d of wins())d.close()}});
+for(const d of [$('dlg'),$('kDlg')])d.addEventListener('close',()=>{if(wins().length)return;if(step){step=false;leaving=true;history.back();setTimeout(stepGone,600)}else if(!leaving&&after){const f=after;after=null;f()}});
+
 /* swipe: on a touch screen the page follows the finger sideways and lets go into the next or previous tab */
 {const main=document.querySelector('main'),head=document.querySelector('header');
 let s=null,done=null;
@@ -557,7 +565,7 @@ function openSkin(i){
   $('kInfo').innerHTML=row('쿠키',s.cookie+(r?` (${r.rarity})`:''))+row('펫 스킨',ps?.ps);
   const o=SK.list.map((x,k)=>[x,k]).filter(([x,k])=>k!==i&&x.g&&!x.pet&&x.cookie===s.cookie);
   $('kMore').hidden=!o.length;$('kMore').innerHTML=o.length?`<h3>${esc(s.cookie)}의 다른 스킨</h3><div>${o.map(([x,k])=>`<button data-sk="${k}">${spr({si:k},'s',44)}${esc(skName(x))}</button>`).join('')}</div>`:'';
-  $('kDex').hidden=!r;if(!$('kDlg').open)$('kDlg').showModal();$('kDlg').scrollTop=0;
+  $('kDex').hidden=!r;if(!$('kDlg').open)$('kDlg').showModal();addStep();$('kDlg').scrollTop=0;
 }
 $('kMore').onclick=e=>{const b=e.target.closest('button');if(b){openSkin(+b.dataset.sk);$('kX').focus()}};
 $('kX').onclick=$('kClose').onclick=()=>$('kDlg').close();
@@ -697,11 +705,11 @@ function openDlg(id){
   const sec=(t,x)=>x?`<div><h3>${esc(t)}</h3><p style="white-space:pre-wrap">${esc(x)}</p></div>`:'';
   const ab=AB[cur.id]||{},nt=sec('팁',tipOf(cur))+(n.change&&![ab.u,ab.x].includes(n.changeDate)?sec('최근 '+n.change,n.changeDate||'날짜 모름'):'');
   $('dNote').innerHTML=nt;$('dNote').hidden=!nt;
-  $('dlg').showModal();$('dlg').scrollTop=0;
+  $('dlg').showModal();addStep();$('dlg').scrollTop=0;
 }
 $('dClose').onclick=$('dX').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-$('dPick').onclick=()=>{if(!picked.includes(cur.id))picked.push(cur.id);renderPicked();$('dlg').close();location.hash='ask'};
+$('dPick').onclick=()=>{if(!picked.includes(cur.id))picked.push(cur.id);renderPicked();after=()=>{location.hash='ask'};$('dlg').close()};
 
 /* ask */
 function renderPicked(){$('picked').innerHTML=picked.length?picked.map(id=>{const r=byId[id];return `<span class="chip">${face(r,32)}${esc(r.name)}<button data-id="${id}" aria-label="빼기">×</button></span>`}).join(''):'<span class="hint">아직 없어요</span>'}
