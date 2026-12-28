@@ -14,6 +14,14 @@ from pathlib import Path
 from PIL import Image
 P=Path('/mnt/project-files');data,out=Path(sys.argv[1]),Path(sys.argv[2])
 # 지팡이나 더듬이가 길어 쿠키 몸이 작아 보이는 스킨은 목록과 스킨 창에서 이만큼 키운다
+# file names that say only 한정, or nothing, for a skin whose event is known
+LIMITED={'불량 선도부장': '크럼블',
+    '도넛행성 에일리언 도넛킹': '할로윈',
+    '쇼콜라떼 F/W 컬렉션 모델': '패션위크',
+    '에시드 F/W 컬렉션 모델': '패션위크',
+    '디저트 숲의 엘프가 된': '시즌스페셜',
+    '치즈 광산의 드워프가 된': '시즌스페셜',
+    '소다물총 개발자': '송끄란'}
 ZOOM={('람부탄','천년숲의 길잡이'):1.13,('자두','경지에 다다른 권법'):1.09,('생일케이크','오색찬란 양초파티'):1.1}
 GRADES=['레전더리','슈퍼에픽','챔피언스','에픽','레어','커먼']
 n=lambda s:unicodedata.normalize('NFC',s)
@@ -46,8 +54,7 @@ for d,pet in((P/'ALL/cookie/스킨',0),(P/'ALL/pet/스킨',1),(P/'cookie-ai/skin
         if pn:e['pn']=pn
         if isp and len(part)>2:e['ps']=part[2]
         if not isp and len(part)>2:e['l']=part[2]
-        # the file name only says 한정; this one was a CookieRun Crumble reward
-        if e['name']=='불량 선도부장' and not isp:e['l']='크럼블'
+        if not isp and e['name'] in LIMITED:e['l']=LIMITED[e['name']]
         if not isp and (c,e['name']) in ZOOM:e['z']=ZOOM[c,e['name']]
         found.append((e,f))
 def trimmed(f,box):
