@@ -312,7 +312,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
 @media(max-width:700px){
 .dh{grid-template:"name name" auto "trio hero" 1fr/minmax(0,1fr) 156px;gap:12px 8px;padding:20px 18px 18px;min-height:0}.dn{padding-inline-end:46px;gap:7px 8px;position:relative;z-index:1;pointer-events:none}.dn .no{font-size:17px}.dn h2{flex-basis:auto}.dn .when{font-size:15.5px}.star{grid-row:1/-1;margin-top:46px}.dh h2{font-size:32px}
 .star{width:148px;height:148px}.star .spr,.star .noimg{--s:148px!important}.star::before{height:52px;inset:auto -4% -12px}.star::after{height:14px}
-.trio{gap:8px;align-self:end}.trio figure{width:64px;font-size:13px}.trio .spr{--s:56px!important}.trio:has(figure:nth-child(3)){gap:4px}.trio:has(figure:nth-child(3)) figure{width:auto;flex:1 1 0;font-size:11.5px;word-break:normal}.trio:has(figure:nth-child(3)) .spr{--s:44px!important}
+.trio{gap:8px;align-self:end}.trio figure{width:64px;font-size:13px}.trio .spr{--s:56px!important}.trio:has(figure:nth-child(3)){gap:4px}.trio:has(figure:nth-child(3)) .pw{display:none}.trio:has(figure:nth-child(3)) figure{width:auto;flex:1 1 0;font-size:11.5px;word-break:normal}.trio:has(figure:nth-child(3)) .spr{--s:44px!important}
 .db{margin:0 10px 10px;padding:4px 16px 18px;border-radius:18px}.wear{flex-wrap:wrap}.wear h3{width:100%}}
 /* a treasure is a small flat badge with no pet beside it: smaller picture, shorter header, name level with it */
 .dh[data-t]{grid-template:"name hero"/minmax(0,1fr) 240px;min-height:0;align-items:center;padding-block:28px 36px}.dh[data-t] .dn{align-self:center}.dh[data-t] .trio{display:none}
@@ -554,14 +554,17 @@ const changedNow=r=>['c','p','q'].some(k=>recentTag(r,k));
 function renderDex(){
   const q=$('search').value.trim(),fr=$('fr').dataset.v,fm=$('fm').dataset.v,ft=$('ft').dataset.v;
   const P=[];for(const r of D){if(r.pet)P.push({r,k:'p',n:r.petName||r.name,rr:r.petRar||r.rarity});if(r.pet2)P.push({r,k:'q',n:r.petName2,rr:r.petRar2||r.rarity})}
-  P.sort((a,b)=>RANK[b.rr]-RANK[a.rr]||a.n.localeCompare(b.n,'ko'));
+  /* everything here: grade, then newest first; a pet came out with its cookie unless pr or qr says otherwise */
+  const day=r=>AB[r.id]?.r||'',pday=x=>AB[x.r.id]?.[x.k+'r']||day(x.r);
+  P.sort((a,b)=>RANK[b.rr]-RANK[a.rr]||pday(b).localeCompare(pday(a))||a.n.localeCompare(b.n,'ko'));
+  const byDay=(a,b)=>RANK[b.rarity]-RANK[a.rarity]||day(b).localeCompare(day(a))||relNo(b).localeCompare(relNo(a));
   const okM=(r,k)=>!fm||(fm==='chg'?(k?!!recentTag(r,k):changedNow(r)):(fm==='memo')===hasMemo(r.id));
   const C=D.filter(r=>(r.cookie||r.treasure||!r.pet)&&(!ft||r.type===ft)&&ft!=='pet'&&(!q||r.name.includes(q)||(r.petName||'').includes(q)||(r.petName2||'').includes(q))&&(!fr||r.rarity===fr)&&okM(r));
   const ps=(!ft||ft==='pet')?P.filter(x=>(!q||x.n.includes(q)||x.r.name.includes(q))&&(!fr||x.rr===fr)&&okM(x.r,x.k)):[];
   const cards=c=>{const n=notes[c.id]||{};const tag=tagHtml(recentTag(c));
     return `<button class="cc" data-id="${c.id}">${hasMemo(c.id)?'<span class="dot" title="팁 있음"></span>':''}${tag}${face(c,96)}<span class="n">${esc(c.name)}</span><span class="rar r${RANK[c.rarity]}">${esc(c.rarity)}</span></button>`};
   const pcard=x=>`<button class="cc" data-id="${x.r.id}">${hasMemo(x.r.id)?'<span class="dot" title="팁 있음"></span>':''}${tagHtml(recentTag(x.r,x.k))}<span style="display:grid;place-items:center;width:96px;height:96px">${spr(x.r,x.k,72)}</span><span class="n">${esc(x.n)}</span>${x.r.cookie?`<span class="own">${esc(x.r.name)} 펫</span>`:''}<span class="rar r${RANK[x.rr]}">${esc(x.rr)}</span></button>`;
-  const ck=C.filter(r=>r.type!=='treasure'),tr=C.filter(r=>r.type==='treasure');
+  const ck=C.filter(r=>r.type!=='treasure').sort(byDay),tr=C.filter(r=>r.type==='treasure').sort(byDay);
   /* skins have their own list; a plain search over everything finds them too */
   const only=ft==='skin',sk=only||(!ft&&q&&!fr&&!fm)?findSkins(q,only?$('fs').dataset.v:'',only&&$('fl').dataset.v):[];
   $('fr').hidden=$('fm').hidden=only;$('fs').hidden=$('fl').hidden=!only;
@@ -569,8 +572,7 @@ function renderDex(){
   if(kinds){
     const fk=$('fk'),v=fk.dataset.v,n=KINDS.map(()=>0);for(const s of sk)n[kindOf(s)]++;
     for(const b of fk.children){const c=b.dataset.v===''?sk.length:n[b.dataset.v];b.querySelector('small').textContent=c;b.hidden=!c&&b.dataset.v!==v&&b.dataset.v!==''}
-    const at=s=>KINDS[kindOf(s)][1].indexOf(s.l);
-    skins=sk.filter(s=>v===''||kindOf(s)===+v).sort((a,b)=>kindOf(a)-kindOf(b)||at(a)-at(b));
+    skins=sk.filter(s=>v===''||kindOf(s)===+v).sort((a,b)=>kindOf(a)-kindOf(b));
   }
   const head=(s,i)=>kinds&&$('fk').dataset.v===''&&(!i||kindOf(skins[i-1])!==kindOf(s))?`<h3 class="gh">${kindIn(kindOf(s))}<small>${skins.filter(x=>kindOf(x)===kindOf(s)).length}</small></h3>`:'';
   $('grid').innerHTML=ck.map(cards).join('')+ps.map(pcard).join('')+tr.map(cards).join('')+skins.map((s,i)=>head(s,i)+skinCard(s)).join('')||`<p class="none">${only&&!SK.ok?'스킨을 불러오는 중이에요.':q?`"${esc(q)}"에 맞는 것이 없어요. 쿠키 이름이나 이름의 일부로 찾아보세요.`:'조건에 맞는 것이 없어요.'}</p>`;
@@ -582,10 +584,12 @@ const loadSkins=()=>skP||(skP=fetch('skin.json').then(r=>r.json()).then(j=>{SK.l
 const skName=s=>/^\d*$/.test(s.name)?'이름 확인 중':s.name;
 const petSkin=s=>SK.list.findIndex(x=>x.pet&&x.g===s.g&&x.cookie===s.cookie&&x.name===s.name);
 const skKey=s=>s.key??=flat([s.name,s.cookie,s.g,SK.list[petSkin(s)]?.ps,s.l&&'한정 '+s.l+limOf(s)[2]].filter(Boolean).join('|')).toLowerCase();
+/* grade first, then the day it came out (newest first); a skin without a known day goes last in its grade */
+const bySkin=(a,b)=>SGRADES.indexOf(a.g)-SGRADES.indexOf(b.g)||(b.d||'').localeCompare(a.d||'')||a.cookie.localeCompare(b.cookie,'ko')||a.name.localeCompare(b.name,'ko');
 function findSkins(q,g,lim){
   const all=flat(q).toLowerCase(),t=q.toLowerCase().split(/\s+/).map(w=>w.replace(/맛?(쿠키)?$/,'')).filter(Boolean);
   return SK.list.filter(s=>s.g&&!s.pet&&(!g||s.g===g)&&(!lim||s.l)&&(!all||skKey(s).includes(all)||t.length&&t.every(w=>skKey(s).includes(w))))
-    .sort((a,b)=>SGRADES.indexOf(a.g)-SGRADES.indexOf(b.g)||a.cookie.localeCompare(b.cookie,'ko')||a.name.localeCompare(b.name,'ko'));
+    .sort(bySkin);
 }
 const skinCard=s=>`<button class="cc" data-sk="${SK.list.indexOf(s)}">${spr({si:SK.list.indexOf(s),z:s.z},'s',96)}<span class="n">${esc(skName(s))}</span><span class="own">${esc(s.cookie)}</span>${limTag(s)}<span class="rar r${SRANK[s.g]}">${esc(s.g)}</span></button>`;
 /* limited kinds, as written at the end of the skin's file name: class, badge word, full wording, picture */
@@ -627,7 +631,7 @@ function openSkin(i){
   $('kTrio').innerHTML=(r?fig(face(r,64),'기본 모습'):'')+(ps?fig(spr({si:p},'s',64),'펫 스킨'):'');
   const row=(t,x)=>x?`<div><h3>${t}</h3><p>${esc(x)}</p></div>`:'';
   $('kInfo').innerHTML=row('쿠키',s.cookie+(r?` (${r.rarity})`:''))+row('펫 스킨',ps?.ps);
-  const o=SK.list.map((x,k)=>[x,k]).filter(([x,k])=>k!==i&&x.g&&!x.pet&&x.cookie===s.cookie);
+  const o=SK.list.map((x,k)=>[x,k]).filter(([x,k])=>k!==i&&x.g&&!x.pet&&x.cookie===s.cookie).sort((a,b)=>bySkin(a[0],b[0]));
   $('kMore').hidden=!o.length;$('kMore').innerHTML=o.length?`<h3>${esc(s.cookie)}의 다른 스킨</h3><div>${o.map(([x,k])=>`<button data-sk="${k}">${spr({si:k},'s',44)}${esc(skName(x))}</button>`).join('')}</div>`:'';
   $('kDex').hidden=!r;if(!$('kDlg').open)$('kDlg').showModal();addStep();$('kDlg').scrollTop=0;
 }
@@ -743,18 +747,25 @@ const relNo=r=>{const t=!!r.treasure;if(!t&&!r.cookie||!AB[r.id]?.r)return '';co
 const relText=r=>{const d=AB[r.id]?.r,m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일 출시${isRecent(d)?' (신규)':''}`:''};
 /* sharp picture over the small sheet's one */
 const sharpen=(e,u,x)=>{const im=new Image();im.src=u;im.decode().then(()=>{e.style.backgroundImage=`url(${u})`;e.style.setProperty('--x',x);e.style.setProperty('--y',0)}).catch(()=>{})};
+/* the small pictures beside the cookie; p: place in the list of the pet skin that belongs to the skin it wears */
+function trioHtml(p=-1){
+  const w=SK.list[p],two=w&&cur.petName2&&(w.pn||cur.petName)===cur.petName2?'q':'p',main=cur.cookie?'c':cur.pet?'p':'m';
+  const fig=(k,n)=>{const on=w&&k===two;return `<figure>${on?spr({si:p},'s',64):spr(cur,k,64)}<figcaption>${on?esc((w.ps||n).replace(n,'').trim())+` <span class="pw">${esc(n)}</span>`:esc(n)}</figcaption></figure>`};
+  return cur.treasure?'':[cur.pet&&main!=='p'&&fig('p',cur.petName||'펫'),cur.petName2&&fig('q',cur.petName2),cur.candy&&main!=='m'&&fig('m','마법사탕')].filter(Boolean).join('');
+}
 function dress(i){
   const s=SK.list[i],main=cur.treasure?'t':cur.cookie?'c':cur.pet?'p':'m';
   tint('dlg',s?s.cookie+'|'+s.name:cur.id);
   $('dStar').innerHTML=s?spr({si:i,z:s.z},'s',200):spr(cur,main,200);
   if(s)sharpen($('dStar').firstChild,`skinb/${s.b>>4}.webp?v=${SK.v}`,s.b%16);
   else if(main!=='m'&&!cur.noimg)sharpen($('dStar').firstChild,`big/${cur.bi>>4}.webp?v=1`,cur.bi%16);
+  $('dTrio').innerHTML=trioHtml(s&&!s.pet?petSkin(s):-1);
   $('dWhen').innerHTML=s?gmark(s.g)+esc(skName(s))+limTag(s):esc(relText(cur));
   for(const b of $('dWear').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.w===(s?i:-1));
 }
 const gmark=g=>SRANK[g]===undefined?'':`<span class="gmk${g==='레전더리'||g==='슈퍼에픽'?' gmk-l':''}" style="--g:${SRANK[g]}" role="img" aria-label="${g} 스킨" title="${g} 스킨"></span>`;
 function wearHtml(){
-  const o=cur.cookie?SK.list.map((x,k)=>[x,k]).filter(([x])=>x.g&&!x.pet&&x.cookie===cur.name):[];
+  const o=cur.cookie?SK.list.map((x,k)=>[x,k]).filter(([x])=>x.g&&!x.pet&&x.cookie===cur.name).sort((a,b)=>bySkin(a[0],b[0])):[];
   $('dWear').hidden=!o.length;
   $('dWear').innerHTML=o.length?`<h3>스킨 ${o.length}벌</h3><div><button type="button" data-w="-1" title="기본 모습" aria-label="기본 모습">${face(cur,52)}</button>${o.map(([x,k])=>`<button type="button" data-w="${k}" title="${esc(skName(x))}, ${esc(x.g)}" aria-label="${esc(skName(x))}, ${esc(x.g)}">${spr({si:k},'s',52)}${gmark(x.g)}</button>`).join('')}</div>`:'';
 }
@@ -765,8 +776,6 @@ function openDlg(id){
   $('dHead').dataset.r=RANK[cur.rarity];$('dHead').toggleAttribute('data-t',!!cur.treasure);
   const main=cur.treasure?'t':cur.cookie?'c':cur.pet?'p':'m';
   $('dNo').textContent=relNo(cur);wearHtml();dress(-1);
-  const fig=(k,t,n)=>`<figure>${spr(cur,k,64)}<figcaption>${esc(n||t)}</figcaption></figure>`;
-  $('dTrio').innerHTML=[cur.pet&&main!=='p'&&fig('p','펫',cur.petName),cur.petName2&&fig('q','펫',cur.petName2),cur.candy&&main!=='m'&&fig('m','마법사탕')].filter(Boolean).join('');
   const sk=skillHtml(cur);$('dSkill').innerHTML=sk;$('dSkill').hidden=!sk;
   $('fAbility').placeholder=cur.type==='treasure'?'보물 효과':'위 내용과 다르거나 더 적어 둘 능력';$('lAbility').textContent=cur.type==='treasure'?'보물 효과':'능력 메모';$('fAbility').value=n.ability||'';$('fTip').value=n.tip||'';$('fChg').value=n.change||'';$('fDate').value=n.changeDate||'';$('fChgNote').value=n.changeNote||'';
   $('dStatus').textContent=db?'':'저장 기능을 불러오는 중이거나 쓸 수 없어요.';
@@ -1410,7 +1419,7 @@ $('saveCommon').onclick=async()=>{
   try{D=await (await fetch('data.json?v=9')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>['커먼','레어','에픽','레전더리'].indexOf(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
   for(const r of D)byId[r.id]=r;
   fetch('hue.json?v=1').then(r=>r.json()).then(h=>{HUE=h}).catch(()=>{});
-  fetch('ability.json?v=12').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
+  fetch('ability.json?v=13').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
   loadSkins().then(()=>{const g=SGRADES.filter(g=>SK.list.some(s=>s.g===g));$('fs').innerHTML=[['','모든 등급'],...g.map(x=>[x,x])].map(([v,t],i)=>`<button data-v="${v}" aria-pressed="${!i}">${t}</button>`).join('');

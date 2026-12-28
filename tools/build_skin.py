@@ -14,6 +14,8 @@ from pathlib import Path
 from PIL import Image
 P=Path('/mnt/project-files');data,out=Path(sys.argv[1]),Path(sys.argv[2])
 # 지팡이나 더듬이가 길어 쿠키 몸이 작아 보이는 스킨은 목록과 스킨 창에서 이만큼 키운다
+# '쿠키|스킨' -> the day the skin came out (from cookierun.wiki); the site sorts by it inside a grade
+DAYS=json.loads((Path(__file__).parent.parent/'data'/'skin_dates.json').read_text(encoding='utf-8'))
 # file names that say only 한정, or nothing, for a skin whose event is known
 LIMITED={'불량 선도부장': '크럼블',
     '빛나는 왕관': '로얄클럽',
@@ -57,6 +59,8 @@ for d,pet in((P/'ALL/cookie/스킨',0),(P/'ALL/pet/스킨',1),(P/'cookie-ai/skin
         if isp and len(part)>2:e['ps']=part[2]
         if not isp and len(part)>2:e['l']=part[2]
         if not isp and e['name'] in LIMITED:e['l']=LIMITED[e['name']]
+        if not isp and (day:=DAYS.get(c+'|'+e['name'])):e['d']=day
+        elif not isp and g:print('no release day in data/skin_dates.json:',c,e['name'])
         if not isp and (c,e['name']) in ZOOM:e['z']=ZOOM[c,e['name']]
         found.append((e,f))
 def trimmed(f,box):
