@@ -46,6 +46,8 @@ for d,pet in((P/'ALL/cookie/스킨',0),(P/'ALL/pet/스킨',1),(P/'cookie-ai/skin
         if pn:e['pn']=pn
         if isp and len(part)>2:e['ps']=part[2]
         if not isp and len(part)>2:e['l']=part[2]
+        # the file name only says 한정; this one was a CookieRun Crumble reward
+        if e['name']=='불량 선도부장' and not isp:e['l']='크럼블'
         if not isp and (c,e['name']) in ZOOM:e['z']=ZOOM[c,e['name']]
         found.append((e,f))
 def trimmed(f,box):
