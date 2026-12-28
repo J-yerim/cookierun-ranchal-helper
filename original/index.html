@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿠키런 랜챌 도우미</title>
 <meta name="claude:search" content="쿠키런 랜덤 챌린지용 AI 도우미 페이지. 게임 화면 캡처를 올리고 질문하면 어떤 쿠키를 고를지 추천하고, 사진 속 쿠키와 보물을 기준 그림과 대조해 이름을 확정한다. 떼탈출 추천 쿠키, 쿠키·펫·마법사탕·보물 도감, 버프/너프 메모를 모아 둔다. 굵은 테두리를 두른 노란 띠에 게임 선택 화면 같은 쿠키 카드 세 장이 놓이고, 따뜻한 흰 바탕과 쿠키 반죽색, 버터 노랑을 쓴 탭형 화면이다. 도감에서 쿠키를 누르면 쿠키마다 다른 배경색 위에 쿠키가 크게 서고, 아래 흰 판에 능력과 스킨이 나온다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+/* 나눔스퀘어 네오 in two files: everyday letters, and the rare syllables, which load only when one is on the page */
+@font-face{font-family:"NanumSquareNeo";src:url(fonts/nanumsquareneo-core.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"NanumSquareNeo Rare";src:url(fonts/nanumsquareneo-rest.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+AC00-D7A3}
 @font-face{font-family:"CookieRun";src:url(fonts/cookierun-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"CookieRun";src:url(fonts/cookierun-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"CookieRun";src:url(fonts/cookierun-black.woff2) format("woff2");font-weight:900;font-display:swap}
@@ -17,9 +19,9 @@
 --r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "NanumSquareNeo","NanumSquareNeo Rare",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 [hidden]{display:none!important}
-h1,h2,h3{font-family:"CookieRun","Pretendard Variable",sans-serif;font-weight:700;line-height:1.15;margin:0}
+h1,h2,h3{font-family:"CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;font-weight:700;line-height:1.15;margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 
 /* top bar: the one brick-red field */
@@ -40,7 +42,12 @@ nav::-webkit-scrollbar{display:none}
 header :focus-visible{outline-color:var(--yel)}
 @media(max-width:760px){header .wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}.logo{padding:12px 20px 4px}.logo h1{font-size:21px}nav{margin:0;padding:4px 10px 8px;gap:0;justify-content:space-between}.tab{height:44px;padding:0 11px;font-size:14.5px}}
 
-main.wrap{padding-bottom:72px;min-height:70vh}
+main.wrap{position:relative;padding-bottom:72px;min-height:70vh;touch-action:pan-y pinch-zoom}
+/* 662 cards: only those near the screen are laid out, so turning to the 도감 does not stall */
+#grid .cc{content-visibility:auto;contain-intrinsic-size:auto 157px}
+/* while a finger drags the page sideways: the next page waits beside this one, cut a little below the screen so a long list is cheap to move */
+.side{position:absolute;clip-path:inset(0 -50vw calc(100% - 130vh))}
+footer{transition:opacity .15s}.swiping+footer{opacity:0}
 /* band: page title on yellow, the same on every page. */
 .band{position:relative;overflow:clip;background:var(--bd);margin:0 calc(50% - 50vw) 40px;padding:26px calc(50vw - 50%) 24px;display:flex;align-items:end;justify-content:space-between;gap:32px}
 .band h2{font-size:clamp(30px,4.2vw,44px);font-weight:900}
@@ -93,7 +100,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .hero p{font-size:18px;margin-top:14px}
 /* three face-up cards, as on the game's pick screen */
 .hand{display:flex;flex:none;min-height:190px;padding-inline-end:16px}
-.hc{position:relative;width:148px;padding:14px 0 0;border-radius:18px;background:var(--card);color:var(--ink);cursor:var(--hand);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 17px/1.2 "CookieRun","Pretendard Variable",sans-serif;box-shadow:0 8px 0 #0003}
+.hc{position:relative;width:148px;padding:14px 0 0;border-radius:18px;background:var(--card);color:var(--ink);cursor:var(--hand);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 17px/1.2 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;box-shadow:0 8px 0 #0003}
 .hc:nth-child(1){transform:rotate(-7deg) translate(12px,10px)}
 .hc:nth-child(2){transform:translateY(-6px);z-index:1}
 .hc:nth-child(3){transform:rotate(7deg) translate(-12px,10px)}
@@ -114,7 +121,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .drop:hover,.drop.on{border-color:var(--plum);background:color-mix(in srgb,var(--plum) 5%,var(--bg))}
 .drop #dropTxt{grid-column:1/-1}
 .drop .up{width:56px;height:56px;border-radius:50%;background:var(--yel);box-shadow:inset 0 -4px 0 var(--ginger);display:grid;place-items:center;margin:0 auto 12px;color:var(--yel-ink)}
-.drop b{display:block;font:700 20px/1.3 "CookieRun","Pretendard Variable",sans-serif;margin-bottom:4px}
+.drop b{display:block;font:700 20px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;margin-bottom:4px}
 .drop img{max-width:100%;max-height:300px;border-radius:10px;display:block;margin:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:3px 4px 3px 3px;font-size:14px;font-weight:600}
@@ -129,17 +136,17 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 /* the pick, as the game shows it: same cards in the same order, face down until they are recognised, a crown on the winner */
 .rh{display:grid;grid-template-columns:repeat(var(--n),minmax(0,190px));justify-content:center;gap:12px;padding-top:34px}
 .rc{position:relative;min-height:216px;padding:14px 6px 0;border:3px solid var(--soft2);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 var(--soft2)}
-.rc b{font:700 17px/1.25 "CookieRun","Pretendard Variable",sans-serif;word-break:keep-all}.rc small{font-size:13px;color:var(--mute)}
+.rc b{font:700 17px/1.25 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;word-break:keep-all}.rc small{font-size:13px;color:var(--mute)}
 .rc .pt{font-size:12.5px;line-height:1.3;color:var(--mute);word-break:keep-all}
 .rc .bf{font-size:12.5px;line-height:1.3;font-weight:700;display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;white-space:nowrap}.bf::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--bf)}
 .rc .db{font-size:12px;line-height:1.3;font-weight:700;color:var(--nerf);margin-bottom:6px;white-space:nowrap}
 .bf0{--bf:#a5681f}.bf1{--bf:#2f7be6}.bf2{--bf:#8a45d9}.bf3{--bf:linear-gradient(#a04be0,#18bfe0)}
 .rc .tr{display:flex;justify-content:center;gap:2px;min-height:32px}
-.rc .rk{align-self:stretch;margin:auto -6px 0;padding:5px 0 6px;border-radius:0 0 14px 14px;background:var(--soft2);font:700 15px/20px "CookieRun","Pretendard Variable",sans-serif}
+.rc .rk{align-self:stretch;margin:auto -6px 0;padding:5px 0 6px;border-radius:0 0 14px 14px;background:var(--soft2);font:700 15px/20px "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif}
 .rc.win{border-color:var(--yel);box-shadow:0 6px 0 var(--ginger);transform:translateY(-10px)}.rc.win .rk{background:var(--yel);color:var(--yel-ink)}
 .rc .crown{position:absolute;top:-33px;left:50%;margin-left:-25px}
 .rc.back{background:var(--hdr);border-color:var(--yel);box-shadow:0 6px 0 var(--ginger);justify-content:center;padding:0;color:var(--yel);font:900 58px/1 "CookieRun"}
-.rw{margin:18px 0 0;font:700 21px/1.4 "CookieRun","Pretendard Variable",sans-serif;text-align:center;word-break:keep-all}
+.rw{margin:18px 0 0;font:700 21px/1.4 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;text-align:center;word-break:keep-all}
 .ro{list-style:none;margin:10px auto 0;padding:0;width:fit-content;max-width:100%;font-size:15px;color:var(--mute);display:grid;gap:4px}.ro b{color:var(--ink)}
 #res:not([hidden]){margin-bottom:20px}
 .fix{margin:0 0 20px}.fix summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;list-style:none}.fix summary::-webkit-details-marker{display:none}.fix summary.warn{color:var(--nerf);font-weight:700}
@@ -150,7 +157,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .rc .crown.new{animation:crown .5s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes crown{from{transform:translateY(-46px) rotate(-18deg);opacity:0}}}
 .answer{white-space:pre-wrap;font-size:17px;line-height:1.75;max-width:68ch}
 .answer.empty{white-space:normal}
-.answer b{font-weight:700}.answer .mh{display:block;color:var(--plum);line-height:1.4;margin-bottom:6px;font-family:"CookieRun","Pretendard Variable",sans-serif;font-size:18px;margin-top:4px}
+.answer b{font-weight:700}.answer .mh{display:block;color:var(--plum);line-height:1.4;margin-bottom:6px;font-family:"CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;font-size:18px;margin-top:4px}
 .steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:0 0 30px;counter-increment:s;position:relative}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:54px;bottom:6px;border-inline-start:4px dotted var(--ginger)}
@@ -199,8 +206,8 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .cc .own{font-size:12.5px;color:var(--mute);line-height:1.3;margin-top:-2px}
 .cc .n,.cc .own{padding-inline:6px}
 .cc .n:nth-last-child(2),.cc .own{margin-bottom:6px}.cc .own:has(+.lim){margin-bottom:1px}
-.cc .n{font-family:"CookieRun","Pretendard Variable",sans-serif;font-size:15px;line-height:1.3;font-weight:700}
-#v-dex .seg button,#v-dex .rar,#dexStatus,.dh .rar,.trio figure{font-family:"CookieRun","Pretendard Variable",sans-serif}
+.cc .n{font-family:"CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;font-size:15px;line-height:1.3;font-weight:700}
+#v-dex .seg button,#v-dex .rar,#dexStatus,.dh .rar,.trio figure{font-family:"CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif}
 #v-dex .rar{font-weight:400}
 .tag{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:1px 6px}
 .tag.b{background:#1f8a68}.tag.n{background:#c62f2f}.tag.adj{background:#7a5c00}.tag.nw{background:#2f62a0}
@@ -211,10 +218,10 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .li:hover{background:var(--soft)}
 /* a line from edge to edge between the picture and the words */
 .li::after{content:"";position:absolute;inset:0 auto 0 calc(var(--sp) + 24px);border-inline-start:2px solid var(--soft2)}
-.li b{font:700 17px/1.3 "CookieRun","Pretendard Variable",sans-serif}
+.li b{font:700 17px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif}
 .li .tag{vertical-align:2px}.nb{white-space:nowrap}
 /* limited skins wear a sticker: one shape for all of them, the picture and color tell which event */
-.lim{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px 0 6px;border-radius:999px;background:var(--lb);color:var(--lc,#fff);font:400 12.5px/1 "CookieRun","Pretendard Variable",sans-serif;white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--le,color-mix(in srgb,var(--lb) 68%,#000))}
+.lim{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px 0 6px;border-radius:999px;background:var(--lb);color:var(--lc,#fff);font:400 12.5px/1 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--le,color-mix(in srgb,var(--lb) 68%,#000))}
 .lim svg{width:15px;height:15px;flex:none}
 .cc>.lim{margin:auto 0 8px}.cc>.lim+.rar{margin-top:0}
 .lim.ny{--lb:#b3261e}.lim.va{--lb:#6b3a22}.lim.wh{--lb:#fff;--lc:#a83268;--le:#e58fb3}.lim.ha{--lb:#4a2a75}.lim.an{--lb:#ffd36e;--lc:#3b2118;--le:#d99a45}.lim.gc{--lb:#27406f}.lim.wc{--lb:#11636b}.lim.ol{--lb:#2b6a9e}.lim.se{--lb:#3d6b2f}.lim.to{--lb:#5b5470}.lim.gm{--lb:#8c3a05}.lim.clb{--lb:#ffe3ea;--lc:#9c1f3d;--le:#f09db0}.lim.ot{--lb:#5a3a2b}
@@ -230,7 +237,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .dl{display:grid;gap:10px}
 @media(max-width:860px){.tier,.day{grid-template-columns:minmax(0,1fr);padding:24px 0}.th{position:static}}
 /* event finder: type a title, read the choices */
-.evf{margin-bottom:40px}.evf label{display:block;font:700 22px/1.3 "CookieRun","Pretendard Variable",sans-serif;margin-bottom:10px}
+.evf{margin-bottom:40px}.evf label{display:block;font:700 22px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;margin-bottom:10px}
 .evf input{max-width:560px}.evf .out2{display:grid;gap:14px;margin-top:14px;max-width:760px}
 .ev{background:var(--soft);border-radius:18px;padding:18px 20px}.ev h3{font-size:20px;margin:0}.ev .cond{margin:4px 0 0;color:var(--mute);font-size:15px}
 .ev dl{margin:12px 0 0;display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:8px 14px;align-items:baseline}.ev dt{background:var(--soft2);border-radius:10px;padding:4px 12px;font-weight:700;word-break:keep-all}.ev dd{margin:0;overflow-wrap:anywhere}
@@ -256,8 +263,8 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
 .dh{position:relative;padding:34px 40px 30px;min-height:368px;display:grid;grid-template:"name hero" auto "trio hero" 1fr/minmax(0,1fr) 380px;gap:22px 24px;isolation:isolate;overflow:hidden}
 .dn{grid-area:name;align-self:end;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dn .no,.dn h2,.dn .when{flex-basis:100%}
-.dn .no{font:700 20px/1 "CookieRun","Pretendard Variable",sans-serif;opacity:.72}
-.dn .when{font:400 17px/1.4 "CookieRun","Pretendard Variable",sans-serif;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dn .no{font:700 20px/1 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;opacity:.72}
+.dn .when{font:400 17px/1.4 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .dn .no:empty,.dn .when:empty{display:none}
 .dh h2{font-size:clamp(36px,5.4vw,54px);line-height:1.08;font-weight:900}
 .dh .rar{font-size:15px;font-weight:400;line-height:26px;padding:0 13px}
@@ -271,7 +278,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
 .trio figure{margin:0;width:100px;display:grid;justify-items:center;gap:4px;text-align:center;font-size:14.5px;line-height:1.3;color:var(--ink)}
 .trio .spr{--s:76px!important}
 /* the cookie changes clothes in place */
-.wear{display:flex;align-items:center;gap:6px 14px;border-top:2px dotted var(--soft2);padding-top:12px;margin-top:2px}
+.wear{display:flex;align-items:center;gap:6px 14px;border-bottom:2px dotted var(--soft2);padding:8px 0 12px}
 .wear h3{flex:none;width:128px;font-size:16px;color:var(--plum)}
 .wear>div{display:flex;flex-wrap:wrap;gap:6px}
 .wear button{border:2px solid transparent;border-radius:14px;background:var(--soft);padding:3px;line-height:0;cursor:var(--hand)}.wear button:hover{background:var(--soft2)}.wear button[aria-pressed=true]{border-color:var(--plum)}
@@ -284,14 +291,15 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
 .two{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px}
 @media(max-width:520px){.two{grid-template-columns:1fr 1fr}.two input:last-child{grid-column:1/-1}}
 .two select,.two input[type=date]{width:auto}
-.skill{margin:0;display:grid}.skill>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 14px;padding:11px 0}.skill>div+div{border-top:2px dotted var(--soft2)}.skill h3{font-size:16px;line-height:1.5;margin:0;color:var(--plum)}
-@media(max-width:700px){.skill>div{grid-template-columns:minmax(0,1fr);gap:0}}
-.skill p{margin:0;line-height:1.6}.skill .src{font-size:13px;color:var(--mute);margin:0 0 6px}
+.skill{margin:0;display:grid}.skill>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 14px;padding:8px 0}.skill>div+div{border-top:2px dotted var(--soft2)}.skill h3{font-size:16px;line-height:1.5;margin:0;color:var(--plum)}
+@media(max-width:700px){.skill>div{grid-template-columns:76px minmax(0,1fr);gap:0 12px}.skill h3{font-size:15px}.full .skill>div{grid-template-columns:minmax(0,1fr)}}
+.skill p{margin:0;line-height:1.6;white-space:pre-line}.skill h3 small{display:block;font:500 13px/1.4 "NanumSquareNeo","NanumSquareNeo Rare",sans-serif;color:var(--mute)}.skill .src{font-size:13px;color:var(--mute);margin:0 0 6px}
 /* skin window: the cookie's other skins to step through */
 .more{margin-top:20px}.more h3{font-size:16px;margin:0 0 8px;color:var(--plum)}.more>div{display:flex;flex-wrap:wrap;gap:8px}
 .more button{font:inherit;font-size:14px;font-weight:600;line-height:1.3;text-align:start;color:inherit;border:2px solid var(--soft2);background:var(--soft);border-radius:14px;padding:4px 14px 4px 6px;min-height:52px;display:flex;align-items:center;gap:8px;cursor:var(--hand)}.more button:hover{background:var(--soft2)}
 .none{grid-column:1/-1;margin:12px 0;color:var(--mute)}
-.log{margin-top:20px}.log summary{font-weight:700;font-size:15px;cursor:var(--hand);min-height:44px;display:flex;align-items:center;gap:8px}.log summary::before{content:"+";font:900 20px/1 "CookieRun";color:var(--plum)}.log[open] summary::before{content:"−"}.log .l{margin-top:4px}
+.log{margin-top:20px}.log summary{font-weight:700;font-size:15px;cursor:var(--hand);min-height:44px;display:flex;align-items:center;gap:8px}.log summary::before{content:"+";font:900 20px/1 "CookieRun";color:var(--plum)}.log[open] summary::before{content:"−"}
+.full summary{font-weight:700;font-size:15px;cursor:var(--hand);min-height:44px;display:flex;align-items:center;gap:8px}.full summary::before{content:"+";font:900 20px/1 "CookieRun";color:var(--plum)}.full[open] summary::before{content:"−"}.full{border-top:2px dotted var(--soft2)}.full .skill{background:var(--soft);border-radius:14px;padding:4px 14px;margin-bottom:12px;font-size:15px}.log .l{margin-top:4px}
 .acts{margin-top:18px}.acts #dClose,.acts #kClose{margin-inline-start:auto}
 
 footer{background:var(--soft);padding:24px 0 36px;color:var(--mute);font-size:13px;line-height:1.6}
@@ -405,8 +413,8 @@ footer p{margin:0 0 4px}
 <dialog id="dlg">
   <div class="dh" id="dHead"><button class="x" id="dX" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="star" id="dStar"></div><div class="trio" id="dTrio"></div><div class="dn"><p class="no" id="dNo" title="출시 순서" style="margin:0"></p><h2 id="dName"></h2><span class="rar" id="dRar"></span><p class="when" id="dWhen" style="margin:0"></p></div></div>
   <div class="db">
-    <div class="skill" id="dSkill" hidden></div>
     <div class="wear" id="dWear" hidden></div>
+    <div class="skill" id="dSkill" hidden></div>
     <label class="l" for="fAbility" id="lAbility" hidden>능력 요약</label>
     <textarea id="fAbility" rows="3" hidden placeholder="스킬, 펫 효과, 마법사탕 효과"></textarea>
     <label class="l" for="fTip" id="lTip">팁</label>
@@ -450,10 +458,49 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 
 /* tabs */
 const views=['ask','picks','dex','changes','season'];
-function show(v){if(!views.includes(v))v='ask';for(const x of views){$('v-'+x).hidden=x!==v}for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',t.dataset.v===v)}
+const mark=v=>{for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',t.dataset.v===v)};
+function show(v){if(!views.includes(v))v='ask';for(const x of views){$('v-'+x).hidden=x!==v}mark(v)}
 for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{location.hash=t.dataset.v};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
+
+/* swipe: on a touch screen the page follows the finger sideways and lets go into the next or previous tab */
+{const main=document.querySelector('main'),head=document.querySelector('header');
+let s=null,done=null;
+const side=d=>{ /* put the neighbour on that side, its top where this page's top would be after the turn */
+  if(s.next){s.next.hidden=true;s.next.classList.remove('side');s.next.style.cssText=''}
+  s.d=d;s.v=views[s.i+d];s.next=s.v?$('v-'+s.v):null;if(!s.next)return;
+  s.land=Math.min(scrollY,-parseFloat(getComputedStyle(head).top)||0);
+  Object.assign(s.next.style,{top:s.cur.offsetTop+scrollY-s.land+'px',left:s.cur.offsetLeft+'px',width:s.cur.offsetWidth+'px'});
+  s.next.classList.add('side');s.next.hidden=false};
+const move=(x,t='')=>{for(const [e,at] of [[s.cur,x],[s.next,x+s.d*s.w]])if(e){e.style.transition=t;e.style.transform=`translateX(${at}px)`}};
+const end=(go)=>{const q=s,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(go)mark(q.v);
+  move(go?-q.d*q.w:0,still?'none':'transform .28s cubic-bezier(.2,.75,.3,1)');
+  done=()=>{clearTimeout(q.t);done=s=null;main.classList.remove('swiping');
+    for(const e of [q.cur,q.next])if(e){e.classList.remove('side');e.style.cssText=''}
+    if(q.next)q.next.hidden=true;
+    if(go){show(q.v);scrollTo({top:q.land,behavior:'instant'});try{history.pushState(null,'','#'+q.v)}catch{location.hash=q.v}}};
+  q.t=setTimeout(done,still?0:290)};
+main.addEventListener('touchstart',e=>{done?.();
+  if(s?.on){end(false);return}
+  s=null;const p=e.touches[0],w=document.documentElement.clientWidth;
+  /* leave alone: two fingers, a zoomed page, the screen edges (the phone's own back swipe), a field being typed in, selected text */
+  if(e.touches.length>1||(visualViewport?.scale||1)>1.01||p.clientX<20||p.clientX>w-20||e.target.closest('input:focus,textarea:focus,select')||!getSelection().isCollapsed)return;
+  const i=views.findIndex(v=>!$('v-'+v).hidden);
+  s={x:p.clientX,y:p.clientY,w,i,cur:$('v-'+views[i]),on:false,d:0,next:null,log:[]}},{passive:true});
+main.addEventListener('touchmove',e=>{if(!s||done)return;const p=e.touches[0];
+  if(!s.on){const dx=p.clientX-s.x,dy=p.clientY-s.y;if(Math.hypot(dx,dy)<10)return;
+    if(e.touches.length>1||Math.abs(dx)<Math.abs(dy)*1.4){s=null;return}
+    s.on=true;s.x=p.clientX;main.classList.add('swiping');unpress()}
+  if(e.cancelable)e.preventDefault();
+  let dx=p.clientX-s.x;const d=dx<0?1:-1;if(dx&&d!==s.d)side(d);
+  s.log.push([e.timeStamp,p.clientX]);while(s.log.length>2&&e.timeStamp-s.log[0][0]>90)s.log.shift();
+  s.dx=dx;move(s.next?dx:dx*.22)},{passive:false});
+const up=e=>{if(!s||done)return;if(!s.on){s=null;return}
+  const a=s.log[0],b=s.log.at(-1),v=b&&b[0]>a[0]&&e.timeStamp-b[0]<90?(b[1]-a[1])/(b[0]-a[0]):0,dx=s.dx||0;
+  end(e.type==='touchend'&&!!s.next&&(Math.abs(v)>.35?v*dx>0&&Math.abs(dx)>24:Math.abs(dx)>s.w*.3))};
+main.addEventListener('touchend',up);main.addEventListener('touchcancel',up)}
 
 /* dex */
 /* badge for a change or release within the last month; k: c own, p/q pet. A note the user wrote wins */
@@ -614,11 +661,15 @@ function dateText(a,p=''){const u=a[p+'u'],x=a[p+'x'],n=a[p+'n'];return [!p&&a.r
 function dateOnly(a,p=''){const u=a[p+'u'],x=a[p+'x'],w=d=>isRecent(d)?'최근':'지난';return [!p&&a.r&&'출시 '+a.r+(isRecent(a.r)?' (신규)':''),u&&`${w(u)} 상향 ${u}`,x&&`${w(x)} 조정 ${x}`].filter(Boolean).join(', ')}
 function skillHtml(r){
   const a=AB[r.id];if(!a)return '';
-  const sec=(t,x)=>x&&t?`<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`:'';
-  return sec('보물 능력',a.e)+sec('쿠키 능력',a.c)+(r.cookie&&!a.m?sec('마법사탕','아직 나오지 않음.'):sec('마법사탕',a.m))+(r.type==='treasure'?sec('점수와 수치',a.v):'')
-    +sec('펫'+(r.petName?' · '+r.petName:''),a.p)+sec('펫 · '+(r.petName2||''),a.q)+(r.type==='treasure'?'':sec('점수와 수치',a.v))+sec('짝꿍 조합 보너스',a.b)
-    +sec(a.u||a.x?'최근 변경':'',dateOnly({...a,r:''}))+sec('펫 최근 변경',dateOnly(a,'p'))+sec(`펫 최근 변경 · ${r.petName2||''}`,dateOnly(a,'q'))
-    +`<p class="src">${esc(abDate)} 기준</p>`;
+  const sec=(t,x)=>x&&t?`<div><h3>${esc(t)}</h3><p>${esc(x).replace(/\d{4}-\d\d-\d\d/g,'<span class="nb">$&</span>')}</p></div>`:'';
+  const pet=(n,x)=>x?`<div><h3>펫${n?` <small>${esc(n)}</small>`:''}</h3><p>${esc(x)}</p></div>`:'',t=a.s||{},all=k=>sec('쿠키',k.c)+(r.cookie&&!a.m?sec('마법사탕','아직 나오지 않음.'):sec('마법사탕',k.m))+pet(r.petName,k.p)+pet(r.petName2,k.q);
+  const chg=[['쿠키',dateOnly({...a,r:''})],[r.petName||'펫',dateOnly(a,'p')],[r.petName2,dateOnly(a,'q')]].filter(x=>x[1]);
+  /* a line without a short form shows its full text; the fold is there only when it says more */
+  const more=r.type!=='treasure'&&(a.v||['c','m','p','q'].some(k=>t[k]&&a[k]));
+  return (r.type==='treasure'?sec('보물 능력',a.e)+sec('점수와 수치',a.v):all({c:t.c||a.c,m:t.m||a.m,p:t.p||a.p,q:t.q||a.q}))+sec('짝꿍 보너스',a.b)
+    +sec('최근 변경',chg.map(([n,d])=>r.type==='treasure'?d:n+' '+d).join('\n'))
+    +(more?`<details class="full"><summary>자세한 설명 보기</summary><div class="skill">${all(a)}${sec('점수와 수치',a.v)}</div></details>`:'')
+      +`<p class="src">${esc(abDate)} 기준</p>`;
 }
 /* only: the one pet to describe ('p' or 'q') when the capture shows which of a cookie's two pets it is */
 function skillText(r,only){let a=AB[r.id];if(!a)return '';if(only){a={...a};for(const k of ['','u','x','n'])delete a[(only==='p'?'q':'p')+k];
@@ -1257,7 +1308,7 @@ $('saveCommon').onclick=async()=>{
   try{D=await (await fetch('data.json?v=9')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>['커먼','레어','에픽','레전더리'].indexOf(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
   for(const r of D)byId[r.id]=r;
   fetch('hue.json?v=1').then(r=>r.json()).then(h=>{HUE=h}).catch(()=>{});
-  fetch('ability.json?v=11').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
+  fetch('ability.json?v=12').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
   loadSkins().then(()=>{const g=SGRADES.filter(g=>SK.list.some(s=>s.g===g));$('fs').innerHTML=[['','모든 등급'],...g.map(x=>[x,x])].map(([v,t],i)=>`<button data-v="${v}" aria-pressed="${!i}">${t}</button>`).join('');renderDex()});
