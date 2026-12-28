@@ -239,12 +239,28 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .dl{display:grid;gap:10px}
 @media(max-width:860px){.tier,.day{grid-template-columns:minmax(0,1fr);padding:24px 0}.th{position:static}}
 /* event finder: type a title, read the choices */
-.evf{margin-bottom:40px}.evf label{display:block;font:700 22px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;margin-bottom:10px}
-.evf input{max-width:560px}.evf .out2{display:grid;gap:14px;margin-top:14px;max-width:760px}
-.ev{background:var(--soft);border-radius:18px;padding:18px 20px}.ev h3{font-size:20px;margin:0}.ev .cond{margin:4px 0 0;color:var(--mute);font-size:15px}
-.ev dl{margin:12px 0 0;display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:8px 14px;align-items:baseline}.ev dt{background:var(--soft2);border-radius:10px;padding:4px 12px;font-weight:700;word-break:keep-all}.ev dd{margin:0;overflow-wrap:anywhere}
-.ev .nt{margin:10px 0 0;font-size:15px;color:var(--mute)}
-.evf details{margin-top:8px}.evf summary{min-height:44px;display:inline-flex;align-items:center;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:var(--hand);list-style:none}.evf summary::-webkit-details-marker{display:none}
+.evf{margin-bottom:28px}.evf label{display:block;font:700 20px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;margin-bottom:10px}
+.evf input{max-width:560px}#evOut:not(:empty){margin-top:18px}
+.evg{columns:2;column-gap:16px}.evg>*{break-inside:avoid}
+.ev{background:var(--soft);border-radius:18px;padding:16px 18px;margin:0 0 14px}.ev header{all:unset;display:flex;gap:10px;align-items:center;justify-content:space-between}.ev h3{font-size:18px;line-height:1.3}
+.ev small,.kv small{font:400 13.5px/1.5 "NanumSquareNeo","NanumSquareNeo Rare",sans-serif;color:var(--mute)}
+.ev .cond,.ev .nt{margin:4px 0 0;color:var(--mute);font-size:14.5px;line-height:1.5}.ev .one{margin:8px 0 0}
+.ev .ps{display:flex;flex:none}.ps button{all:unset;cursor:var(--hand);line-height:0;border-radius:12px}.ps button:hover{background:var(--soft2)}.ps button:focus-visible{outline:3px solid var(--plum)}
+.ev dl{margin:10px 0 0;display:grid;grid-template-columns:fit-content(42%) minmax(0,1fr);gap:7px 12px;align-items:baseline;line-height:1.5}.ev dt{justify-self:start;background:var(--card);border-radius:9px;padding:2px 11px;font-weight:700}.ev dd{margin:0;overflow-wrap:anywhere}.ev dd.no{color:var(--mute)}
+.ev .rar,.kv .rar{line-height:19px;padding:0 7px;vertical-align:1px}.rn{background:#756a62}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.stabs button{font:400 16px/1 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;border:2px solid var(--soft2);background:var(--card);color:var(--ink);border-radius:12px;padding:0 14px;min-height:44px;cursor:var(--hand)}
+.stabs button:hover{background:var(--soft)}.stabs button[aria-pressed=true]{background:var(--yel);border-color:var(--ginger);color:var(--yel-ink)}.stabs span{font-size:13px;margin-left:5px;opacity:.7}
+#sBody h3.sub{font-size:20px;margin:6px 0 4px}#sBody .kv+h3.sub{margin-top:28px}
+.kv{margin:0 0 18px;column-gap:40px}.kv>div{display:grid;grid-template-columns:148px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:2px solid var(--soft2)}
+.kv dt{font:400 16px/1.55 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;color:var(--plum)}.kv dd{margin:0;overflow-wrap:anywhere}.kv dd>small{display:block}
+.kv .wide{grid-template-columns:minmax(0,1fr)}
+.bar{display:flex;gap:3px;height:20px;margin:6px 0 9px}.bar i{border-radius:5px;min-width:5px}
+.leg{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:15px}.leg>span{white-space:nowrap}
+.stp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:4px;text-align:center}.stp span{background:var(--soft);border-radius:10px;padding:7px 2px;font-size:14px;line-height:1.4}.stp b{display:block;font-size:17px}
+.nms{display:flex;flex-wrap:wrap;gap:4px 14px}.nm{all:unset;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}button.nm{cursor:var(--hand)}button.nm:hover{color:var(--plum)}button.nm:focus-visible{outline:3px solid var(--plum);border-radius:8px}
+.sraw{margin-top:26px}.sraw summary{min-height:44px;display:inline-flex;align-items:center;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:var(--hand);list-style:none}.sraw summary::-webkit-details-marker{display:none}.sraw[open] summary{margin-bottom:10px}
+@media(max-width:800px){.evg{columns:1}.kv>div{grid-template-columns:104px minmax(0,1fr);gap:4px 12px}.kv dt{font-size:15px}.stabs{gap:6px}.stabs button{font-size:15px;padding:0 11px}.ev{padding:14px 15px}}
 .season{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px}
 .season>div:last-child{background:var(--soft);border-radius:22px;padding:24px;align-self:start}
 @media(max-width:900px){.season{grid-template-columns:minmax(0,1fr)}.season>div:last-child{padding:18px}}
@@ -290,6 +306,10 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
 .star{width:190px;height:190px}.star .spr,.star .noimg{--s:190px!important}.star::before{height:66px;inset:auto -4% -12px}.star::after{height:14px}
 .trio{gap:8px;flex-wrap:wrap;align-self:end}.trio figure{width:64px;font-size:13px}.trio .spr{--s:56px!important}
 .db{margin:0 10px 10px;padding:4px 16px 18px;border-radius:18px}.wear{flex-wrap:wrap}.wear h3{width:100%}}
+/* a treasure is a small flat badge with no pet beside it: smaller picture, shorter header, name level with it */
+.dh[data-t]{grid-template:"name hero"/minmax(0,1fr) 240px;min-height:0;align-items:center;padding-block:28px 36px}.dh[data-t] .dn{align-self:center}.dh[data-t] .trio{display:none}
+[data-t] .star{width:156px;height:156px}[data-t] .star .spr,[data-t] .star .noimg{--s:156px!important}[data-t] .star::before{height:54px;inset:auto -12% -14px}[data-t] .star::after{height:12px}
+@media(max-width:700px){.dh[data-t]{grid-template:"name hero"/minmax(0,1fr) 132px;gap:12px;padding:44px 24px 26px 18px}.dh[data-t] .dn{padding:0;gap:8px}.dh[data-t] h2{font-size:27px}.dh[data-t] .when{font-size:15px}[data-t] .star{width:112px;height:112px}[data-t] .star .spr,[data-t] .star .noimg{--s:112px!important}[data-t] .star::before{height:40px;inset:auto -9% -10px}}
 .two{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px}
 @media(max-width:520px){.two{grid-template-columns:1fr 1fr}.two input:last-child{grid-column:1/-1}}
 .two select,.two input[type=date]{width:auto}
@@ -384,26 +404,26 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-season" hidden>
-    <div class="band"><div><h2>시즌 정보</h2><p>랜덤 챌린지 시즌마다 폴더를 따로 둬요. 추천할 때 시즌 가산은 "현재 시즌" 폴더만 쓰고, 지난 시즌은 기록으로만 남아요.</p></div></div>
+    <div class="band"><div><h2>시즌 정보</h2><p>이번 시즌의 규칙과 이벤트를 모아 뒀어요.</p></div></div>
+    <div class="seg sfold" id="sList" role="group" aria-label="시즌"></div>
     <div class="evf">
       <label for="evq">이벤트 제목으로 선택지 찾기</label>
       <input id="evq" type="search" placeholder="예: 바다를 바라보는 마음" autocomplete="off" enterkeyhint="search">
-      <div class="out2" id="evOut" aria-live="polite"></div>
-      <details id="evAll"><summary>이번 시즌 이벤트 제목 모두 보기</summary><div class="presets" id="evTitles" style="display:flex;flex-wrap:wrap;gap:8px"></div></details>
+      <div id="evOut" aria-live="polite"></div>
     </div>
-    <div class="season"><div>
-      <div class="seg sfold" id="sList" role="group" aria-label="시즌 폴더"></div>
+    <div id="sView"><div class="stabs" id="sTabs" role="group" aria-label="볼 내용"></div><div id="sBody"><p class="hint">불러오는 중…</p></div></div>
+    <details class="sraw" id="sEdit"><summary>시즌 메모 고치기</summary><div class="season"><div>
       <label class="l" for="sName">시즌 이름</label>
       <input id="sName" placeholder="예: 스노우벨 산타 학교">
-      <label class="l" for="season">시즌 메모</label>
-      <textarea id="season" rows="16" placeholder="이 시즌의 이벤트, 가산, 좋은 버프, 주의할 디버프"></textarea>
+      <label class="l" for="sText">시즌 메모</label>
+      <textarea id="sText" rows="16" placeholder="이 시즌의 이벤트, 가산, 좋은 버프, 주의할 디버프"></textarea>
       <div class="row" style="margin-top:12px"><button class="btn" id="saveSeason">저장</button><button class="btn alt" id="setCur">현재 시즌으로 지정</button><span class="status" id="seasonStatus" style="margin:0"></span></div>
       </div><div>
       <h3>모든 시즌 공통 메모</h3>
-      <p class="hint">랜덤 챌린지 기본 규칙, 게임 업데이트(신쿠키·상향·너프)처럼 시즌과 상관없는 내용이에요. 모든 질문에 함께 전달돼요.</p>
+      <p class="hint">랜덤 챌린지 기본 규칙, 게임 업데이트처럼 시즌과 상관없는 내용이에요. 모든 질문에 함께 전달돼요.</p>
       <textarea id="common" rows="10"></textarea>
       <div class="row" style="margin-top:12px"><button class="btn" id="saveCommon">저장</button><span class="status" id="commonStatus" style="margin:0"></span></div>
-    </div></div>
+    </div></div></details>
   </section>
 </main>
 <footer><div class="wrap">
@@ -714,7 +734,7 @@ $('dWear').onclick=e=>{const b=e.target.closest('button');if(b)dress(+b.dataset.
 function openDlg(id){
   cur=byId[id];const n=notes[id]||{};
   $('dName').textContent=cur.name;$('dRar').textContent=cur.rarity;$('dRar').className='rar r'+RANK[cur.rarity];
-  $('dHead').dataset.r=RANK[cur.rarity];
+  $('dHead').dataset.r=RANK[cur.rarity];$('dHead').toggleAttribute('data-t',!!cur.treasure);
   const main=cur.treasure?'t':cur.cookie?'c':cur.pet?'p':'m';
   $('dNo').textContent=relNo(cur);wearHtml();dress(-1);
   const fig=(k,t,n)=>`<figure>${spr(cur,k,64)}<figcaption>${esc(n||t)}</figcaption></figure>`;
@@ -1243,9 +1263,9 @@ $('stop').onclick=()=>ctrl?.abort();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ans').innerText);$('askStatus').textContent='복사했어요.'}catch{$('askStatus').textContent='복사하지 못했어요. 직접 선택해서 복사해 주세요.'}};
 
 /* event finder: reads the current season's notes, one event a line: title / condition / "choice" → result */
-function eventList(){
+function eventList(text=seasons[curSeason]?.text){
   const out=[];let sec='';
-  for(const raw of String(seasons[curSeason]?.text||'').split('\n')){const h=raw.trim().match(/^\[(.+)\]$/);if(h){sec=h[1];continue}
+  for(const raw of String(text||'').split('\n')){const h=raw.trim().match(/^\[(.+)\]$/);if(h){sec=h[1];continue}
     const l=raw.trim().replace(/^[-•]\s*/,'');if(!l.includes(' / ')||/^(※|출처)/.test(l))continue;
     const e={title:'',sec,cond:[],opts:[],notes:[]};
     l.split(' / ').map(x=>x.trim()).filter(Boolean).forEach((seg,i)=>{
@@ -1271,14 +1291,58 @@ function findEvents(q){
     if(t===k)n=5;else if(t.startsWith(k))n=4;else if(t.includes(k)||(t.length>3&&k.includes(t)))n=3;else if(k.length>1&&c.includes(k))n=2;
     else if(kb.size>1){const tb=bi(t);let h=0;for(const x of kb)if(tb.has(x))h++;const f=h/kb.size;if(f>=.5)n=f}
     return {e,n}}).filter(x=>x.n).sort((a,b)=>b.n-a.n).filter((x,_,l)=>l[0].n<5||x.n===5).slice(0,6).map(x=>x.e)}
-const evCard=e=>`<article class="ev"><h3>${esc(e.title)}</h3>${e.cond.map(c=>`<p class="cond">${esc(c)}</p>`).join('')}${e.opts.length?`<dl>${e.opts.map(o=>`<dt>${esc(o.a)}</dt><dd>${esc(!o.b||o.b==='없음'?'아무 일도 없어요':o.b==='???'?'아직 알려지지 않았어요':o.b)}</dd>`).join('')}</dl>`:''}${e.notes.map(c=>`<p class="nt">${esc(c)}</p>`).join('')}</article>`;
+/* what the page shows is a short version of each line (season_short.json, keyed by the line itself). An edited line has no short version and shows as written, and the AI always reads the full text. */
+let SHORT={tabs:{},lines:{}},sTab='';
+fetch('season_short.json?v=1').then(r=>r.json()).then(j=>{SHORT=j;if(D.length)renderSeasonView()}).catch(()=>{});
+const small=t=>t.replace(/\s*\(([^()]*(?:제보|추정|의견|주의|무작위|보물 이름|이벤트|레어|에픽|순서대로|망치|저금통|젤리|깃털|절구|거품기|흑요석|다이너마이트|가위)[^()]*)\)/g,' <small>($1)</small>');
+const hl=t=>small(esc(t)).replace(/레전더리|에픽|레어|커먼/g,g=>`<span class="rar r${RANK[g]}">${g}</span>`).replace(/[+\-−][\d,.]+(?:%|만)?|티켓 \d+장/g,'<b>$&</b>');
+const picOf=n=>{for(const [k,t] of [['name',''],['petName','p'],['petName2','q']]){const r=D.find(r=>r[k]===n);if(r)return {r,k:t||(r.type==='treasure'?'t':'c')}}};
+/* cookies are only taken when the text says so ("팝콘맛 쿠키"), because many names are everyday words */
+function picsIn(t,title){let l=[];for(const r of [...D].sort((a,b)=>b.name.length-a.name.length)){const at=r.type==='treasure'?t.indexOf(r.name):title===r.name?0:t.search(new RegExp('(^|[^가-힣])'+r.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(맛)? ?쿠키'));
+  if(at<0)continue;l.push({r,at});t=t.replace(r.name,'\u0001'.repeat(r.name.length))}
+  return l.sort((a,b)=>a.at-b.at).slice(0,3).map(({r})=>`<button type="button" data-id="${r.id}" aria-label="${esc(r.name)} 보기">${spr(r,r.type==='treasure'?'t':'c',46)}</button>`).join('')}
+function evCard(e){
+  let {title,cond,opts,notes}=e;cond=cond.map(c=>c.replace(/\s*\(정리글:[^)]*\)/g,''));notes=[...notes,...cond.filter(c=>c[0]==='※').map(c=>c.slice(1).trim())];cond=cond.filter(c=>c[0]!=='※');
+  const ps=picsIn([title,...cond].join(' / '),title);let one='';
+  if(title[0]==='('&&cond.length)[title,cond]=[cond[0],[title.replace(/[()]/g,''),...cond.slice(1)]];
+  if(!opts.length&&cond.length){one=cond.at(-1);cond=cond.slice(0,-1);
+    const l=one.split(/, (?=성공|실패|\d번)/).map(x=>x.match(/^(\S.*?)\s+(?:(?:선물 )?티켓 )?(\d+장|\?\?\?)\s*(?:\((.*)\))?$/));
+    if(l.every(Boolean)){one='';opts=l.map(m=>({a:m[1].replace(/ 시$/,''),b:m[2]==='???'?m[2]:'티켓 '+m[2]}));notes=[...l.map(m=>m[3]).filter(Boolean),...notes.filter(n=>!/성공하면 선물 티켓/.test(n))]}}
+  return `<article class="ev"><header><h3>${small(esc(title))}</h3>${ps?`<span class="ps">${ps}</span>`:''}</header>${cond.map(c=>`<p class="cond">${small(esc(c))}</p>`).join('')}${one?`<p class="one">${hl(one)}</p>`:''}${opts.length?`<dl>${opts.map(o=>{const no=!o.b||o.b==='없음'||o.b==='???';return `<dt>${esc(o.a)}</dt><dd${no?' class="no"':''}>${no?(o.b==='???'?'아직 몰라요':'아무 일도 없어요'):hl(o.b)}</dd>`}).join('')}</dl>`:''}${notes.map(c=>`<p class="nt">${esc(c)}</p>`).join('')}</article>`}
+/* a value that is a list of names is shown as the names with their pictures */
+function names(v){let hit=0,all=0;const h=v.split(/, /).map(g=>g.split(/ \+ (?!\d)/).map(x=>{const n=x.replace(/\s+[+\d(].*$/,''),p=picOf(n);all++;if(n.length>12)hit=-99;if(!p)return `<span class="nm">${hl(x)}</span>`;hit++;return `<button type="button" class="nm" data-id="${p.r.id}">${spr(p.r,p.k,34)}${hl(x)}</button>`}).join('<span class="nm">+</span>')).join('');return hit*2>all?`<span class="nms">${h}</span>`:''}
+const seg=g=>RANK[g]===undefined?'rn':'r'+RANK[g];
+function kvRow(i){
+  const val=i.v?names(i.v)||hl(i.v):'';
+  return `<div${i.bar||i.steps?' class="wide"':''}><dt>${esc(i.k)}</dt><dd>${val}${i.v2?`<small>${esc(i.v2)}</small>`:''}${i.bar?`<div class="bar" aria-hidden="true">${i.bar.map(([g,n])=>`<i class="${seg(g)}" style="flex:${+n}"></i>`).join('')}</div><div class="leg">${i.bar.map(([g,,t])=>`<span><span class="rar ${seg(g)}">${esc(g)}</span> ${esc(t)}</span>`).join('')}</div>`:''}${i.steps?`<div class="stp">${i.steps.map(([a,b])=>`<span>${esc(a)}<b>${esc(b)}</b></span>`).join('')}</div>`:''}</dd></div>`}
+function sections(text,first){
+  const out=[];let c={t:first,l:[]};
+  for(const raw of String(text||'').split('\n')){const l=raw.trim(),h=l.match(/^\[(.+?)\]\s*(.*)$/);
+    if(h){out.push(c);c={t:h[2]?first:h[1],l:[]}}else if(l&&!/^출처/.test(l))c.l.push(l)}
+  out.push(c);return out.filter(x=>x.l.length&&!(x.t===first&&out.length>1&&x.l.every(l=>l[0]==='※')))}
+function seasonTabs(){
+  const m=new Map(),add=(k,x)=>m.set(k,[...(m.get(k)||[]),x]);
+  for(const x of sections(seasons[selSeason]?.text,'시즌 메모'))add(SHORT.tabs[x.t]||x.t.replace(/\s*[(:].*$/,''),x);
+  for(const x of sections(common,'공통 규칙')){const u=x.t.match(/^게임 업데이트\s*([^:(]*)/);u?add('게임 업데이트',{...x,sub:u[1].trim()}):add('공통 규칙',x)}
+  return m}
+function renderSeasonView(){
+  const m=seasonTabs();if(!m.has(sTab))sTab=[...m.keys()][0]||'';
+  const part=x=>{const ev=[],kv=[];for(const l of x.l){const s=SHORT.lines[l];if(s){kv.push(...s);continue}
+      const e=eventList(`[${x.t}]\n${l}`)[0];if(e){ev.push(e);continue}
+      const t=l.replace(/^[-•※]\s*/,''),k=t.match(/^([^:(]{1,14}):\s*(.+)$/);kv.push(k?{k:k[1],v:k[2]}:{k:'',v:t})}
+    return {ev,kv,sub:x.sub}};
+  const P=new Map([...m].map(([k,l])=>[k,l.map(part)]));
+  $('sTabs').innerHTML=[...P].map(([k,l])=>{const n=l.reduce((a,x)=>a+x.ev.length,0);return `<button type="button" data-k="${esc(k)}" aria-pressed="${k===sTab}">${esc(k)}${n?`<span>${n}개</span>`:''}</button>`}).join('');
+  $('sBody').innerHTML=(P.get(sTab)||[]).map(x=>(x.sub?`<h3 class="sub">${esc(x.sub)}</h3>`:'')+(x.kv.length?`<dl class="kv evg">${x.kv.map(kvRow).join('')}</dl>`:'')+(x.ev.length?`<div class="evg">${x.ev.map(evCard).join('')}</div>`:'')).join('')||'<p class="hint">아직 적힌 시즌 정보가 없어요.</p>';
+}
+$('sTabs').onclick=e=>{const b=e.target.closest('button');if(b){sTab=b.dataset.k;renderSeasonView();[...$('sTabs').children].find(x=>x.dataset.k===sTab)?.focus({preventScroll:true})}};
+$('sBody').onclick=$('evOut').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openDlg(b.dataset.id)};
 function renderEvents(){
-  const q=$('evq').value.trim(),l=findEvents(q),all=eventList();
-  $('evOut').innerHTML=l.map(evCard).join('')||(q&&evKey(q)?`<p class="hint">${all.length?'이번 시즌 정보에 그 제목이 없어요. 제목 일부만 적거나 아래에서 골라 보세요.':'이번 시즌에 적힌 이벤트가 없어요.'}</p>`:'');
-  $('evAll').hidden=!all.length;$('evTitles').innerHTML=all.map(e=>`<button type="button">${esc(e.title)}</button>`).join('');
+  const q=$('evq').value.trim(),on=!!evKey(q),l=findEvents(q);
+  $('evOut').innerHTML=l.length?`<div class="evg">${l.map(evCard).join('')}</div>`:on?'<p class="hint">이번 시즌 정보에 그 제목이 없어요. 제목 일부만 적거나 검색을 지우고 아래에서 골라 보세요.</p>':'';
+  $('sView').hidden=l.length>0;
 }
 $('evq').oninput=renderEvents;
-$('evTitles').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('evq').value=b.textContent;$('evAll').open=false;renderEvents();$('evq').scrollIntoView({block:'center'})};
 
 /* season */
 const NEW='__new__';
@@ -1286,16 +1350,16 @@ function seasonOrder(){return Object.entries(seasons).sort((a,b)=>(b[0]===curSea
 function renderSeasons(){
   renderEvents();
   $('sList').innerHTML=seasonOrder().map(([id,v])=>`<button type="button" data-id="${esc(id)}" aria-pressed="${id===selSeason}">${esc(v.name||'이름 없음')}${id===curSeason?'<span class="cur">현재</span>':''}</button>`).join('')+`<button type="button" data-id="${NEW}" aria-pressed="${selSeason===NEW}">+ 새 시즌</button>`;
-  $('setCur').hidden=!selSeason||selSeason===NEW||selSeason===curSeason;
+  $('setCur').hidden=!selSeason||selSeason===NEW||selSeason===curSeason;renderSeasonView();
 }
-function pickSeason(id){selSeason=id;const v=seasons[id]||{};$('sName').value=id===NEW?'':v.name||'';$('season').value=id===NEW?'':v.text||'';$('seasonStatus').textContent='';renderSeasons()}
-$('sList').onclick=e=>{const b=e.target.closest('button');if(b)pickSeason(b.dataset.id)};
+function pickSeason(id){selSeason=id;const v=seasons[id]||{};$('sName').value=id===NEW?'':v.name||'';$('sText').value=id===NEW?'':v.text||'';$('seasonStatus').textContent='';renderSeasons()}
+$('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';pickSeason(b.dataset.id);if(b.dataset.id===NEW)$('sEdit').open=true}};
 async function writeMeta(){season=seasons[curSeason]?.text??season;await db.doc('meta/season').set({current:curSeason,common,text:season,updated:new Date().toISOString()})}
 $('saveSeason').onclick=async()=>{
   if(!db){$('seasonStatus').textContent='지금은 저장할 수 없어요.';return}
   const name=$('sName').value.trim();if(!name){$('seasonStatus').textContent='시즌 이름을 적어 주세요.';return}
   $('seasonStatus').textContent='저장 중…';
-  try{const isNew=!selSeason||selSeason===NEW,id=isNew?'s'+Date.now():selSeason,v={name,text:$('season').value,start:isNew?today():(seasons[id]?.start||''),updated:new Date().toISOString()};
+  try{const isNew=!selSeason||selSeason===NEW,id=isNew?'s'+Date.now():selSeason,v={name,text:$('sText').value,start:isNew?today():(seasons[id]?.start||''),updated:new Date().toISOString()};
     await db.doc('seasons/'+id).set(v);seasons[id]=v;
     if(isNew&&!curSeason)curSeason=id;
     if(id===curSeason)await writeMeta();
@@ -1309,7 +1373,7 @@ $('setCur').onclick=async()=>{
 $('saveCommon').onclick=async()=>{
   if(!db){$('commonStatus').textContent='지금은 저장할 수 없어요.';return}
   $('commonStatus').textContent='저장 중…';
-  try{common=$('common').value;await writeMeta();$('commonStatus').textContent='저장했어요.'}catch{$('commonStatus').textContent='저장하지 못했어요.'}
+  try{common=$('common').value;await writeMeta();renderSeasonView();$('commonStatus').textContent='저장했어요.'}catch{$('commonStatus').textContent='저장하지 못했어요.'}
 };
 
 /* load */
@@ -1326,12 +1390,12 @@ $('saveCommon').onclick=async()=>{
   const t=setTimeout(()=>{if(!db)$('seasonStatus').textContent='메모를 불러오지 못했어요.'},10000);
   try{
     db=await claude.use('db');
-    if(!db){clearTimeout(t);$('seasonStatus').textContent='로그인해야 메모를 저장할 수 있어요.';return}
+    if(!db){clearTimeout(t);$('seasonStatus').textContent='로그인해야 메모를 저장할 수 있어요.';$('sBody').innerHTML='<p class="hint">로그인하면 시즌 정보가 보여요.</p>';return}
     db.collection('notes').onSnapshot(s=>{clearTimeout(t);for(const d of s.docs)notes[d.id]=d.data();renderDex();renderChanges()},()=>{});
     db.doc('meta/treasureGuide').get().then(p=>{tGuide=p.exists?String(p.data().text||''):''}).catch(()=>{});
     db.doc('meta/picks').get().then(p=>{picks=p.exists?p.data():null;renderPicks()}).catch(()=>{$('picks').innerHTML='<p class="hint">추천 목록을 불러오지 못했어요.</p>'});
     const ss=await db.doc('meta/season').get();clearTimeout(t);
-    if(ss.exists){const m=ss.data();season=m.text||'';common=m.common||'';curSeason=m.current||'';if(!$('common').value)$('common').value=common}
+    if(ss.exists){const m=ss.data();season=m.text||'';common=m.common||'';curSeason=m.current||'';if(!$('common').value)$('common').value=common;renderSeasonView()}
     db.collection('seasons').onSnapshot(q=>{for(const d of q.docs)seasons[d.id]=d.data();if(seasons[curSeason])season=seasons[curSeason].text||'';
       if(!selSeason||(selSeason!==NEW&&!seasons[selSeason]))pickSeason(seasons[curSeason]?curSeason:(seasonOrder()[0]||[NEW])[0]);else renderSeasons()},()=>{});
   }catch{clearTimeout(t)}
