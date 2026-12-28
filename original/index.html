@@ -6,9 +6,11 @@
 <title>쿠키런 랜챌 도우미</title>
 <meta name="claude:search" content="쿠키런 랜덤 챌린지용 AI 도우미 페이지. 게임 화면 캡처를 올리고 질문하면 어떤 쿠키를 고를지 추천하고, 사진 속 쿠키와 보물을 기준 그림과 대조해 이름을 확정한다. 떼탈출 추천 쿠키, 쿠키·펫·마법사탕·보물 도감, 버프/너프 메모를 모아 둔다. 굵은 테두리를 두른 노란 띠에 게임 선택 화면 같은 쿠키 카드 세 장이 놓이고, 따뜻한 흰 바탕과 쿠키 반죽색, 버터 노랑을 쓴 탭형 화면이다. 도감에서 쿠키를 누르면 쿠키마다 다른 배경색 위에 쿠키가 크게 서고, 아래 흰 판에 능력과 스킨이 나온다.">
 <style>
-/* 나눔스퀘어 네오 in two files: everyday letters, and the rare syllables, which load only when one is on the page */
-@font-face{font-family:"NanumSquareNeo";src:url(fonts/nanumsquareneo-core.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"NanumSquareNeo Rare";src:url(fonts/nanumsquareneo-rest.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+AC00-D7A3}
+/* 나눔스퀘어 네오, one plain file per weight: the variable one did not show on a Windows PC. Rare syllables are apart and load only when one is on the page */
+@font-face{font-family:"NanumSquareNeo";src:url(fonts/nanumsquareneo-regular-core.woff2) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"NanumSquareNeo";src:url(fonts/nanumsquareneo-bold-core.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"NanumSquareNeo Rare";src:url(fonts/nanumsquareneo-regular-rest.woff2) format("woff2");font-weight:100 500;font-display:swap;unicode-range:U+AC00-D7A3}
+@font-face{font-family:"NanumSquareNeo Rare";src:url(fonts/nanumsquareneo-bold-rest.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+AC00-D7A3}
 @font-face{font-family:"CookieRun";src:url(fonts/cookierun-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"CookieRun";src:url(fonts/cookierun-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"CookieRun";src:url(fonts/cookierun-black.woff2) format("woff2");font-weight:900;font-display:swap}
