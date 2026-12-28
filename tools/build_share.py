@@ -33,6 +33,7 @@ cut('      <div class="seg sfold" id="sList"','    </div></div>\n  </section>\n<
       <div class="answer" id="common"></div>
 ''')
 r('.season textarea{min-height:360px}\n.season #common{min-height:220px}','.season .answer{font-size:16px;overflow-wrap:anywhere}')
+r('.skill .src{','#dNote{border-top:2px dotted var(--soft2)}\n.skill .src{')  # 배포용에는 hue.json도 함께 올린다
 cut('    <label class="l" for="fAbility"','    <div class="row acts">','    <div class="skill" id="dNote" hidden></div>\n')
 r('      <button class="btn" id="dSave">저장</button>\n      <button class="btn alt" id="dDraft">AI로 초안 채우기</button>\n      <button class="btn alt" id="dPick">','      <button class="btn" id="dPick">')
 r("curSeason='',selSeason='',db=null,","curSeason='',selSeason='',")
@@ -44,6 +45,7 @@ cut("  $('fAbility').placeholder","$('dlg').showModal();",'''  const sec=(t,x)=>
 cut("$('fChg').onchange","$('dPick').onclick",'')
 cut("/* season */","/* load */",'''/* season */
 function renderSeasons(){
+  renderEvents();
   const l=Object.entries(seasons).sort((a,b)=>(b[0]===curSeason)-(a[0]===curSeason)||String(b[1].start||'').localeCompare(String(a[1].start||'')));
   $('sList').innerHTML=l.map(([id,v])=>`<button type="button" data-id="${esc(id)}" aria-pressed="${id===selSeason}">${esc(v.name||'이름 없음')}${id===curSeason?'<span class="cur">현재</span>':''}</button>`).join('');
   const t=seasons[selSeason]?.text;$('season').innerHTML=t?md(t):'<span class="hint">아직 적힌 시즌 정보가 없어요.</span>';
