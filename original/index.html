@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿠키런 랜챌 도우미</title>
-<meta name="claude:search" content="쿠키런 랜덤 챌린지용 AI 도우미 페이지. 게임 화면 캡처를 올리고 질문하면 어떤 쿠키를 고를지 추천하고, 사진 속 쿠키와 보물을 기준 그림과 대조해 이름을 확정한다. 떼탈출 추천 쿠키, 쿠키·펫·마법사탕·보물 도감, 버프/너프 메모를 모아 둔다. 버터 노랑 띠에 게임 선택 화면 같은 쿠키 카드 세 장이 놓이고, 따뜻한 흰 바탕과 쿠키 반죽색, 버터 노랑을 쓴 탭형 화면이다. 도감에서 쿠키를 누르면 쿠키마다 다른 배경색 위에 쿠키가 크게 서고, 아래 흰 판에 능력과 스킨이 나온다.">
+<meta name="claude:search" content="쿠키런 랜덤 챌린지용 AI 도우미 페이지. 게임 화면 캡처를 올리고 질문하면 어떤 쿠키를 고를지 추천하고, 사진 속 쿠키와 보물을 기준 그림과 대조해 이름을 확정한다. 떼탈출 추천 쿠키, 쿠키·펫·마법사탕·보물 도감, 버프/너프 메모를 모아 둔다. 굵은 테두리를 두른 노란 띠에 게임 선택 화면 같은 쿠키 카드 세 장이 놓이고, 따뜻한 흰 바탕과 쿠키 반죽색, 버터 노랑을 쓴 탭형 화면이다. 도감에서 쿠키를 누르면 쿠키마다 다른 배경색 위에 쿠키가 크게 서고, 아래 흰 판에 능력과 스킨이 나온다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 @font-face{font-family:"CookieRun";src:url(fonts/cookierun-regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -36,20 +36,41 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
 nav::-webkit-scrollbar{display:none}
 .tab{flex:none;border:0;border-radius:999px;background:none;color:#f3d6cb;font-family:inherit;font-weight:600;font-size:15px;line-height:1;padding:0 16px;height:44px;cursor:var(--hand)}
-.tab:hover{color:#fff;background:#0002}
 .tab[aria-selected=true]{color:var(--yel-ink);background:var(--yel);font-weight:700}
 header :focus-visible{outline-color:var(--yel)}
 @media(max-width:760px){header .wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}.logo{padding:12px 20px 4px}.logo h1{font-size:21px}nav{margin:0;padding:4px 10px 8px;gap:0;justify-content:space-between}.tab{height:44px;padding:0 11px;font-size:14.5px}}
 
 main.wrap{padding-bottom:72px;min-height:70vh}
-/* band: page title on butter yellow, the same on every page and the same yellow as the open tab and the frame of the cookie window. The cookies stand on a floor. */
-.band{--bd:light-dark(#ffd97f,#4a3512);--fl:light-dark(#f7c14f,#6b4d17);position:relative;overflow:clip;background:var(--bd);margin:0 calc(50% - 50vw) 40px;padding:28px calc(50vw - 50%) 24px;display:flex;align-items:end;justify-content:space-between;gap:32px}
+/* band: page title on yellow, the same on every page. */
+.band{position:relative;overflow:clip;background:var(--bd);margin:0 calc(50% - 50vw) 40px;padding:26px calc(50vw - 50%) 24px;display:flex;align-items:end;justify-content:space-between;gap:32px}
 .band h2{font-size:clamp(30px,4.2vw,44px);font-weight:900}
-.band p{margin:10px 0 0;max-width:56ch}
-.crew{position:relative;isolation:isolate;display:flex;align-items:end;flex:none;min-height:116px;margin-bottom:-24px}
-.crew::before{content:"";position:absolute;z-index:-1;inset:auto -30px -34px;height:78px;border-radius:50%;background:var(--fl)}
-.crew .spr{margin-inline:-5px}
-@media(max-width:760px){.band{padding-block:18px 14px;margin-bottom:26px}.crew{display:none}}
+.band p{margin:8px 0 0;max-width:86ch}
+@media(max-width:760px){.band{padding-block:18px 14px;margin-bottom:26px}}
+
+/* the menu bar and the band only: neo-brutalist, thick dark outlines, flat strong colors, hard shadows. Everything below the band stays soft. */
+header,.band{--ln:light-dark(#20120b,#0c0705);--ink:light-dark(#20120b,#fff6e8);--hdr:light-dark(#ad4a38,#6f3024);--yel:#f3d483;--yel-ink:#20120b;border-bottom:3px solid var(--ln)}
+/* the top bar is the front of an oven: a knob for every page, turned and lit on the open one, and two courses of brick under the panel */
+.logo i{position:relative;width:42px;height:40px;padding-top:9px;border-radius:9px;border:3px solid var(--ln);background:linear-gradient(var(--ln) 0 0) 0 9px/100% 3px no-repeat,radial-gradient(circle 2px,var(--ln) 96%,#0000) 4px 0/9px 9px repeat-x,linear-gradient(#f4e6cd 9px,var(--yel) 0);box-shadow:none;font-size:16px}
+header .wrap{min-height:70px}
+.brick{display:block;width:100%;height:24px;background:var(--ln);border-top:3px solid var(--ln);box-sizing:content-box}
+.b1{fill:light-dark(#c8694f,#84402f)}.b2{fill:light-dark(#d98363,#96503a)}.b3{fill:light-dark(#b9593f,#743626)}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:0 13px 0 9px}
+.knob{position:relative;flex:none;width:24px;height:24px;border-radius:50%;border:3px solid var(--ln);background:#f4e6cd;rotate:-50deg;transition:rotate .35s cubic-bezier(.3,1.5,.5,1),background .2s}
+.knob::before{content:"";position:absolute;left:50%;top:-1px;width:4px;height:10px;margin-left:-2px;border-radius:0 0 2px 2px;background:var(--ln)}
+.tab[aria-selected=true] .knob{rotate:50deg;background:#e8824e}
+@media(prefers-reduced-motion:reduce){.knob{transition:none}}
+nav{padding:5px}
+.tab{-webkit-tap-highlight-color:transparent;color:#fff;font-weight:700;border:3px solid transparent;border-radius:10px}
+@media(hover:hover){.tab:not([aria-selected=true]):hover{background:#0003}}
+/* a finger leaves :hover on the tab it pressed: the open tab never takes the hover color */
+.tab[aria-selected=true]{color:var(--yel-ink);background:var(--yel);border-color:var(--ln);box-shadow:3px 3px 0 var(--ln)}
+.band{--bd:light-dark(#f3d483,#57441f)}
+.band .hc{border:3px solid var(--ln);border-radius:12px;box-shadow:5px 5px 0 var(--ln)}.band .hc .rar{border-top:3px solid var(--ln)}
+@media(hover:hover){.band .hc:hover{box-shadow:8px 8px 0 var(--ln)}}
+@media(max-width:940px){.tab{flex-direction:column;justify-content:center;gap:5px;height:58px;padding:0 8px;font-size:14px}.knob{width:22px;height:22px}}
+/* phone: the knob sits over its name, and the logo row scrolls away so the bar stays low */
+@media(max-width:760px){header{top:-54px}header .wrap{min-height:0}.logo{height:54px;padding:8px 20px 0}nav{padding:4px 10px 9px}.tab{padding:0 6px}}
+@media(max-width:380px){nav{padding-inline:7px}.tab{padding:0 4px;font-size:13px}}
 
 /* controls */
 .btn{border:0;border-radius:14px;padding:0 20px;font-family:inherit;font-weight:700;font-size:16px;cursor:var(--hand);min-height:44px;background:var(--yel);color:var(--yel-ink);box-shadow:inset 0 -4px 0 var(--ginger);padding-bottom:4px}
@@ -72,7 +93,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .hero p{font-size:18px;margin-top:14px}
 /* three face-up cards, as on the game's pick screen */
 .hand{display:flex;flex:none;min-height:190px;padding-inline-end:16px}
-.hc{position:relative;width:148px;padding:14px 0 0;border:4px solid light-dark(#fff,var(--yel));border-radius:18px;background:var(--card);color:var(--ink);cursor:var(--hand);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 17px/1.2 "CookieRun","Pretendard Variable",sans-serif;box-shadow:0 8px 0 #0003}
+.hc{position:relative;width:148px;padding:14px 0 0;border-radius:18px;background:var(--card);color:var(--ink);cursor:var(--hand);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 17px/1.2 "CookieRun","Pretendard Variable",sans-serif;box-shadow:0 8px 0 #0003}
 .hc:nth-child(1){transform:rotate(-7deg) translate(12px,10px)}
 .hc:nth-child(2){transform:translateY(-6px);z-index:1}
 .hc:nth-child(3){transform:rotate(7deg) translate(-12px,10px)}
@@ -103,7 +124,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:var(--hand);min-height:36px;text-align:start}
 .presets button:hover{border-color:var(--plum);color:var(--plum)}
 .go{margin-top:16px}.go .btn{min-height:52px}.go .btn:first-child{flex:1}
-.out{scroll-margin-top:84px}@media(max-width:760px){.out{scroll-margin-top:112px}}
+.out{scroll-margin-top:116px}@media(max-width:760px){.out{scroll-margin-top:114px}}
 .oh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:10px}.oh h2{font-size:26px}
 /* the pick, as the game shows it: same cards in the same order, face down until they are recognised, a crown on the winner */
 .rh{display:grid;grid-template-columns:repeat(var(--n),minmax(0,190px));justify-content:center;gap:12px;padding-top:34px}
@@ -186,10 +207,12 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .dot{position:absolute;top:10px;left:10px;width:8px;height:8px;border-radius:50%;background:var(--plum)}
 
 /* lists */
-.li{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--soft2);border-radius:16px;padding:10px 12px;cursor:var(--hand);font:inherit;color:inherit;text-align:start;width:100%}
+.li{--sp:72px;position:relative;display:flex;gap:26px;align-items:center;background:var(--card);border:2px solid var(--soft2);border-radius:16px;padding:10px 12px;cursor:var(--hand);font:inherit;color:inherit;text-align:start;width:100%}
 .li:hover{background:var(--soft)}
+/* a line from edge to edge between the picture and the words */
+.li::after{content:"";position:absolute;inset:0 auto 0 calc(var(--sp) + 24px);border-inline-start:2px solid var(--soft2)}
 .li b{font:700 17px/1.3 "CookieRun","Pretendard Variable",sans-serif}
-.li .tag{vertical-align:2px}
+.li .tag{vertical-align:2px}.nb{white-space:nowrap}
 /* limited skins wear a sticker: one shape for all of them, the picture and color tell which event */
 .lim{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px 0 6px;border-radius:999px;background:var(--lb);color:var(--lc,#fff);font:400 12.5px/1 "CookieRun","Pretendard Variable",sans-serif;white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--le,color-mix(in srgb,var(--lb) 68%,#000))}
 .lim svg{width:15px;height:15px;flex:none}
@@ -200,10 +223,10 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .tier:first-child,.day:first-child{border-top:0;padding-top:0}
 .tier h3,.day h3{font-size:24px;line-height:1.25}
 .tier p,.day p{margin:8px 0 0;color:var(--mute);font-size:15px}
-.th{position:sticky;top:92px;align-self:start}
+.th{position:sticky;top:122px;align-self:start}
 .pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pk .li small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:3px}
-.list .li{align-items:flex-start}
+.list .li{--sp:64px}.list .li>span:last-child{align-self:center}
 .dl{display:grid;gap:10px}
 @media(max-width:860px){.tier,.day{grid-template-columns:minmax(0,1fr);padding:24px 0}.th{position:static}}
 /* event finder: type a title, read the choices */
@@ -280,13 +303,13 @@ footer p{margin:0 0 4px}
 <header><div class="wrap">
   <div class="logo"><i aria-hidden="true">랜</i><h1>쿠키런 랜챌 도우미</h1></div>
   <nav role="tablist" aria-label="화면">
-    <button class="tab" role="tab" data-v="ask" aria-selected="true">질문하기</button>
-    <button class="tab" role="tab" data-v="picks" aria-selected="false">추천 쿠키</button>
-    <button class="tab" role="tab" data-v="dex" aria-selected="false">도감</button>
-    <button class="tab" role="tab" data-v="changes" aria-selected="false">버프·너프</button>
-    <button class="tab" role="tab" data-v="season" aria-selected="false">시즌 정보</button>
+    <button class="tab" role="tab" data-v="ask" aria-selected="true"><i class="knob" aria-hidden="true"></i>질문하기</button>
+    <button class="tab" role="tab" data-v="picks" aria-selected="false"><i class="knob" aria-hidden="true"></i>추천 쿠키</button>
+    <button class="tab" role="tab" data-v="dex" aria-selected="false"><i class="knob" aria-hidden="true"></i>도감</button>
+    <button class="tab" role="tab" data-v="changes" aria-selected="false"><i class="knob" aria-hidden="true"></i>버프·너프</button>
+    <button class="tab" role="tab" data-v="season" aria-selected="false"><i class="knob" aria-hidden="true"></i>시즌 정보</button>
   </nav>
-</div></header>
+</div><svg class="brick" aria-hidden="true"><defs><pattern id="brickP" width="112" height="24" patternUnits="userSpaceOnUse"><path class="b1" d="M0 0h53v10.5h-53zM84 13.5h28v10.5h-28zM0 13.5h25v10.5h-25z"/><path class="b2" d="M56 0h53v10.5h-53z"/><path class="b3" d="M28 13.5h53v10.5h-53z"/></pattern></defs><rect width="100%" height="24" fill="url(#brickP)"/></svg></header>
 <main class="wrap">
   <section id="v-ask">
     <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키와 보물을 알아보고 골라 드려요.</p></div><div class="hand" id="hand" role="group" aria-label="신규 쿠키와 버프 쿠키"></div></div>
@@ -324,12 +347,12 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-picks" hidden>
-    <div class="band"><div><h2>떼탈출 추천 쿠키</h2><p id="picksSrc">어떤 떼탈출에서든 키워 두면 좋은 쿠키예요. 질문할 때도 이 목록을 함께 참고해요.</p></div><div class="crew" data-n="무화과,복숭아,슈가글라스" aria-hidden="true"></div></div>
+    <div class="band"><div><h2>떼탈출 추천 쿠키</h2><p id="picksSrc">어떤 떼탈출에서든 키워 두면 좋은 쿠키예요. 질문할 때도 이 목록을 함께 참고해요.</p></div></div>
     <div id="picks"><p class="hint">불러오는 중…</p></div>
   </section>
 
   <section id="v-dex" hidden>
-    <div class="band"><div><h2>도감</h2><p>쿠키, 펫, 보물을 누르면 능력을 볼 수 있어요. 보물에 팁을 적어 두면 답이 더 정확해져요.</p></div><div class="crew" data-n="달빛술사,용감한 쿠키,바다요정" aria-hidden="true"></div></div>
+    <div class="band"><div><h2>도감</h2><p>쿠키, 펫, 보물을 누르면 능력을 볼 수 있어요. 보물에 팁을 적어 두면 답이 더 정확해져요.</p></div></div>
     <div class="filters">
       <input id="search" type="search" placeholder="쿠키, 펫, 보물, 스킨 이름으로 찾기">
       <div class="segs">
@@ -345,13 +368,13 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-changes" hidden>
-    <div class="band"><div><h2>최근 버프·너프</h2><p>오늘부터 한 달 전까지 바뀐 것을 최근 순서로 보여줘요. 도감의 "버프·너프 기록 적기"에 적으면 그 내용이 먼저 보여요.</p></div><div class="crew" data-n="고블린,버터베어,슈톨렌" aria-hidden="true"></div></div>
+    <div class="band"><div><h2>최근 버프·너프</h2><p>오늘부터 한 달 전까지 바뀐 것을 최근 순서로 보여줘요. 도감의 "버프·너프 기록 적기"에 적으면 그 내용이 먼저 보여요.</p></div></div>
     <div class="filters"><div class="segs"><div class="seg" id="gt" data-v="" role="group" aria-label="종류"><button data-v="" aria-pressed="true">전체</button><button data-v="cookie" aria-pressed="false">쿠키</button><button data-v="pet" aria-pressed="false">펫</button><button data-v="treasure" aria-pressed="false">보물</button></div></div></div>
     <div class="list" id="chg"></div>
   </section>
 
   <section id="v-season" hidden>
-    <div class="band"><div><h2>시즌 정보</h2><p>랜덤 챌린지 시즌마다 폴더를 따로 둬요. 추천할 때 시즌 가산은 "현재 시즌" 폴더만 쓰고, 지난 시즌은 기록으로만 남아요.</p></div><div class="crew" data-n="눈설탕,에그노그,슈톨렌" aria-hidden="true"></div></div>
+    <div class="band"><div><h2>시즌 정보</h2><p>랜덤 챌린지 시즌마다 폴더를 따로 둬요. 추천할 때 시즌 가산은 "현재 시즌" 폴더만 쓰고, 지난 시즌은 기록으로만 남아요.</p></div></div>
     <div class="evf">
       <label for="evq">이벤트 제목으로 선택지 찾기</label>
       <input id="evq" type="search" placeholder="예: 바다를 바라보는 마음" autocomplete="off" enterkeyhint="search">
@@ -544,7 +567,7 @@ function tiersNow(){
 function renderPicks(){
   if(!picks||!Array.isArray(picks.tiers)){$('picks').innerHTML='<p class="hint">아직 추천 목록이 없어요.</p>';return}
   if(picks.source)$('picksSrc').textContent='어떤 떼탈출에서든 키워 두면 좋은 쿠키예요. 질문할 때도 이 목록을 함께 참고해요. 출처: '+picks.source;
-  $('picks').innerHTML=tiersNow().map(t=>`<div class="tier"><div><div class="th"><h3>${esc(t.title)}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:''}</div></div><div class="pk">${(t.cookies||[]).map(c=>{const r=byName(c.name);return `<button class="li"${r?` data-id="${r.id}"`:''}>${r?face(r,72):'<span class="spr" style="--s:72px"></span>'}<span><b>${esc(c.name)}</b>${r?tagHtml(recentTag(r),1)+tagHtml(recentTag(r,'p'),1,'펫 ')+tagHtml(recentTag(r,'q'),1,'펫 '):''}${c.note?`<small>${esc(c.note)}</small>`:''}</span></button>`}).join('')}</div></div>`).join('');
+  $('picks').innerHTML=tiersNow().map(t=>`<div class="tier"><div><div class="th"><h3>${esc(t.title)}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:''}</div></div><div class="pk">${(t.cookies||[]).map(c=>{const r=byName(c.name);return `<button class="li"${r?` data-id="${r.id}"`:''}>${r?face(r,72):'<span class="spr" style="--s:72px"></span>'}<span><b>${esc(c.name)}</b>${r?tagHtml(recentTag(r),1)+tagHtml(recentTag(r,'p'),1,'펫 ')+tagHtml(recentTag(r,'q'),1,'펫 '):''}${c.note?`<small>${esc(c.note).replace(/\d{4}-\d\d-\d\d/g,'<span class="nb">$&</span>')}</small>`:''}</span></button>`}).join('')}</div></div>`).join('');
 }
 $('picks').onclick=e=>{const b=e.target.closest('.li[data-id]');if(b)openDlg(b.dataset.id)};
 function picksText(){return picks&&Array.isArray(picks.tiers)?tiersNow().map(t=>`${t.title}${t.desc?' ('+t.desc+')':''}: `+(t.cookies||[]).map(c=>{const r=byName(c.name),t=r&&recentTag(r),pt=r&&(recentTag(r,'p')||recentTag(r,'q')),x=[c.note,t&&'최근 한 달 '+t,pt&&'펫 최근 한 달 '+pt].filter(Boolean).join(', ');return c.name+(x?'('+x+')':'')}).join(', ')).join('\n'):'(없음)'}
@@ -563,13 +586,12 @@ function changeRows(){
   return out.sort((a,b)=>b.d.localeCompare(a.d));
 }
 const dayName=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?(m[1]===today().slice(0,4)?'':m[1]+'년 ')+`${+m[2]}월 ${+m[3]}일`:d||'날짜 없음'};
-/* art: up to two cookies released within the last month plus the latest buffed ones, three cards in all, and the cookies standing on each page's band */
+/* art: up to two cookies released within the last month plus the latest buffed ones, three cards in all */
 function renderArt(){
   const a=r=>AB[r.id]||{},C=D.filter(r=>r.cookie&&!r.noimg&&r.type!=='treasure');
   const fresh=C.filter(r=>isRecent(a(r).r)).sort((x,y)=>a(y).r.localeCompare(a(x).r)).slice(0,2);
   const buffed=C.filter(r=>a(r).u&&!isRecent(a(r).x)&&!fresh.includes(r)).sort((x,y)=>a(y).u.localeCompare(a(x).u)).slice(0,3-fresh.length);
   $('hand').innerHTML=[...fresh,...buffed].map(r=>`<button type="button" class="hc" data-id="${r.id}">${tagHtml(recentTag(r))}${face(r,112)}<span>${esc(r.name)}</span><span class="rar r${RANK[r.rarity]}">${esc(r.rarity)}</span></button>`).join('');
-  for(const e of document.querySelectorAll('.crew'))e.innerHTML=e.dataset.n.split(',').map(n=>D.find(r=>r.cookie&&!r.noimg&&r.name===n)).filter(Boolean).map(r=>face(r,116)).join('');
 }
 $('hand').onclick=e=>{const b=e.target.closest('.hc');if(b)openDlg(b.dataset.id)};
 function renderChanges(){
