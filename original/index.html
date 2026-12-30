@@ -178,7 +178,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 /* sprites */
 .noimg{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--s)*.8);height:calc(var(--s)*.8);margin:calc(var(--s)*.1);border-radius:50%;background:rgba(120,100,80,.16);color:var(--mute);font-size:calc(var(--s)*.38);font-weight:700;flex:none}
 .spr{display:inline-block;width:var(--s);height:var(--s);background-repeat:no-repeat;background-size:calc(var(--s)*16) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);flex:none}
-.spr.c{background-image:url(cookie.webp?v=4)}.spr.p{background-image:url(pet.webp?v=3)}.spr.q{background-image:url(pet2.webp?v=3)}.spr.m{background-image:url(candy.webp?v=2)}.spr.t{background-image:url(treasure.webp)}.spr.s{background-image:var(--skins);transform-origin:50% 96%}
+.spr.c{background-image:url(cookie.webp?v=5)}.spr.p{background-image:url(pet.webp?v=4)}.spr.q{background-image:url(pet2.webp?v=3)}.spr.m{background-image:url(candy.webp?v=4)}.spr.t{background-image:url(treasure.webp?v=2)}.spr.s{background-image:var(--skins);transform-origin:50% 96%}
 /* a skin whose staff or feelers reach far past the body is enlarged (z in skin.json), so the cookie itself matches its neighbours */
 .spr.s[style*="scale"]{translate:0 1.5%}
 
@@ -280,6 +280,14 @@ dialog::backdrop{background:#2a140c88}
 @media(hover:hover){dialog::backdrop{backdrop-filter:blur(2px)}}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:var(--hand)}.x:hover{background:var(--soft2)}
 dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
+/* scrollbars, for a mouse only (phones keep their own): a round pill with no arrows and no strip behind it, kept clear of the window's round corners */
+@media(hover:hover) and (pointer:fine){
+::-webkit-scrollbar{width:14px;height:14px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}::-webkit-scrollbar-button{display:none}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 30%,var(--bgc,var(--bg))) content-box;border:4px solid transparent;border-radius:99px;min-height:56px}
+::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--ink) 50%,var(--bgc,var(--bg)));border-width:3px}::-webkit-scrollbar-thumb:active{background-color:color-mix(in srgb,var(--ink) 65%,var(--bgc,var(--bg)));border-width:3px}
+dialog::-webkit-scrollbar-track{margin-block:20px}textarea::-webkit-scrollbar-track{margin-block:8px}
+@supports not selector(::-webkit-scrollbar){dialog,textarea{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 35%,var(--bgc,var(--bg))) transparent}}
+}
 /* the stage: the whole window takes the cookie's own color (hue.json), the cookie stands large on a disc, and what it does is written on the white sheet under it. No rays or bursts here. */
 #dlg,#kDlg{--h:30;--sa:12%;--bgc:light-dark(hsl(var(--h) var(--sa) 81%),hsl(var(--h) var(--sa) 18%));--flc:light-dark(hsl(var(--h) var(--sa) 71%),hsl(var(--h) var(--sa) 26%));max-width:960px;border:4px solid var(--yel);background:var(--bgc)}
 .dh{position:relative;padding:28px 40px 30px;display:grid;grid-template:"name hero" auto "trio hero" 1fr/minmax(0,1fr) 300px;gap:18px 24px;isolation:isolate;overflow:hidden}
@@ -415,7 +423,7 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-season" hidden>
-    <div class="band"><div><h2>시즌 정보</h2><p>이번 시즌의 규칙과 이벤트를 모아 뒀어요.</p></div></div>
+    <div class="band"><div><h2>시즌 정보</h2><p>이번 시즌의 규칙과 이벤트를 모아 뒀어요.<span id="sSrc"></span></p></div></div>
     <div class="seg sfold" id="sList" role="group" aria-label="시즌"></div>
     <div class="evf">
       <label for="evq">이벤트 제목으로 선택지 찾기</label>
@@ -442,6 +450,7 @@ footer p{margin:0 0 4px}
   <p>이 콘텐츠는 데브시스터즈의 제휴, 후원 또는 승인을 받지 않은 콘텐츠입니다. This content is not affiliated, sponsored or approved by Devsisters.</p>
   <p>게임 이미지와 명칭의 권리는 데브시스터즈에 있습니다.</p>
   <p>이 사이트에는 데브시스터즈에서 제작한 <a href="https://www.cookierunfont.com" target="_blank" rel="noopener" style="color:inherit">쿠키런 글꼴</a>을 사용했습니다.</p>
+  <p>틀린 정보나 오류를 찾으면 <a href="https://github.com/J-yerim/cookierun-ranchal-helper/issues" target="_blank" rel="noopener" style="color:inherit">제보해 주세요</a>.</p>
 </div></footer>
 
 <dialog id="dlg">
@@ -550,11 +559,11 @@ main.addEventListener('touchend',up);main.addEventListener('touchcancel',up)}
 function recentTag(r,k='c'){
   const n=notes[r.id]||{},a=AB[r.id]||{},q=k==='c'?'':k;
   if(!q&&n.change)return !n.changeDate||isRecent(n.changeDate)?n.change:'';
-  return !q&&isRecent(a.r)?'신규':isRecent(a[q+'x'])?'조정':isRecent(a[q+'u'])?'버프':'';
+  return !q&&isNew(a.r)?'신규':isRecent(a[q+'x'])?'조정':isRecent(a[q+'u'])?'버프':'';
 }
 const TAGC={버프:'b',너프:'n',조정:'adj',신규:'nw'};
 const tagHtml=(t,inline,pre='')=>t?`<span class="tag ${TAGC[t]||'n'}"${inline?' style="position:static;margin-inline-start:4px"':''}>${esc(pre+t)}</span>`:'';
-const changedNow=r=>['c','p','q'].some(k=>recentTag(r,k));
+const changedNow=r=>isRecent(AB[r.id]?.r)||['c','p','q'].some(k=>recentTag(r,k));
 function renderDex(){
   const q=$('search').value.trim(),fr=$('fr').dataset.v,fm=$('fm').dataset.v,ft=$('ft').dataset.v;
   const P=[];for(const r of D){if(r.pet)P.push({r,k:'p',n:r.petName||r.name,rr:r.petRar||r.rarity});if(r.pet2)P.push({r,k:'q',n:r.petName2,rr:r.petRar2||r.rarity})}
@@ -584,7 +593,7 @@ function renderDex(){
 }
 /* skins: pictures and names listed in skin.json (cookie skins carry a grade; the few cut from captures have none and are only for comparing) */
 const SK={list:[],ok:false};let skP=null;
-const loadSkins=()=>skP||(skP=fetch('skin.json?v=5').then(r=>r.json()).then(j=>{SK.list=j.list||[];SK.v=j.v;SK.ok=true;document.documentElement.style.setProperty('--skins',`url("skin.webp?v=${j.v||1}")`)}).catch(()=>{skP=null}));
+const loadSkins=()=>skP||(skP=fetch('skin.json?v=6').then(r=>r.json()).then(j=>{SK.list=j.list||[];SK.v=j.v;SK.ok=true;document.documentElement.style.setProperty('--skins',`url("skin.webp?v=${j.v||1}")`)}).catch(()=>{skP=null}));
 const skName=s=>s.pet&&s.g==='레전더리'?s.ps.replace(petName(s),'').trim():/^\d*$/.test(s.name)?'이름 확인 중':s.name;
 /* the pet skins that come with a cookie skin, and the cookie skin a pet skin comes with, as places in the list */
 const petSkins=s=>SK.list.flatMap((x,k)=>!s.pet&&x.pet&&x.cookie===s.cookie&&x.m===s.name?k:[]);
@@ -680,8 +689,8 @@ function tiersNow(){
   const up=[];
   for(const c of changeRows().filter(c=>(c.k==='cookie'||c.k==='pet')&&isRecent(c.d)&&c.tag!=='너프')){
     const hit=now.find(n=>n.name===c.r.name)||up.find(n=>n.name===c.r.name);
-    if(hit){hit.note+=' · '+lab(c);hit.show.push(say(c))}else up.push({name:c.r.name,note:lab(c),show:[say(c)]})}
-  const list=[...now,...up];
+    if(hit){if(c.d>hit.d)hit.d=c.d;hit.note+=' · '+lab(c);hit.show.push(say(c))}else up.push({name:c.r.name,d:c.d,note:lab(c),show:[say(c)]})}
+  const list=[...now,...up].sort((a,b)=>b.d.localeCompare(a.d));   // latest day first; on the same day a release goes before a buff
   return picks.tiers.map(t=>/신쿠키/.test(t.title)&&list.length?{...t,title:'신쿠키·상향 쿠키 전형',desc:'최근 한 달 안에 나왔거나 상향된 쿠키와 펫. 나오면 우선 고려',cookies:list}:t);
 }
 function renderPicks(){
@@ -706,12 +715,12 @@ function changeRows(){
   return out.sort((a,b)=>b.d.localeCompare(a.d));
 }
 const dayName=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?(m[1]===today().slice(0,4)?'':m[1]+'년 ')+`${+m[2]}월 ${+m[3]}일`:d||'날짜 없음'};
-/* art: up to two cookies released within the last month plus the latest buffed ones, three cards in all */
+/* art: up to two cookies from the latest release day plus the latest buffed ones, three cards in all */
 function renderArt(){
   const a=r=>AB[r.id]||{},C=D.filter(r=>r.cookie&&!r.noimg&&r.type!=='treasure');
-  const fresh=C.filter(r=>isRecent(a(r).r)).sort((x,y)=>a(y).r.localeCompare(a(x).r)).slice(0,2);
+  const fresh=C.filter(r=>isNew(a(r).r)).sort((x,y)=>a(y).r.localeCompare(a(x).r)).slice(0,2);
   const buffed=C.filter(r=>a(r).u&&!isRecent(a(r).x)&&!fresh.includes(r)).sort((x,y)=>a(y).u.localeCompare(a(x).u)).slice(0,3-fresh.length);
-  $('hand').innerHTML=[...fresh,...buffed].map(r=>`<button type="button" class="hc" data-id="${r.id}">${tagHtml(recentTag(r))}${face(r,112)}<span>${esc(r.name)}</span><span class="rar r${RANK[r.rarity]}">${esc(r.rarity)}</span></button>`).join('');
+  $('hand').innerHTML=[...fresh,...buffed].map(r=>`<button type="button" class="hc" data-id="${r.id}">${tagHtml(recentTag(r)||(fresh.includes(r)?'':'버프'))}${face(r,112)}<span>${esc(r.name)}</span><span class="rar r${RANK[r.rarity]}">${esc(r.rarity)}</span></button>`).join('');
 }
 $('hand').onclick=e=>{const b=e.target.closest('.hc');if(b)openDlg(b.dataset.id)};
 function renderChanges(){
@@ -728,10 +737,12 @@ $('chg').onclick=e=>{if(e.target.id==='chgMore'){chgAll=true;renderChanges();ret
 /* "recent" means within one month before today */
 const monthAgo=()=>{const d=new Date(),m=d.getMonth();d.setMonth(m-1);if(d.getMonth()===m)d.setDate(0);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const isRecent=d=>!!d&&d>=monthAgo();
-function dateText(a,p=''){const u=a[p+'u'],x=a[p+'x'],n=a[p+'n'];return [!p&&a.r&&'출시 '+a.r+(isRecent(a.r)?' (신규)':''),u&&`${isRecent(u)?'최근 상향':'지난 상향'} ${u}${n&&!x?' ('+n+')':''}`,x&&`${isRecent(x)?'최근 조정':'지난 조정'}(좋아진 점과 나빠진 점이 함께 있음) ${x}${n?' ('+n+')':''}`].filter(Boolean).join(', ')}
+/* 신규 goes only on what came out on the latest release day so far */
+const isNew=d=>isRecent(d)&&d===Object.values(AB).reduce((m,a)=>a.r>m&&a.r<=today()?a.r:m,'');
+function dateText(a,p=''){const u=a[p+'u'],x=a[p+'x'],n=a[p+'n'];return [!p&&a.r&&'출시 '+a.r+(isNew(a.r)?' (신규)':''),u&&`${isRecent(u)?'최근 상향':'지난 상향'} ${u}${n&&!x?' ('+n+')':''}`,x&&`${isRecent(x)?'최근 조정':'지난 조정'}(좋아진 점과 나빠진 점이 함께 있음) ${x}${n?' ('+n+')':''}`].filter(Boolean).join(', ')}
 /* abilities (ability.json): c cookie, m candy, b pair bonus, p/q pets, e/v treasure effect and values */
 /* 도감 shows only when something changed; what changed is in the 버프·너프 tab */
-function dateOnly(a,p=''){const u=a[p+'u'],x=a[p+'x'],w=d=>isRecent(d)?'최근':'지난';return [!p&&a.r&&'출시 '+a.r+(isRecent(a.r)?' (신규)':''),u&&`${w(u)} 상향 ${u}`,x&&`${w(x)} 조정 ${x}`].filter(Boolean).join(', ')}
+function dateOnly(a,p=''){const u=a[p+'u'],x=a[p+'x'],w=d=>isRecent(d)?'최근':'지난';return [!p&&a.r&&'출시 '+a.r+(isNew(a.r)?' (신규)':''),u&&`${w(u)} 상향 ${u}`,x&&`${w(x)} 조정 ${x}`].filter(Boolean).join(', ')}
 function skillHtml(r){
   const a=AB[r.id];if(!a)return '';
   const sec=(t,x)=>x&&t?`<div><h3>${esc(t)}</h3><p>${esc(x).replace(/\d{4}-\d\d-\d\d/g,'<span class="nb">$&</span>')}</p></div>`:'';
@@ -756,7 +767,7 @@ const tint=(d,k)=>{const h=HUE[k]||[30,12];$(d).style.setProperty('--h',h[0]);$(
 /* place in order of release, counted within cookies and within treasures */
 const relNo=r=>{const t=!!r.treasure;if(!t&&!r.cookie||!AB[r.id]?.r)return '';const key=x=>AB[x.id].r+RANK[x.rarity]+(x.name==='용감한 쿠키'?'':x.name);
   return String(D.filter(x=>(t?x.treasure:x.cookie)&&AB[x.id]?.r&&key(x)<key(r)).length+1).padStart(3,'0')};
-const relText=r=>{const d=AB[r.id]?.r,m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일 출시${isRecent(d)?' (신규)':''}`:''};
+const relText=r=>{const d=AB[r.id]?.r,m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일 출시${isNew(d)?' (신규)':''}`:''};
 /* sharp picture over the small sheet's one */
 const sharpen=(e,u,x)=>{const im=new Image();im.src=u;im.decode().then(()=>{e.style.backgroundImage=`url(${u})`;e.style.setProperty('--x',x);e.style.setProperty('--y',0)}).catch(()=>{})};
 /* what the pets of the open cookie wear: {p,q} = place in the list of the skin on the first and the second pet */
@@ -863,7 +874,7 @@ let found=null,lastQ='',verdict=null,shotsDone=null;
 
 /* sprite sheets as images, for candidate boards sent to Claude */
 const sheets={};
-const sheetImg=k=>sheets[k]||(sheets[k]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=({c:'cookie.webp?v=4',t:'treasure.webp',p:'pet.webp?v=3',q:'pet2.webp?v=3',s:'skin.webp?v='+(SK.v||1)})[k]}));
+const sheetImg=k=>sheets[k]||(sheets[k]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=({c:'cookie.webp?v=5',t:'treasure.webp?v=2',p:'pet.webp?v=4',q:'pet2.webp?v=3',s:'skin.webp?v='+(SK.v||1)})[k]}));
 async function board(cards){
   const S=96,P=8,W=8*(S+P)+P,lab=22;let rows=[];
   for(const c of cards){rows.push({title:c.label+' 쿠키 후보',k:'c',list:c.cookieC});c.trC.forEach((l,j)=>rows.push({title:`${c.label} 보물 ${j+1} 후보`,k:'t',list:l}))}
@@ -1406,6 +1417,8 @@ function seasonTabs(){
   for(const x of sections(common,'공통 규칙')){const u=x.t.match(/^게임 업데이트\s*([^:(]*)/);u?add('게임 업데이트',{...x,sub:u[1].trim()}):add('공통 규칙',x)}
   return m}
 function renderSeasonView(){
+  /* whose post the season text was written from: its own 출처 line, without the count of events and the note after it */
+  const src=(seasons[selSeason]?.text||'').match(/^출처:\s*(.+)$/m)?.[1].split(/\.\s/)[0].replace(/,\s*\d+\/\d+(?=\))/,'').replace(/\.$/,'');$('sSrc').textContent=src?' 참고: '+src:'';
   const m=seasonTabs();if(!m.has(sTab))sTab=[...m.keys()][0]||'';
   const part=x=>{const ev=[],kv=[];for(const l of x.l){const s=SHORT.lines[l];if(s){kv.push(...s);continue}
       const e=eventList(`[${x.t}]\n${l}`)[0];if(e){ev.push(e);continue}
@@ -1459,10 +1472,10 @@ $('saveCommon').onclick=async()=>{
 /* load */
 (async()=>{
   $('dexStatus').textContent='도감 불러오는 중…';
-  try{D=await (await fetch('data.json?v=9')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>['커먼','레어','에픽','레전더리'].indexOf(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
+  try{D=await (await fetch('data.json?v=10')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>['커먼','레어','에픽','레전더리'].indexOf(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
   for(const r of D)byId[r.id]=r;
-  fetch('hue.json?v=7').then(r=>r.json()).then(h=>{HUE=h}).catch(()=>{});
-  fetch('ability.json?v=13').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
+  fetch('hue.json?v=8').then(r=>r.json()).then(h=>{HUE=h}).catch(()=>{});
+  fetch('ability.json?v=17').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
   loadSkins().then(()=>{const g=SGRADES.filter(g=>SK.list.some(s=>s.g===g));$('fs').innerHTML=[['','모든 등급'],...g.map(x=>[x,x])].map(([v,t],i)=>`<button data-v="${v}" aria-pressed="${!i}">${t}</button>`).join('');
