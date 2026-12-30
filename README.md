@@ -92,7 +92,7 @@ flowchart LR
 |---|---|
 | 새 쿠키, 펫, 보물 | `data.json` 맨 끝에 추가하고 그림판을 다시 만들기 |
 | 능력, 출시일, 버프와 너프 | `ability.json` |
-| 새 스킨 | `ALL/`의 스킨 폴더에 그림을 넣고 `tools/build_skin.py` 실행. 출시일은 `data/skin_dates.json` |
+| 새 스킨 | `ALL/`의 스킨 폴더에 그림을 넣고 `tools/build_skin.py` 실행. 출시일은 `data/skin_dates.json`, 파일 이름에 없는 펫 스킨의 한정 표시는 `data/pet_limited.json` |
 | 시즌 정보, 추천 쿠키, 보물 팁 | 관리용 사이트에서 수정. 배포용에는 `guide.json`으로 들어감 |
 
 패치노트를 반영하는 자세한 순서는 [`data/ability/업데이트_절차.md`](data/ability/업데이트_절차.md)에 있습니다.

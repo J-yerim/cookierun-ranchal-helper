@@ -19,6 +19,8 @@ P=Path('/mnt/project-files');data,out=Path(sys.argv[1]),Path(sys.argv[2])
 DAYS=json.loads((Path(__file__).parent.parent/'data'/'skin_dates.json').read_text(encoding='utf-8'))
 # '쿠키|펫|펫 스킨' -> the cookie skin it comes with (from cookierun.wiki); a pet skin sold on its own is not listed
 PAIRS=json.loads((Path(__file__).parent.parent/'data'/'skin_pairs.json').read_text(encoding='utf-8'))
+# '쿠키|펫|펫 스킨' -> the event of a pet skin whose file name says nothing; the same as its cookie skin's
+PET_LIMITED=json.loads((Path(__file__).parent.parent/'data'/'pet_limited.json').read_text(encoding='utf-8'))
 # file names that say only 한정, or nothing, for a skin whose event is known
 LIMITED={'불량 선도부장': '크럼블',
     '빛나는 왕관': '로얄클럽',
@@ -65,6 +67,7 @@ for d,pet in((P/'ALL/cookie/스킨',0),(P/'ALL/pet/스킨',1),(P/'cookie-ai/skin
         # a legendary pet skin comes out with the cookie skin of the same name
         day=DAYS.get('|'.join([c,pn or r['petName'],e['name']])) if isp else ''
         if isp and (m:=PAIRS.get('|'.join([c,pn or r['petName'],e['name']]))):e['m']=m
+        if isp and (x:=PET_LIMITED.get('|'.join([c,pn or r['petName'],e['name']]))):e['l']=x
         if day:=day or DAYS.get(c+'|'+e['name']):e['d']=day
         elif g:print('no release day in data/skin_dates.json:',c,e['name'])
         if not isp and (c,e['name']) in ZOOM:e['z']=ZOOM[c,e['name']]
