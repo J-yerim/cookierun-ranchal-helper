@@ -21,17 +21,10 @@ def cut(a,z,b):
     assert s.count(a)==1,(s.count(a),a[:70]); i=s.index(a); j=s.index(z,i); s=s[:i]+b+s[j:]
 r('<title>쿠키런 랜챌 도우미</title>','<title>랜챌 도우미</title>')
 r('도감, 버프/너프 메모를 모아 둔다.','도감, 버프/너프, 시즌 정보를 모아 둔 읽기 전용 배포판이다.')
-r('<span>도감 메모와 시즌 메모를 함께 보고 1순위에 왕관을 씌워요. 이유도 알려줘요.</span>','<span>도감과 시즌 정보를 함께 보고 1순위에 왕관을 씌워요. 이유도 알려줘요.</span>')
 r('<p class="status" id="askStatus"></p>','<p class="hint" style="margin:12px 0 0">캡처를 올리면 각자의 Claude 계정으로 바로 물어봐요. 로그인한 뒤 AI 사용을 허용해 주세요. 도감과 추천 쿠키는 그냥 볼 수 있어요.</p>\n        <p class="status" id="askStatus"></p>')
 r('능력을 볼 수 있어요. 보물에 팁을 적어 두면 답이 더 정확해져요.','능력을 볼 수 있어요. 자주 쓰는 보물에는 팁도 적어 뒀어요.')
 r('최근 순서로 보여줘요. 도감의 "버프·너프 기록 적기"에 적으면 그 내용이 먼저 보여요.','최근 순서로 보여줘요.')
-cut('<div class="band"><div><h2>시즌 정보','</p></div>','<div class="band"><div><h2>시즌 정보</h2><p>시즌마다 이벤트와 가산을 모아 뒀어요. 추천할 때는 현재 시즌과 공통 정보만 쓰고, 지난 시즌은 기록이에요.')
-cut('      <div class="seg sfold" id="sList"','    </div></div>\n  </section>\n</main>','''      <div class="seg sfold" id="sList" role="group" aria-label="시즌"></div>
-      <div class="answer" id="season"><span class="hint">불러오는 중…</span></div>
-      </div><div>
-      <h3>모든 시즌 공통 정보</h3>
-      <div class="answer" id="common"></div>
-''')
+cut('    <details class="sraw" id="sEdit">','</details>','    <details class="sraw"><summary>줄이지 않은 원문 보기</summary><div class="season"><div class="answer" id="sText"></div><div class="answer" id="common"></div></div>')
 r('.season textarea{min-height:360px}\n.season #common{min-height:220px}','.season .answer{font-size:16px;overflow-wrap:anywhere}')
 r('.skill .src{','#dNote{border-top:2px dotted var(--soft2)}\n.skill .src{')  # 배포용에는 hue.json도 함께 올린다
 cut('    <label class="l" for="fAbility"','    <div class="row acts">','    <div class="skill" id="dNote" hidden></div>\n')
@@ -43,16 +36,18 @@ cut("  $('fAbility').placeholder","$('dlg').showModal();",'''  const sec=(t,x)=>
   $('dNote').innerHTML=nt;$('dNote').hidden=!nt;
   ''')
 cut("$('fChg').onchange","$('dPick').onclick",'')
-cut("/* season */","/* load */",'''/* season */
-function renderSeasons(){
-  renderEvents();
-  const l=Object.entries(seasons).sort((a,b)=>(b[0]===curSeason)-(a[0]===curSeason)||String(b[1].start||'').localeCompare(String(a[1].start||'')));
+cut("const NEW='__new__';","function renderSeasons","")
+cut("  $('sList').innerHTML=seasonOrder()","\n}",'''  const l=Object.entries(seasons).sort((a,b)=>(b[0]===curSeason)-(a[0]===curSeason)||String(b[1].start||'').localeCompare(String(a[1].start||'')));
   $('sList').innerHTML=l.map(([id,v])=>`<button type="button" data-id="${esc(id)}" aria-pressed="${id===selSeason}">${esc(v.name||'이름 없음')}${id===curSeason?'<span class="cur">현재</span>':''}</button>`).join('');
-  const t=seasons[selSeason]?.text;$('season').innerHTML=t?md(t):'<span class="hint">아직 적힌 시즌 정보가 없어요.</span>';
-}
-$('sList').onclick=e=>{const b=e.target.closest('button');if(b){selSeason=b.dataset.id;renderSeasons()}};
-
-''')
+  const t=seasons[selSeason]?.text;$('sText').innerHTML=t?md(t):'';renderSeasonView();''')
+cut("function pickSeason(id)","$('sList').onclick",'')
+cut("$('sList').onclick","async function writeMeta","$('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeason=b.dataset.id;renderSeasons()}};\n")
+cut("async function writeMeta","\n/* ",'')
+# 인식 학습 자료 저장(labels)은 원본 전용. 방문자 캡처는 저장하지 않는다
+i,j=s.index('/* labels: a card picture'),s.index('/* /labels */\n'); s=s[:i]+s[j+len('/* /labels */\n'):]
+for a in(',...keepCrop(c.crop)',',...keepCrop(crops[i])'): r(a,'')
+r('stampFound(await recognize())','await recognize()')
+assert s.count(';labelSoon()')==2; s=s.replace(';labelSoon()','')
 r('[모든 시즌 공통 메모 - 사용자가 적음,','[모든 시즌 공통 메모 - 운영자가 정리함,')
 r('(이름 없음)\'} - 사용자가 적음, 우선 반영.','(이름 없음)\'} - 운영자가 정리함, 우선 반영.')
 r('최근 버프/너프는 사용자가 적은 것으로 가장 우선','최근 버프/너프는 운영자가 적은 것으로 가장 우선')
@@ -66,10 +61,10 @@ cut("  const t=setTimeout(()=>{if(!db)","})();\n}\n</script>",'''  try{
     $('common').innerHTML=md(common);renderSeasons();
     renderDex();renderChanges();renderPicks();
   }catch{
-    $('season').textContent='시즌 정보를 불러오지 못했어요.';$('picks').innerHTML='<p class="hint">추천 목록을 불러오지 못했어요.</p>';
+    $('sBody').innerHTML='<p class="hint">시즌 정보를 불러오지 못했어요.</p>';$('picks').innerHTML='<p class="hint">추천 목록을 불러오지 못했어요.</p>';
   }
 ''')
 r("claude.use('sample').then","(window.claude?.use?claude.use('sample'):Promise.resolve(null)).then")
-assert not re.search(r"\bdb\.(doc|coll)|[(!]db\b|dSave|dDraft|fAbility|fChg|fTip|saveSeason|saveCommon|setCur|\bsName|seasonStatus",s),re.findall(r".{30}\bdb\b.{30}",s)
+assert not re.search(r"\bdb\.(doc|coll)|[(!]db\b|dSave|dDraft|fAbility|fChg|fTip|saveSeason|saveCommon|setCur|labels/|keepCrop|stampFound|labelSoon|\bsName|seasonStatus",s),re.findall(r".{30}\bdb\b.{30}",s)
 open('site/index.html','w',encoding='utf-8').write(s)
 print(len(notes),len(s))
