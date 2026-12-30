@@ -359,7 +359,7 @@ footer p{margin:0 0 4px}
 </div><svg class="brick" aria-hidden="true"><defs><pattern id="brickP" width="112" height="24" patternUnits="userSpaceOnUse"><path class="b1" d="M0 0h53v10.5h-53zM84 13.5h28v10.5h-28zM0 13.5h25v10.5h-25z"/><path class="b2" d="M56 0h53v10.5h-53z"/><path class="b3" d="M28 13.5h53v10.5h-53z"/></pattern></defs><rect width="100%" height="24" fill="url(#brickP)"/></svg></header>
 <main class="wrap">
   <section id="v-ask">
-    <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키와 보물을 알아보고 골라 드려요.</p></div><div class="hand" id="hand" role="group" aria-label="신규 쿠키와 버프 쿠키"></div></div>
+    <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키와 보물을 알아보고 골라 드려요.</p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
     <div class="ask">
       <div class="panel">
         <div class="drop" id="drop" tabindex="0" role="button" aria-label="캡처 올리기">
@@ -715,12 +715,10 @@ function changeRows(){
   return out.sort((a,b)=>b.d.localeCompare(a.d));
 }
 const dayName=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?(m[1]===today().slice(0,4)?'':m[1]+'년 ')+`${+m[2]}월 ${+m[3]}일`:d||'날짜 없음'};
-/* art: up to two cookies from the latest release day plus the latest buffed ones, three cards in all */
+/* art: the three cookies released or buffed last, in the same order as the 신쿠키·상향 tier: latest day first, a release before a buff */
 function renderArt(){
-  const a=r=>AB[r.id]||{},C=D.filter(r=>r.cookie&&!r.noimg&&r.type!=='treasure');
-  const fresh=C.filter(r=>isNew(a(r).r)).sort((x,y)=>a(y).r.localeCompare(a(x).r)).slice(0,2);
-  const buffed=C.filter(r=>a(r).u&&!isRecent(a(r).x)&&!fresh.includes(r)).sort((x,y)=>a(y).u.localeCompare(a(x).u)).slice(0,3-fresh.length);
-  $('hand').innerHTML=[...fresh,...buffed].map(r=>`<button type="button" class="hc" data-id="${r.id}">${tagHtml(recentTag(r)||(fresh.includes(r)?'':'버프'))}${face(r,112)}<span>${esc(r.name)}</span><span class="rar r${RANK[r.rarity]}">${esc(r.rarity)}</span></button>`).join('');
+  const L=D.filter(r=>r.cookie&&!r.noimg&&r.type!=='treasure').map(r=>{const a=AB[r.id]||{},u=isRecent(a.x)?'':a.u||'',b=u>(a.r||'');return {r,b,d:b?u:a.r||''}}).sort((x,y)=>y.d.localeCompare(x.d)||x.b-y.b).slice(0,3);
+  $('hand').innerHTML=L.map(({r,b})=>`<button type="button" class="hc" data-id="${r.id}">${tagHtml(recentTag(r)||(b?'버프':''))}${face(r,112)}<span>${esc(r.name)}</span><span class="rar r${RANK[r.rarity]}">${esc(r.rarity)}</span></button>`).join('');
 }
 $('hand').onclick=e=>{const b=e.target.closest('.hc');if(b)openDlg(b.dataset.id)};
 function renderChanges(){
