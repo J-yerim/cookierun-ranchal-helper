@@ -102,21 +102,23 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .hero p{font-size:18px;margin-top:14px}
 /* three face-up cards, as on the game's pick screen */
 .hand{display:flex;flex:none;min-height:190px;padding-inline-end:16px}
-.hc{position:relative;width:148px;padding:14px 0 0;border-radius:18px;background:var(--card);color:var(--ink);cursor:var(--hand);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 17px/1.2 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;box-shadow:0 8px 0 #0003}
+.hc{position:relative;width:148px;padding:12px 0 0;border-radius:18px;background:var(--card);color:var(--ink);cursor:var(--hand);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 17px/1.2 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;box-shadow:0 8px 0 #0003}
 .hc:nth-child(1){transform:rotate(-7deg) translate(12px,10px)}
 .hc:nth-child(2){transform:translateY(-6px);z-index:1}
 .hc:nth-child(3){transform:rotate(7deg) translate(-12px,10px)}
 .hc:focus-visible{z-index:2}
 /* grows from its center, so the pointer never falls off the card */
 @media(hover:hover){.hc:hover{z-index:2;scale:1.1;box-shadow:0 0 0 3px var(--yel),0 7px 0 3px #0003}}
-.hc .rar{align-self:stretch}
+.hc .rar{align-self:stretch}.hc .spr{margin-bottom:12px}
+/* what a cookie stands on, here and in the 추천 쿠키 and 버프·너프 lists: a light gray, because white stood out on the yellow band and swallowed pale cookies */
+:root{--face:light-dark(#f5f5f5,#332a24)}.hc{background:linear-gradient(var(--ln) 0 0) top/100% 58% no-repeat,linear-gradient(var(--ln) 0 0) bottom/100% 18px no-repeat,var(--face)}
 .ask{position:relative;margin-top:-64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--bg);border:1px solid var(--line);border-bottom:7px solid var(--soft2);border-radius:26px;overflow:clip}
 .panel{padding:28px}
 .out{padding:28px 32px;background:var(--soft);min-height:420px}
 @media(max-width:900px){.ask{grid-template-columns:minmax(0,1fr)}.out{min-height:0}}
 @media(max-width:760px){
 .hero{flex-direction:column;align-items:stretch;gap:22px;padding-block:18px 92px}.hero p{font-size:16px;margin-top:8px}
-.hero br{display:none}.hero h2{font-size:clamp(26px,8.4vw,34px)}.hand{justify-content:center;align-items:start;min-height:158px;padding:0}.hc{width:112px;padding-top:8px;font-size:15px;border-width:3px}.hc .spr{--s:84px!important}
+.hero br{display:none}.hero h2{font-size:clamp(26px,8.4vw,34px)}.hand{justify-content:center;align-items:start;min-height:158px;padding:0}.hc{width:112px;padding-top:9px;font-size:15px;border-width:3px}.hc .spr{--s:84px!important;margin-bottom:8px}
 .ask{border-radius:20px}.panel,.out{padding:18px}}
 @media(prefers-reduced-motion:no-preference){dialog[open] .star .spr{animation:hop .38s cubic-bezier(.2,.8,.3,1.2)}@keyframes hop{from{transform:translateY(26px) scale(.9)}}.hc{transition:scale .16s ease-out,box-shadow .16s ease-out;animation:deal .5s cubic-bezier(.2,.9,.3,1.15) backwards}.hc:nth-child(2){animation-delay:.09s}.hc:nth-child(3){animation-delay:.18s}@keyframes deal{from{transform:translateY(60px) rotate(0);opacity:0}}}
 .drop{border:2px dashed color-mix(in srgb,var(--plum) 35%,var(--line));background:var(--soft);border-radius:18px;min-height:190px;display:grid;place-items:center;gap:10px;text-align:center;cursor:var(--hand);padding:16px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
@@ -159,6 +161,8 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .rc .crown.new{animation:crown .5s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes crown{from{transform:translateY(-46px) rotate(-18deg);opacity:0}}}
 .answer{white-space:pre-wrap;font-size:17px;line-height:1.75;max-width:68ch}
 .answer.empty{white-space:normal}
+@media(hover:none){.pcOnly{display:none}}
+#demo{margin-top:6px;border-top:2px dotted var(--ginger);padding-top:18px}#demo h3{font-size:18px}#demo .rh{padding-top:44px;pointer-events:none}@media(max-width:760px){#demo{display:none}}
 .answer b{font-weight:700}.answer .mh{display:block;color:var(--plum);line-height:1.4;margin-bottom:6px;font-family:"CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;font-size:18px;margin-top:4px}
 .steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:0 0 30px;counter-increment:s;position:relative}
@@ -186,17 +190,30 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .rar{display:inline-block;font-size:12px;font-weight:700;line-height:20px;padding:0 8px;border-radius:999px;color:#fff;white-space:nowrap}
 /* on a card the rarity is the whole foot, not a pill */
 .cc>.rar,.hc>.rar{align-self:stretch;border-radius:0;padding:3px 0 4px;font-size:13px;font-weight:400;line-height:20px;margin-top:auto}
-.r0{background:#878598}.r1{background:#2f7be6}.r2{background:#8a45d9}.r3{background:linear-gradient(90deg,#2fc99a,#4a9cf2 45%,#9a5ce0 75%,#dd4fd9)}
+.r0{background:#706e82}.r1{background:#2a71d6}.r2{background:#8a45d9}/* the bright rainbow stays; a thin navy outline is what keeps its white word readable */
+.r3{background:linear-gradient(90deg,#2fc99a,#4a9cf2 45%,#9a5ce0 75%,#dd4fd9);text-shadow:1px 0 #2b3f8f,-1px 0 #2b3f8f,0 1px #2b3f8f,0 -1px #2b3f8f,.7px .7px #2b3f8f,-.7px .7px #2b3f8f,.7px -.7px #2b3f8f,-.7px -.7px #2b3f8f}
 /* skins have two grades of their own */
 .r4{background:#a35c00}.r5{background:#c22f78}
 
 /* dex */
 .filters{display:grid;gap:12px;margin-bottom:20px}
-.seg[hidden]{display:none}.seg{display:flex;gap:2px;flex-wrap:wrap;background:var(--soft);border-radius:22px;padding:4px;width:fit-content}
-.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--ink);border-radius:999px;padding:0 14px;min-height:38px;cursor:var(--hand)}
+.seg[hidden]{display:none}.seg{display:flex;gap:2px 9px;flex-wrap:wrap;overflow:hidden;background:var(--soft);border-radius:22px;padding:4px;width:fit-content}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--ink);border-radius:999px;padding:0 11px;min-height:38px;cursor:var(--hand)}
+.seg button{position:relative}.seg button:focus-visible{outline-offset:-3px}.seg button[aria-pressed=true]:focus-visible{box-shadow:inset 0 0 0 5px var(--soft)}
+/* a line between two buttons; on a wrapped row the first one falls outside and is cut */
+.seg button:not([hidden])~button:not([hidden])::before{content:"";position:absolute;left:-5px;top:7px;bottom:7px;width:1px;background:light-dark(#a39a92,#75695f)}
 .seg button:hover{background:var(--soft2)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .segs{display:flex;gap:10px;flex-wrap:wrap}
+/* dex filters: every row runs the full width of the search box; a group grows by its number of buttons */
+#v-dex .filters{gap:10px}#v-dex .seg:not([hidden]){flex:5 1 auto}#v-dex .seg button{flex:1 1 auto;white-space:nowrap}
+#fm:not([hidden]),#fw:not([hidden]){flex-grow:3!important}#fl:not([hidden]){flex-grow:2!important}#fs:not([hidden]){flex-grow:7!important}
+#fk:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));flex-basis:100%!important}#fk button{justify-content:center;padding:0 6px}
+@media(max-width:960px){#v-dex .seg button{padding-inline:8px}}
+@media(max-width:860px){.segs:has(#fw[hidden]) #ft{flex-basis:100%!important}}
+@media(max-width:600px){.segs{gap:8px}#v-dex .filters{gap:8px}#fs:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);flex-basis:100%!important}#fk:not([hidden]){grid-template-columns:1fr 1fr}}
+@media(max-width:385px){#v-dex .seg button{padding-inline:6px}}
+@media(max-width:350px){#v-dex .seg button{padding-inline:4px}#v-dex :is(#fs,#fk) button{font-size:13px}#fk button{gap:3px;padding:0}}
 .kinds button{display:inline-flex;align-items:center;gap:5px;padding:0 12px 0 10px}.kinds button[hidden]{display:none}.kinds svg,.gh svg{width:17px;height:17px;flex:none}
 .kinds small,.gh small{font:inherit;font-size:.86em;opacity:.72}
 .grid .gh{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin:14px 0 0;font:400 18px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif}.grid .gh:first-child{margin-top:0}
@@ -205,9 +222,11 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.cc{padding-top:8px}}
 .cc{background:var(--card);border:2px solid var(--soft2);border-radius:16px;overflow:hidden;padding:12px 0 0;text-align:center;cursor:var(--hand);font:inherit;color:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
 /* the pointed-at or tapped card takes its rarity color */
-.cc{--rb:linear-gradient(#878598 0 0);-webkit-tap-highlight-color:transparent}.cc:has(.r1){--rb:linear-gradient(#2f7be6 0 0)}.cc:has(.r2){--rb:linear-gradient(#8a45d9 0 0)}.cc:has(.r4){--rb:linear-gradient(#a35c00 0 0)}.cc:has(.r5){--rb:linear-gradient(#c22f78 0 0)}.cc:has(.r3){--rb:linear-gradient(90deg,#2fc99a,#4a9cf2 45%,#9a5ce0 75%,#dd4fd9)}
+.cc{--rb:linear-gradient(#706e82 0 0);-webkit-tap-highlight-color:transparent}.cc:has(.r1){--rb:linear-gradient(#2a71d6 0 0)}.cc:has(.r2){--rb:linear-gradient(#8a45d9 0 0)}.cc:has(.r4){--rb:linear-gradient(#a35c00 0 0)}.cc:has(.r5){--rb:linear-gradient(#c22f78 0 0)}.cc:has(.r3){--rb:linear-gradient(90deg,#2fc99a,#4a9cf2 45%,#9a5ce0 75%,#dd4fd9)}
 .cc.on{border-color:transparent;background:linear-gradient(var(--card) 0 0) padding-box,var(--rb) border-box}
 @media(hover:hover){.cc:hover{border-color:transparent;background:linear-gradient(var(--card) 0 0) padding-box,var(--rb) border-box}}
+/* a plate in the card's own colour (hue.json), under its feet */
+.cc{isolation:isolate;--py:85px}.cc:not(:has(.spr.t))::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:118px;pointer-events:none;background:radial-gradient(50% 50%,light-dark(#35231a2b,#0007) 60%,#0000) 50% calc(var(--py) + 10px)/58px 9px no-repeat,radial-gradient(50% 50%,light-dark(hsl(var(--h,30) var(--sa,12%) 87%),hsl(var(--h,30) var(--sa,12%) 29%)) 98%,#0000) 50% var(--py)/94px 23px no-repeat}
 .cc .own{font-size:12.5px;color:var(--mute);line-height:1.3;margin-top:-2px}
 .cc .n,.cc .own{padding-inline:6px}
 .cc .n:nth-last-child(2),.cc .own{margin-bottom:6px}.cc .own:has(+.lim){margin-bottom:1px}
@@ -215,14 +234,22 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 #v-dex .seg button,#v-dex .rar,#dexStatus,.dh .rar,.trio figure{font-family:"CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif}
 #v-dex .rar{font-weight:400}
 .tag{white-space:nowrap;position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:1px 6px}
-.tag.b{background:#1f8a68}.tag.n{background:#c62f2f}.tag.adj{background:#7a5c00}.tag.nw{background:#2f62a0}
+.tag.b{background:#1b7f5f}.tag.n{background:#c62f2f}.tag.adj{background:#7a5c00}.tag.nw{background:#2f62a0}
 .dot{position:absolute;top:10px;left:10px;width:8px;height:8px;border-radius:50%;background:var(--plum)}
 
 /* lists */
-.li{--sp:72px;position:relative;display:flex;gap:26px;align-items:center;background:var(--card);border:2px solid var(--soft2);border-radius:16px;padding:10px 12px;cursor:var(--hand);font:inherit;color:inherit;text-align:start;width:100%}
-.li:hover{background:var(--soft)}
+.li{--sp:72px;position:relative;display:flex;gap:26px;align-items:center;--on:var(--card);background:linear-gradient(90deg,var(--face) calc(var(--sp) + 24px),var(--on) 0);border:2px solid var(--soft2);border-radius:16px;padding:10px 12px;cursor:var(--hand);font:inherit;color:inherit;text-align:start;width:100%}
+.li:hover{--on:var(--soft)}
 /* a line from edge to edge between the picture and the words */
 .li::after{content:"";position:absolute;inset:0 auto 0 calc(var(--sp) + 24px);border-inline-start:2px solid var(--soft2)}
+/* 질문하기 cards, 추천 쿠키, 버프·너프: each cookie stands at the mouth of a lit brick oven. Drawn from the middle (#oven, y=0), where the picture is, so a taller row only gets more brick above and below */
+.li{isolation:isolate}
+:root{--ov-gap:light-dark(#743021,#4a251c);--ov-wall:light-dark(#cd826a,#4a251c);--ov-joint:light-dark(#a5563f,#5f3327);--ov-v1:light-dark(#a84c35,#84402f);--ov-v2:light-dark(#bb6147,#9a523b);--ov-v3:light-dark(#963f2b,#743626);--ov-deep:light-dark(#d98348,#5a2612);--ov-lit:light-dark(#ffd98f,#e08a45);--ov-sill:light-dark(#b1573f,#8f4a37);--ov-floor:light-dark(#873d2a,#5e2a1e);--ov-shade:light-dark(#57210f,#2a0f09)}
+.li .spr.t{--s:60px!important;margin:6px}
+/* phones snap the border to whole device pixels, so the inside of a card can be wider than its width says: the oven reaches past both sides and the card cuts it off */
+.hc .oven{inset:0 -1px auto;width:calc(100% + 2px);height:auto;border-radius:0;border-bottom:3px solid var(--ln)}
+@media(max-width:760px){.hc .oven{--w:max(106px,100% + 2px);width:var(--w);left:calc(50% - var(--w)/2)}}
+.oven{position:absolute;z-index:-1;inset:0 auto 0 0;width:calc(var(--sp) + 24px);height:100%;border-radius:14px 0 0 14px}
 .li b{font:700 17px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif}
 .li .tag{vertical-align:2px}.nb{white-space:nowrap}
 /* limited skins wear a sticker: one shape for all of them, the picture and color tell which event */
@@ -239,8 +266,13 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .th{position:sticky;top:122px;align-self:start}
 .pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pk .li small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:3px}
-.list .li{--sp:64px}.list .li>span:last-child{align-self:center}
+.list .li>span:last-child{align-self:center}
 .dl{display:grid;gap:10px}
+.cg{display:block}
+/* a phone is too narrow for a long text beside the picture: that row grew to three times the others and its oven to a brick tower. There the oven is a small tile of one size with the name beside it, and what changed runs below across the whole card */
+@media(max-width:620px){.dl .li{display:grid;grid-template:minmax(64px,auto) auto/67px minmax(0,1fr);gap:0 15px;padding:0;background:var(--on);overflow:hidden}.dl .li>span:last-child{display:contents}.dl .li::after{display:none}
+.dl .oven{height:92px;transform:scale(.7);transform-origin:0 0;border-radius:0;box-shadow:3px 0 0 var(--soft2)}.dl .li>.spr,.dl .li>.noimg{--s:50px!important;margin:0;place-self:center}.dl .li>.spr.t{--s:44px!important}
+.ti{align-self:center;padding-block:4px;padding-inline-end:12px;line-height:1.45}.cg{grid-column:1/-1;border-top:2px solid var(--soft2);padding:9px 14px 11px;font-size:15px;line-height:1.55}}
 @media(max-width:860px){.tier,.day{grid-template-columns:minmax(0,1fr);padding:24px 0}.th{position:static}}
 /* event finder: type a title, read the choices */
 .evf{margin-bottom:28px}.evf label{display:block;font:700 20px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;margin-bottom:10px}
@@ -305,7 +337,7 @@ dialog::-webkit-scrollbar-track{margin-block:20px}textarea::-webkit-scrollbar-tr
 .db{background:var(--bg);border-radius:22px;margin:0 28px 28px;padding:8px 26px 24px}
 .trio{grid-area:trio;align-self:start;display:flex;gap:14px;align-items:start}
 .trio figure{margin:0;width:100px;display:grid;justify-items:center;gap:4px;text-align:center;font-size:14.5px;line-height:1.3;color:var(--ink)}
-.trio .spr{--s:76px!important}.trio figcaption:has(.pw){word-break:keep-all;overflow-wrap:anywhere}
+.trio .spr{--s:76px!important}
 /* the cookie changes clothes in place */
 /* the game's own skin grade emblems, one strip in SRANK order */
 .gmk{display:inline-block;flex:none;width:var(--m,26px);height:var(--m,26px);background:url(grade.webp?v=1) calc(var(--g)*var(--m,26px)*-1) 0/auto 100% no-repeat}
@@ -313,15 +345,15 @@ dialog::-webkit-scrollbar-track{margin-block:20px}textarea::-webkit-scrollbar-tr
 /* wings and a crown take up room in these two, so the shield inside looks smaller than the others */
 .wear .gmk.gmk-l{--m:27px;top:-9px;right:-8px}.dn .when .gmk.gmk-l{--m:28px;margin:-5px -4px -5px -2px}
 .wear{display:flex;align-items:center;gap:6px 14px;border-bottom:2px dotted var(--soft2);padding:8px 0 12px}
-.wear h3{flex:none;width:128px;font-size:16px;color:var(--plum)}
+.wear h3{flex:none;width:128px;font-size:16px;color:var(--plum)}.wear h3 small{display:block;font-size:13.5px;font-weight:400;line-height:1.3;color:var(--ink)}.wear h3 small:not(:empty){margin-top:4px}
 .wear>div{display:flex;flex-wrap:wrap;gap:10px 8px;padding-top:5px}
 .wear button{border:2px solid transparent;border-radius:14px;background:var(--soft);padding:3px;line-height:0;cursor:var(--hand)}.wear button:hover{background:var(--soft2)}.wear button[aria-pressed=true]{border-color:var(--plum)}
 @media(prefers-reduced-motion:no-preference){#dlg,#kDlg{transition:background-color .3s}}
 @media(max-width:700px){
 .dh{grid-template:"name name" auto "trio hero" 1fr/minmax(0,1fr) 156px;gap:12px 8px;padding:20px 18px 18px;min-height:0}.dn{padding-inline-end:46px;gap:7px 8px;position:relative;z-index:1;pointer-events:none}.dn .no{font-size:17px}.dn h2{flex-basis:auto}.dn .when{font-size:15.5px}.star{grid-row:1/-1;margin-top:46px}.dh h2{font-size:32px}
 .star{width:148px;height:148px}.star .spr,.star .noimg{--s:148px!important}.star::before{height:52px;inset:auto -4% -12px}.star::after{height:14px}
-.trio{gap:8px;align-self:end}.trio figure{width:64px;font-size:13px}.trio .spr{--s:56px!important}.trio:has(figure:nth-child(3)){gap:4px}.trio:has(figure:nth-child(3)) .pw{display:none}.trio:has(figure:nth-child(3)) figure{width:auto;flex:1 1 0;font-size:11.5px;word-break:normal}.trio:has(figure:nth-child(3)) .spr{--s:44px!important}
-.db{margin:0 10px 10px;padding:4px 16px 18px;border-radius:18px}.wear{flex-wrap:wrap}.wear h3{width:100%}}
+.trio{gap:8px;align-self:end}.trio figure{width:64px;font-size:13px}.trio .spr{--s:56px!important}.trio:has(figure:nth-child(3)){gap:4px}.trio:has(figure:nth-child(3)) figure{width:auto;flex:1 1 0;font-size:11.5px;word-break:normal}.trio:has(figure:nth-child(3)) .spr{--s:44px!important}
+.db{margin:0 10px 10px;padding:4px 16px 18px;border-radius:18px}.wear{flex-wrap:wrap}.wear h3{width:100%}.wear h3 small:not(:empty){display:inline;margin:0 0 0 8px}}
 /* a treasure is a small flat badge with no pet beside it: smaller picture, shorter header, name level with it */
 .dh[data-t]{grid-template:"name hero"/minmax(0,1fr) 240px;min-height:0;align-items:center;padding-block:28px 36px}.dh[data-t] .dn{align-self:center}.dh[data-t] .trio{display:none}
 [data-t] .star{width:156px;height:156px}[data-t] .star .spr,[data-t] .star .noimg{--s:156px!important}[data-t] .star::before{height:54px;inset:auto -12% -14px}[data-t] .star::after{height:12px}
@@ -357,13 +389,14 @@ footer p{margin:0 0 4px}
     <button class="tab" role="tab" data-v="season" aria-selected="false"><i class="knob" aria-hidden="true"></i>시즌 정보</button>
   </nav>
 </div><svg class="brick" aria-hidden="true"><defs><pattern id="brickP" width="112" height="24" patternUnits="userSpaceOnUse"><path class="b1" d="M0 0h53v10.5h-53zM84 13.5h28v10.5h-28zM0 13.5h25v10.5h-25z"/><path class="b2" d="M56 0h53v10.5h-53z"/><path class="b3" d="M28 13.5h53v10.5h-53z"/></pattern></defs><rect width="100%" height="24" fill="url(#brickP)"/></svg></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ovenW" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-joint)" stroke-width="1.5"/></pattern><pattern id="ovenB" y="54" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-gap)" stroke-width="1.5"/></pattern><radialGradient id="ovenG" gradientUnits="userSpaceOnUse" cx="48" cy="28" r="62"><stop offset=".25" stop-color="var(--ov-lit)"/><stop offset="1" stop-color="var(--ov-deep)"/></radialGradient><g id="oven"><path d="M0-300h96v600H0z" fill="var(--ov-wall)"/><path d="M0-300h96v600H0z" fill="url(#ovenW)"/><path d="M6 28V-1a42 42 0 0 1 84 0V28z" fill="var(--ov-gap)"/><path d="M15.5 28V-1a32.5 32.5 0 0 1 65 0V28z" fill="url(#ovenG)"/><path d="M6 -1A42 42 0 0 1 13.6 -25L21.2 -19.5A32.5 32.5 0 0 0 15.5 -1zM82.4 -25A42 42 0 0 1 90 -1L80.5 -1A32.5 32.5 0 0 0 74.8 -19.5z" fill="var(--ov-v1)"/><path d="M14.5 -26.3A42 42 0 0 1 34.3 -40.7L37.2 -31.7A32.5 32.5 0 0 0 22.2 -20.7zM61.7 -40.7A42 42 0 0 1 81.5 -26.3L73.8 -20.7A32.5 32.5 0 0 0 58.8 -31.7z" fill="var(--ov-v2)"/><path d="M35.8 -41.2A42 42 0 0 1 60.2 -41.2L57.3 -32.1A32.5 32.5 0 0 0 38.7 -32.1zM6 0.6h9.5v25.4h-9.5zM80.5 0.6h9.5v25.4h-9.5z" fill="var(--ov-v3)"/><path d="M0 26h96v4H0z" fill="var(--ov-sill)"/><path d="M0 30h96v24H0z" fill="var(--ov-floor)"/><path d="M0 54h96v300H0z" fill="var(--ov-v3)"/><path d="M0 54h96v300H0z" fill="url(#ovenB)"/><ellipse cx="48" cy="34" rx="24" ry="4" fill="var(--ov-shade)"/></g></defs></svg>
 <main class="wrap">
   <section id="v-ask">
     <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키와 보물을 알아보고 골라 드려요.</p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
     <div class="ask">
       <div class="panel">
         <div class="drop" id="drop" tabindex="0" role="button" aria-label="캡처 올리기">
-          <div id="dropTxt"><div class="up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><b>랜챌 화면 캡처 올리기</b><span class="hint">올리면 바로 셋 중 누구를 고를지 알려 드려요. 끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. 최대 4장.</span></div>
+          <div id="dropTxt"><div class="up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><b>랜챌 화면 캡처 올리기</b><span class="hint"><span class="pcOnly">끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. </span>최대 4장.</span></div>
         </div>
         <input type="file" id="file" accept="image/*" multiple hidden>
         <datalist id="allNames"></datalist>
@@ -385,29 +418,29 @@ footer p{margin:0 0 4px}
           <button class="btn alt" id="redo">고친 이름으로 다시 답하기</button>
         </details>
         <div class="answer empty" id="ans"><ol class="steps">
-          <li><div><b>캡처 올리기</b><span>올리면 바로 시작</span></div></li>
-          <li><div><b>카드 확인</b><span>틀린 이름 수정 가능</span></div></li>
-          <li><div><b>1순위 왕관</b><span>추천 결과 확인</span></div></li>
-        </ol></div>
+          <li><div><b>캡처 올리기</b><span>올리면 바로 카드를 읽기 시작해요.</span></div></li>
+          <li><div><b>카드 확인</b><span>잘못 읽은 이름은 직접 고칠 수 있어요.</span></div></li>
+          <li><div><b>1순위 확인</b><span>추천하는 카드에 왕관을 씌우고 이유를 알려 드려요.</span></div></li>
+        </ol><div id="demo" aria-hidden="true"></div></div>
         <div class="row" style="margin-top:16px"><button class="btn alt" id="copy" hidden>답변 복사</button></div>
       </div>
     </div>
   </section>
 
   <section id="v-picks" hidden>
-    <div class="band"><div><h2>떼탈출 추천 쿠키</h2><p id="picksSrc">어떤 떼탈출에서든 키워 두면 좋은 쿠키예요. 질문할 때도 이 목록을 함께 참고해요.</p></div></div>
+    <div class="band"><div><h2>떼탈출 추천 쿠키</h2><p id="picksSrc">떼탈출용으로 키워 두면 좋은 쿠키예요. 질문에 답할 때도 이 목록을 참고해요.</p></div></div>
     <div id="picks"><p class="hint">불러오는 중…</p></div>
   </section>
 
   <section id="v-dex" hidden>
     <div class="band"><div><h2>도감</h2><p>쿠키, 펫, 보물을 누르면 능력을 볼 수 있어요. 자주 쓰는 보물에는 팁도 적어 뒀어요.</p></div></div>
     <div class="filters">
-      <input id="search" type="search" placeholder="쿠키, 펫, 보물, 스킨 이름으로 찾기">
+      <input id="search" type="search" aria-label="도감에서 이름으로 찾기" placeholder="쿠키, 펫, 보물, 스킨 이름으로 찾기">
       <div class="segs">
         <div class="seg" id="ft" data-v="" role="group" aria-label="종류"><button data-v="" aria-pressed="true">전체</button><button data-v="cookie" aria-pressed="false">쿠키</button><button data-v="pet" aria-pressed="false">펫</button><button data-v="treasure" aria-pressed="false">보물</button><button data-v="skin" aria-pressed="false">스킨</button></div>
         <div class="seg" id="fw" data-v="" role="group" aria-label="쿠키 스킨과 펫 스킨" hidden><button data-v="" aria-pressed="true">쿠키와 펫</button><button data-v="cookie" aria-pressed="false">쿠키만</button><button data-v="pet" aria-pressed="false">펫만</button></div>
-        <div class="seg" id="fs" data-v="" role="group" aria-label="스킨 등급" hidden></div>
         <div class="seg" id="fl" data-v="" role="group" aria-label="한정 스킨" hidden><button data-v="" aria-pressed="true">모든 스킨</button><button data-v="1" aria-pressed="false">한정만</button></div>
+        <div class="seg" id="fs" data-v="" role="group" aria-label="스킨 등급" hidden></div>
         <div class="seg kinds" id="fk" data-v="" role="group" aria-label="한정 종류" hidden></div>
         <div class="seg" id="fr" data-v="" role="group" aria-label="등급"><button data-v="" aria-pressed="true">모든 등급</button><button data-v="레전더리" aria-pressed="false">레전더리</button><button data-v="에픽" aria-pressed="false">에픽</button><button data-v="레어" aria-pressed="false">레어</button><button data-v="커먼" aria-pressed="false">커먼</button></div>
         <div class="seg" id="fm" data-v="" role="group" aria-label="팁"><button data-v="" aria-pressed="true">팁 전체</button><button data-v="memo" aria-pressed="false">팁 있음</button><button data-v="chg" aria-pressed="false">최근 한 달 변경</button></div>
@@ -418,7 +451,7 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-changes" hidden>
-    <div class="band"><div><h2>최근 버프·너프</h2><p>오늘부터 한 달 전까지 바뀐 것을 최근 순서로 보여줘요.</p></div></div>
+    <div class="band"><div><h2>최근 버프·너프</h2><p>최근 한 달 동안 바뀐 것을 새것부터 보여 드려요.</p></div></div>
     <div class="filters"><div class="segs"><div class="seg" id="gt" data-v="" role="group" aria-label="종류"><button data-v="" aria-pressed="true">전체</button><button data-v="cookie" aria-pressed="false">쿠키</button><button data-v="pet" aria-pressed="false">펫</button><button data-v="treasure" aria-pressed="false">보물</button></div></div></div>
     <div class="list" id="chg"></div>
   </section>
@@ -443,7 +476,7 @@ footer p{margin:0 0 4px}
   <p>틀린 정보나 오류를 찾으면 <a href="https://github.com/J-yerim/cookierun-ranchal-helper/issues" target="_blank" rel="noopener" style="color:inherit">제보해 주세요</a>.</p>
 </div></footer>
 
-<dialog id="dlg">
+<dialog id="dlg" aria-labelledby="dName">
   <div class="dh" id="dHead"><button class="x" id="dX" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="star" id="dStar"></div><div class="trio" id="dTrio"></div><div class="dn"><p class="no" id="dNo" title="출시 순서" style="margin:0"></p><h2 id="dName"></h2><span class="rar" id="dRar"></span><p class="when" id="dWhen" style="margin:0"></p></div></div>
   <div class="db">
     <div class="wear" id="dWear" hidden></div>
@@ -552,8 +585,8 @@ function renderDex(){
   const C=D.filter(r=>(r.cookie||r.treasure||!r.pet)&&(!ft||r.type===ft)&&ft!=='pet'&&(!q||r.name.includes(q)||(r.petName||'').includes(q)||(r.petName2||'').includes(q))&&(!fr||r.rarity===fr)&&okM(r));
   const ps=(!ft||ft==='pet')?P.filter(x=>(!q||x.n.includes(q)||x.r.name.includes(q))&&(!fr||x.rr===fr)&&okM(x.r,x.k)):[];
   const cards=c=>{const n=notes[c.id]||{};const tag=tagHtml(recentTag(c));
-    return `<button class="cc" data-id="${c.id}">${hasMemo(c.id)?'<span class="dot" title="팁 있음"></span>':''}${tag}${face(c,96)}<span class="n">${esc(c.name)}</span><span class="rar r${RANK[c.rarity]}">${esc(c.rarity)}</span></button>`};
-  const pcard=x=>`<button class="cc" data-id="${x.r.id}">${hasMemo(x.r.id)?'<span class="dot" title="팁 있음"></span>':''}${tagHtml(recentTag(x.r,x.k))}<span style="display:grid;place-items:center;width:96px;height:96px">${spr(x.r,x.k,72)}</span><span class="n">${esc(x.n)}</span>${x.r.cookie?`<span class="own">${esc(x.r.name)} 펫</span>`:''}<span class="rar r${RANK[x.rr]}">${esc(x.rr)}</span></button>`;
+    return `<button class="cc" data-id="${c.id}"${plate(c.id)}>${hasMemo(c.id)?'<span class="dot" title="팁 있음"></span>':''}${tag}${face(c,96)}<span class="n">${esc(c.name)}</span><span class="rar r${RANK[c.rarity]}">${esc(c.rarity)}</span></button>`};
+  const pcard=x=>`<button class="cc" data-id="${x.r.id}"${plate(x.r.id+"|"+x.k)}>${hasMemo(x.r.id)?'<span class="dot" title="팁 있음"></span>':''}${tagHtml(recentTag(x.r,x.k))}<span style="display:grid;place-items:center;width:96px;height:96px">${spr(x.r,x.k,72)}</span><span class="n">${esc(x.n)}</span>${x.r.cookie?`<span class="own">${esc(x.r.name)} 펫</span>`:''}<span class="rar r${RANK[x.rr]}">${esc(x.rr)}</span></button>`;
   const ck=C.filter(r=>r.type!=='treasure').sort(byDay),tr=C.filter(r=>r.type==='treasure').sort(byDay);
   /* skins have their own list; a plain search over everything finds them too */
   const only=ft==='skin',sk=only||(!ft&&q&&!fr&&!fm)?findSkins(q,only?$('fs').dataset.v:'',only&&$('fl').dataset.v,only?$('fw').dataset.v:''):[];
@@ -566,7 +599,7 @@ function renderDex(){
   }
   const head=(s,i)=>kinds&&$('fk').dataset.v===''&&(!i||kindOf(skins[i-1])!==kindOf(s))?`<h3 class="gh">${kindIn(kindOf(s))}<small>${skins.filter(x=>kindOf(x)===kindOf(s)).length}</small></h3>`:'';
   $('grid').innerHTML=ck.map(cards).join('')+ps.map(pcard).join('')+tr.map(cards).join('')+skins.map((s,i)=>head(s,i)+skinCard(s)).join('')||`<p class="none">${only&&!SK.ok?'스킨을 불러오는 중이에요.':q?`"${esc(q)}"에 맞는 것이 없어요. 쿠키 이름이나 이름의 일부로 찾아보세요.`:'조건에 맞는 것이 없어요.'}</p>`;
-  $('dexStatus').textContent=only?`스킨 ${skins.length}개 보는 중`+(skins.length?". 누르면 크게 볼 수 있어요.":""):(sk.length?`스킨 ${sk.length}개를 포함해 `:'')+`${ck.length+ps.length+tr.length+sk.length}개 보는 중, 팁이 있는 보물은 모두 ${Object.keys(notes).filter(hasMemo).length}개`+(ps.length?'. 펫을 누르면 짝 쿠키 정보가 열려요.':'');
+  $('dexStatus').textContent=only?`스킨 ${skins.length}개 보는 중`+(skins.length?". 누르면 크게 볼 수 있어요.":""):(sk.length?`스킨 ${sk.length}개를 포함해 `:'')+`${ck.length+ps.length+tr.length+sk.length}개 보는 중. 팁이 있는 보물은 ${Object.keys(notes).filter(hasMemo).length}개예요.`+(ps.length?' 펫을 누르면 짝꿍 쿠키 정보가 열려요.':'');
 }
 /* skins: pictures and names listed in skin.json (cookie skins carry a grade; the few cut from captures have none and are only for comparing) */
 const SK={list:[],ok:false};let skP=null;
@@ -585,7 +618,7 @@ function findSkins(q,g,lim,w){
   return SK.list.filter(s=>s.g&&(!w||(w==='pet')===!!s.pet)&&(!g||s.g===g)&&(!lim||s.l)&&(!all||skKey(s).includes(all)||t.length&&t.every(w=>skKey(s).includes(w))))
     .sort(bySkin);
 }
-const skinCard=s=>`<button class="cc" data-sk="${SK.list.indexOf(s)}">${s.pet?`<span class="pbox">${spr({si:SK.list.indexOf(s)},'s',76)}</span>`:spr({si:SK.list.indexOf(s),z:s.z},'s',96)}<span class="n">${esc(skName(s))}</span><span class="own">${esc(s.pet?petName(s):s.cookie)}</span>${limTag(s)}<span class="rar r${SRANK[s.g]}">${esc(s.g)}</span></button>`;
+const skinCard=s=>`<button class="cc" data-sk="${SK.list.indexOf(s)}"${plate(s.cookie+"|"+s.name+(s.pet?"|p":""))}>${s.pet?`<span class="pbox">${spr({si:SK.list.indexOf(s)},'s',76)}</span>`:spr({si:SK.list.indexOf(s),z:s.z},'s',96)}<span class="n">${esc(skName(s))}</span><span class="own">${esc(s.pet?petName(s):s.cookie)}</span>${limTag(s)}<span class="rar r${SRANK[s.g]}">${esc(s.g)}</span></button>`;
 /* limited kinds, as written at the end of the skin's file name: class, badge word, full wording, picture */
 const LIM=(()=>{const cup='<path d="M4.5 2h7v4.2a3.5 3.5 0 0 1-7 0z" fill="#ffd36e"/><path d="M4.5 3.2H2.3c0 2.4.9 3.6 2.5 3.9M11.5 3.2h2.200c0 2.400-.9 3.600-2.500 3.900" fill="none" stroke="#ffd36e" stroke-width="1.300"/><path d="M7.200 9.500h1.600v2.300H11V14H5v-2.200h2.200z" fill="#ffd36e"/>',cake='<path d="M2 9.500C2 8 3 7.300 4.200 7.300h7.600C13 7.300 14 8 14 9.500V14H2z" fill="#a3412c"/><path d="M2 9.500c1.500 1.600 2.500 1.600 4 0 1.500 1.600 2.500 1.600 4 0 1.500 1.600 2.500 1.600 4 0V8.800c0-1-.9-1.500-2.200-1.500H4.200C2.900 7.300 2 7.800 2 8.800z" fill="#fff"/><path d="M7.300 4h1.400v3.300H7.300z" fill="#a3412c"/><path d="M8 .8c1.200 1.300 1.200 2.700 0 2.700s-1.200-1.400 0-2.700z" fill="#d9480f"/>';return {
   '신년':['ny','신년','신년 한정','<path d="M5.600 4.600C3 6.300 1.800 8.600 1.800 10.700 1.800 13.200 4 14.300 8 14.300s6.200-1.100 6.200-3.600c0-2.100-1.200-4.400-3.800-6.100z" fill="#ffd36e"/><path d="M4.600 1.700 6.300 2.600 8 1.500l1.700 1.100 1.700-.9-1 2.900H5.600z" fill="#ffd36e"/><path d="M5 4.700h6" stroke="#b3261e" stroke-width="1.300" stroke-linecap="round"/><circle cx="8" cy="9.700" r="1.900" fill="#b3261e"/>'],
@@ -622,7 +655,7 @@ let curSkin=null;
 function openSkin(i){
   const s=curSkin=SK.list[i],r=byName(s.cookie),ps=(s.pet?[cookieSkin(s)].filter(k=>k>=0):petSkins(s)).map(k=>[SK.list[k],k]),own=r&&(!s.pet?face(r,64):spr(r,r.petName2&&petName(s)===r.petName2?'q':'p',64));
   $('kName').textContent=skName(s);$('kRar').textContent=s.g;$('kRar').className='rar r'+SRANK[s.g];$('kHead').dataset.r=SRANK[s.g];$('kLim').innerHTML=limTag(s,1);
-  $('kStar').innerHTML=spr({si:i,z:s.z},'s',200);tint('kDlg',s.cookie+'|'+s.name);
+  $('kStar').innerHTML=spr({si:i,z:s.z},'s',200);tint('kDlg',s.cookie+'|'+s.name+(s.pet?'|p':''));
   /* the list's small picture first, then the sharp one, as in the cookie window */
   const e=$('kStar').firstChild,u=`skinb/${s.b>>4}.webp?v=${SK.v}`,im=new Image();im.src=u;im.decode().then(()=>{e.style.backgroundImage=`url(${u})`;e.style.setProperty('--x',s.b%16);e.style.setProperty('--y',0)}).catch(()=>{});
   const fig=(h,t)=>`<figure>${h}<figcaption>${t}</figcaption></figure>`;
@@ -672,8 +705,8 @@ function tiersNow(){
 }
 function renderPicks(){
   if(!picks||!Array.isArray(picks.tiers)){$('picks').innerHTML='<p class="hint">아직 추천 목록이 없어요.</p>';return}
-  if(picks.source)$('picksSrc').textContent='어떤 떼탈출에서든 키워 두면 좋은 쿠키예요. 질문할 때도 이 목록을 함께 참고해요. 출처: '+picks.source;
-  $('picks').innerHTML=tiersNow().map(t=>`<div class="tier"><div><div class="th"><h3>${esc(t.title)}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:''}</div></div><div class="pk">${(t.cookies||[]).map(c=>{const r=byName(c.name);return `<button class="li"${r?` data-id="${r.id}"`:''}>${r?face(r,72):'<span class="spr" style="--s:72px"></span>'}<span><b>${esc(c.name)}</b>${r?tagHtml(recentTag(r),1)+tagHtml(recentTag(r,'p'),1,'펫 ')+tagHtml(recentTag(r,'q'),1,'펫 '):''}${c.show?`<small>${c.show.map(esc).join('<br>')}</small>`:c.note?`<small>${esc(c.note).replace(/\d{4}-\d\d-\d\d/g,'<span class="nb">$&</span>')}</small>`:''}</span></button>`}).join('')}</div></div>`).join('');
+  if(picks.source)$('picksSrc').textContent='떼탈출용으로 키워 두면 좋은 쿠키예요. 질문에 답할 때도 이 목록을 참고해요. 출처: '+picks.source;
+  $('picks').innerHTML=tiersNow().map(t=>`<div class="tier"><div><div class="th"><h3>${esc(t.title)}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:''}</div></div><div class="pk">${(t.cookies||[]).map(c=>{const r=byName(c.name);return `<button class="li"${r?` data-id="${r.id}"`:''}><svg class="oven" aria-hidden="true"><use href="#oven" y="50%"/></svg>${r?face(r,72):'<span class="spr" style="--s:72px"></span>'}<span><b>${esc(c.name)}</b>${r?tagHtml(recentTag(r),1)+tagHtml(recentTag(r,'p'),1,'펫 ')+tagHtml(recentTag(r,'q'),1,'펫 '):''}${c.show?`<small>${c.show.map(esc).join('<br>')}</small>`:c.note?`<small>${esc(c.note).replace(/\d{4}-\d\d-\d\d/g,'<span class="nb">$&</span>')}</small>`:''}</span></button>`}).join('')}</div></div>`).join('');
 }
 $('picks').onclick=e=>{const b=e.target.closest('.li[data-id]');if(b)openDlg(b.dataset.id)};
 function picksText(){return picks&&Array.isArray(picks.tiers)?tiersNow().map(t=>`${t.title}${t.desc?' ('+t.desc+')':''}: `+(t.cookies||[]).map(c=>{const r=byName(c.name),t=r&&recentTag(r),pt=r&&(recentTag(r,'p')||recentTag(r,'q')),x=[c.note,t&&'최근 한 달 '+t,pt&&'펫 최근 한 달 '+pt].filter(Boolean).join(', ');return c.name+(x?'('+x+')':'')}).join(', ')).join('\n'):'(없음)'}
@@ -695,14 +728,14 @@ const dayName=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?(m[1]===tod
 /* art: the three cookies released or buffed last, in the same order as the 신쿠키·상향 tier: latest day first, a release before a buff */
 function renderArt(){
   const L=D.filter(r=>r.cookie&&!r.noimg&&r.type!=='treasure').map(r=>{const a=AB[r.id]||{},u=isRecent(a.x)?'':a.u||'',b=u>(a.r||'');return {r,b,d:b?u:a.r||''}}).sort((x,y)=>y.d.localeCompare(x.d)||x.b-y.b).slice(0,3);
-  $('hand').innerHTML=L.map(({r,b})=>`<button type="button" class="hc" data-id="${r.id}">${tagHtml(recentTag(r)||(b?'버프':''))}${face(r,112)}<span>${esc(r.name)}</span><span class="rar r${RANK[r.rarity]}">${esc(r.rarity)}</span></button>`).join('');
+  $('hand').innerHTML=L.map(({r,b})=>`<button type="button" class="hc" data-id="${r.id}"><svg class="oven" viewBox="0 -46 96 89" aria-hidden="true"><use href="#oven"/></svg>${tagHtml(recentTag(r)||(b?'버프':''))}${face(r,112)}<span>${esc(r.name)}</span><span class="rar r${RANK[r.rarity]}">${esc(r.rarity)}</span></button>`).join('');
 }
 $('hand').onclick=e=>{const b=e.target.closest('.hc');if(b)openDlg(b.dataset.id)};
 function renderChanges(){
   if(picks)renderPicks();
   const k=$('gt').dataset.v,all=changeRows().filter(c=>!k||c.k===k),rows=chgAll?all:all.filter(c=>isRecent(c.d));
   const days=new Map();for(const c of rows)days.has(c.d)?days.get(c.d).push(c):days.set(c.d,[c]);
-  const row=c=>`<button class="li" data-id="${c.r.id}">${c.k==='pet'?spr(c.r,c.sp,64):face(c.r,64)}<span><b>${esc(c.nm||c.r.name)}</b>${tagHtml(c.tag,1)}${c.k==='pet'?` <span class="hint">${esc(c.r.name)} 펫</span>`:''}${c.s?'<br>'+esc(c.s):''}</span></button>`;
+  const row=c=>`<button class="li" data-id="${c.r.id}"><svg class="oven" aria-hidden="true"><use href="#oven" y="50%"/></svg>${c.k==='pet'?spr(c.r,c.sp,72):face(c.r,72)}<span><span class="ti"><b>${esc(c.nm||c.r.name)}</b>${tagHtml(c.tag,1)}${c.k==='pet'?` <span class="hint">${esc(c.r.name)} 펫</span>`:''}</span>${c.s?`<span class="cg">${esc(c.s)}</span>`:''}</span></button>`;
   $('chg').innerHTML=(rows.length?[...days].map(([d,l])=>`<div class="day"><div><div class="th"><h3>${esc(dayName(d))}</h3><p>${l.length}개 바뀜</p></div></div><div class="dl">${l.map(row).join('')}</div></div>`).join(''):'<p class="hint">최근 한 달 안에 바뀐 것이 없어요.</p>')
     +(all.length>rows.length?`<button class="btn alt" id="chgMore">이전 기록 ${all.length-rows.length}개 더 보기</button>`:'');
 }
@@ -739,6 +772,7 @@ function skillText(r,only){let a=AB[r.id];if(!a)return '';if(only){a={...a};for(
 /* the window's color: [hue, saturation] of the picture on the stage; plain cream when it is not known */
 let HUE={};
 const tint=(d,k)=>{const h=HUE[k]||[30,12];$(d).style.setProperty('--h',h[0]);$(d).style.setProperty('--sa',h[1]+'%')};
+const plate=k=>{const h=HUE[k];return h?` style="--h:${h[0]};--sa:${h[1]}%"`:''};
 /* place in order of release, counted within cookies and within treasures */
 const relNo=r=>{const t=!!r.treasure;if(!t&&!r.cookie||!AB[r.id]?.r)return '';const key=x=>AB[x.id].r+RANK[x.rarity]+(x.name==='용감한 쿠키'?'':x.name);
   return String(D.filter(x=>(t?x.treasure:x.cookie)&&AB[x.id]?.r&&key(x)<key(r)).length+1).padStart(3,'0')};
@@ -750,7 +784,7 @@ let petOn={};
 const petSlot=x=>cur.petName2&&petName(x)===cur.petName2?'q':'p';
 function trioHtml(){
   const main=cur.cookie?'c':cur.pet?'p':'m';
-  const fig=(k,n)=>{const w=SK.list[petOn[k]];return `<figure>${w?spr({si:petOn[k]},'s',64):spr(cur,k,64)}<figcaption>${w?esc((w.ps||n).replace(n,'').trim())+` <span class="pw">${esc(n)}</span>`:esc(n)}</figcaption></figure>`};
+  const fig=(k,n)=>{const w=SK.list[petOn[k]];return `<figure>${w?spr({si:petOn[k]},'s',64):spr(cur,k,64)}<figcaption>${esc(n)}</figcaption></figure>`};
   return cur.treasure?'':[cur.pet&&main!=='p'&&fig('p',cur.petName||'펫'),cur.petName2&&fig('q',cur.petName2),cur.candy&&main!=='m'&&fig('m','마법사탕')].filter(Boolean).join('');
 }
 function dressPet(i){
@@ -759,6 +793,8 @@ function dressPet(i){
 }
 function drawPets(){
   $('dTrio').innerHTML=trioHtml();const on=Object.values(petOn);
+  /* the skin's own name goes beside the row's title: under the pet it took extra lines and pushed the sheet down at every press */
+  const nm=$('dWearP').querySelector('h3 small');if(nm)nm.textContent=on.map(i=>{const x=SK.list[i];return (x.ps||x.name).replace(petSlot(x)==='q'?cur.petName2:cur.petName,'').trim()}).join(', ');
   for(const b of $('dWearP').querySelectorAll('button'))b.setAttribute('aria-pressed',on.length?on.includes(+b.dataset.w):b.dataset.w==='-1');
 }
 function dress(i){
@@ -774,7 +810,7 @@ function dress(i){
 const gmark=g=>SRANK[g]===undefined?'':`<span class="gmk${g==='레전더리'||g==='슈퍼에픽'?' gmk-l':''}" style="--g:${SRANK[g]}" role="img" aria-label="${g} 스킨" title="${g} 스킨"></span>`;
 function wearHtml(){
   const btn=(k,h,x)=>`<button type="button" data-w="${k}" title="${x}" aria-label="${x}">${h}</button>`,base=h=>btn(-1,h,'기본 모습');
-  const row=(t,o,first)=>`<h3>${t} ${o.length}벌</h3><div>${first}${o.map(([x,k])=>btn(k,spr({si:k},'s',52)+gmark(x.g),esc((x.pet?x.ps:skName(x))+', '+x.g))).join('')}</div>`;
+  const row=(t,o,first)=>`<h3>${t} ${o.length}벌<small></small></h3><div>${first}${o.map(([x,k])=>btn(k,spr({si:k},'s',52)+gmark(x.g),esc((x.pet?x.ps:skName(x))+', '+x.g))).join('')}</div>`;
   const c=cur.cookie?skinsOf(cur.name,0):[],p=petSkinsOf(cur);
   $('dWear').hidden=!c.length;$('dWear').innerHTML=c.length?row('스킨',c,base(face(cur,52))):'';
   $('dWearP').hidden=!p.length;$('dWearP').innerHTML=p.length?row('펫 스킨',p,base([...new Set(p.map(([x])=>petSlot(x)))].map(k=>spr(cur,k,52))[0])):'';
@@ -1358,14 +1394,14 @@ function seasonTabs(){
 function renderSeasonView(){
   /* whose post the season text was written from: its own 출처 line, without the count of events and the note after it */
   const src=(seasons[selSeason]?.text||'').match(/^출처:\s*(.+)$/m)?.[1].split(/\.\s/)[0].replace(/,\s*\d+\/\d+(?=\))/,'').replace(/\.$/,'');$('sSrc').textContent=src?' 참고: '+src:'';
-  const m=seasonTabs();if(!m.has(sTab))sTab=[...m.keys()][0]||'';
+  const m=seasonTabs(),on=m.has(sTab)?sTab:[...m.keys()][0]||'';
   const part=x=>{const ev=[],kv=[];for(const l of x.l){const s=SHORT.lines[l];if(s){kv.push(...s);continue}
       const e=eventList(`[${x.t}]\n${l}`)[0];if(e){ev.push(e);continue}
       const t=l.replace(/^[-•※]\s*/,''),k=t.match(/^([^:(]{1,14}):\s*(.+)$/);kv.push(k?{k:k[1],v:k[2]}:{k:'',v:t})}
     return {ev,kv,sub:x.sub}};
   const P=new Map([...m].map(([k,l])=>[k,l.map(part)]));
-  $('sTabs').innerHTML=[...P].map(([k,l])=>{const n=l.reduce((a,x)=>a+x.ev.length,0);return `<button type="button" data-k="${esc(k)}" aria-pressed="${k===sTab}">${esc(k)}${n?`<span>${n}개</span>`:''}</button>`}).join('');
-  $('sBody').innerHTML=(P.get(sTab)||[]).map(x=>(x.sub?`<h3 class="sub">${esc(x.sub)}</h3>`:'')+(x.kv.length?`<dl class="kv evg">${x.kv.map(kvRow).join('')}</dl>`:'')+(x.ev.length?`<div class="evg">${x.ev.map(evCard).join('')}</div>`:'')).join('')||'<p class="hint">아직 적힌 시즌 정보가 없어요.</p>';
+  $('sTabs').innerHTML=[...P].map(([k,l])=>{const n=l.reduce((a,x)=>a+x.ev.length,0);return `<button type="button" data-k="${esc(k)}" aria-pressed="${k===on}">${esc(k)}${n?`<span>${n}개</span>`:''}</button>`}).join('');
+  $('sBody').innerHTML=(P.get(on)||[]).map(x=>(x.sub?`<h3 class="sub">${esc(x.sub)}</h3>`:'')+(x.kv.length?`<dl class="kv evg">${x.kv.map(kvRow).join('')}</dl>`:'')+(x.ev.length?`<div class="evg">${x.ev.map(evCard).join('')}</div>`:'')).join('')||'<p class="hint">아직 적힌 시즌 정보가 없어요.</p>';
 }
 $('sTabs').onclick=e=>{const b=e.target.closest('button');if(b){sTab=b.dataset.k;renderSeasonView();[...$('sTabs').children].find(x=>x.dataset.k===sTab)?.focus({preventScroll:true})}};
 $('sBody').onclick=$('evOut').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openDlg(b.dataset.id)};
@@ -1390,10 +1426,11 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   $('dexStatus').textContent='도감 불러오는 중…';
   try{D=await (await fetch('data.json?v=10')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>['커먼','레어','에픽','레전더리'].indexOf(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
   for(const r of D)byId[r.id]=r;
-  fetch('hue.json?v=8').then(r=>r.json()).then(h=>{HUE=h}).catch(()=>{});
-  fetch('ability.json?v=17').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
+  fetch('hue.json?v=9').then(r=>r.json()).then(h=>{HUE=h;renderDex()}).catch(()=>{});
+  fetch('ability.json?v=19').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
+  {const C=[['1번','용사',''],['2번','레몬','레어'],['3번','무화과','커먼']];$('demo').innerHTML='<h3>이렇게 나와요 (예시)</h3><div class="rh" style="--n:3">'+C.map(([l,n,g],i)=>`<div class="rc${i===1?' win':''}">${i===1?CROWN:''}<small>${l}</small>${face(byName(n),96)}<b>${n}</b>${g?`<span class="bf bf${GR.indexOf(g)}">${g} 버프</span>`:''}<span class="rk">${[3,1,2][i]}순위</span></div>`).join('')+'</div><p class="rw">레몬! 버프 등급이 가장 높아요.</p>'}
   loadSkins().then(()=>{const g=SGRADES.filter(g=>SK.list.some(s=>s.g===g));$('fs').innerHTML=[['','모든 등급'],...g.map(x=>[x,x])].map(([v,t],i)=>`<button data-v="${v}" aria-pressed="${!i}">${t}</button>`).join('');
     $('fk').innerHTML='<button data-v="" aria-pressed="true">한정 전체 <small></small></button>'+KINDS.map((k,i)=>`<button data-v="${i}" aria-pressed="false">${kindIn(i)} <small></small></button>`).join('');renderDex()});
   (window.claude?.use?claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;if(s&&waiting)run(true);if(!s)$('askStatus').textContent='AI 질문을 쓰려면 Claude에 로그인해 주세요.'}).catch(()=>{});

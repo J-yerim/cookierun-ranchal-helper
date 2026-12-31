@@ -6,6 +6,9 @@ notes={}
 # 운영자에게 묻는 메모 칸은 방문자용에서 뺀다
 clean=lambda t:re.sub(r'\n*\[아직 모르는 것[^\]]*\][\s\S]*?(?=\n\[|$)','',t or '').strip()
 seasons={i:{'name':v.get('name',''),'start':v.get('start',''),'text':clean(v.get('text'))} for i,v in S.items()}
+# 아직 채우지 않은 시즌 틀(※ 줄이나 [제목] 줄뿐)은 뺀다
+filled=lambda t:any(l.strip() and not re.match(r'※|\[[^\]]*\]$',l.strip()) for l in t.split('\n'))
+seasons={i:v for i,v in seasons.items() if filled(v['text'])}
 cur=M['season']['current']; assert cur in seasons
 for i,n in N.items():
     v={k:n[k] for k in('ability','tip','change','changeDate','changeNote') if n.get(k) and (k!='tip' or i.startswith('t_'))}  # 팁은 보물만
@@ -23,7 +26,7 @@ r('<title>쿠키런 랜챌 도우미</title>','<title>랜챌 도우미</title>')
 r('도감, 버프/너프 메모를 모아 둔다.','도감, 버프/너프, 시즌 정보를 모아 둔 읽기 전용 배포판이다.')
 r('<p class="status" id="askStatus"></p>','<p class="hint" style="margin:12px 0 0">캡처를 올리면 각자의 Claude 계정으로 바로 물어봐요. 로그인한 뒤 AI 사용을 허용해 주세요. 도감과 추천 쿠키는 그냥 볼 수 있어요.</p>\n        <p class="status" id="askStatus"></p>')
 r('능력을 볼 수 있어요. 보물에 팁을 적어 두면 답이 더 정확해져요.','능력을 볼 수 있어요. 자주 쓰는 보물에는 팁도 적어 뒀어요.')
-r('최근 순서로 보여줘요. 도감의 "버프·너프 기록 적기"에 적으면 그 내용이 먼저 보여요.','최근 순서로 보여줘요.')
+r('새것부터 보여 드려요. 도감의 "버프·너프 기록 적기"에 적으면 그 내용이 먼저 보여요.','새것부터 보여 드려요.')
 cut('    <details class="sraw" id="sEdit">','</details>','    <details class="sraw"><summary>줄이지 않은 원문 보기</summary><div class="season"><div class="answer" id="sText"></div><div class="answer" id="common"></div></div>')
 r('.season textarea{min-height:360px}\n.season #common{min-height:220px}','.season .answer{font-size:16px;overflow-wrap:anywhere}')
 r('.skill .src{','#dNote{border-top:2px dotted var(--soft2)}\n.skill .src{')  # 배포용에는 hue.json도 함께 올린다
