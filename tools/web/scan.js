@@ -8,7 +8,7 @@ async function scanCards(T,sig){
     const hx=HX[bi],tr=hx.map(h=>tTop(R,tFeat(T.cv,h.x-h.s/2,h.y-h.s/2,h.s))),cw=hx[1].s/0.2,cx=hx[1].x,hy=hx[1].y;
     const px=cx-cw/2,py=Math.max(0,hy-1.05*cw),phh=Math.max(10,hy-0.2*cw-py);
     /* pets and art are ranked apart: a pet without a skin is the surest sign, and either may wear one */
-    const frame=frameOf(T,hx),rk=rankLooks(T,px,py,cw,phh,all,frame),ps=rk.filter(o=>o.pet),cs=rk.filter(o=>!o.pet),mix=[];
+    const frame=frameOf(T,hx),rk=await rankLooks(T,px,py,cw,phh,all,frame,sig),ps=rk.filter(o=>o.pet),cs=rk.filter(o=>!o.pet),mix=[];
     for(let k=0;k<60;k++)mix.push(ps[k],...(k%2?[cs[k>>1]]:[]));
     const cookieC=[...new Set([...[lead(ps),lead(cs)].sort((a,b)=>b.m-a.m).map(o=>o.name),...mix.filter(Boolean).map(b=>b.cookie)].filter(Boolean))].slice(0,24);
     const box=buffBox(T,L,bi),ic=BR?box.icons.map(v=>buffName(v,BR)):[];

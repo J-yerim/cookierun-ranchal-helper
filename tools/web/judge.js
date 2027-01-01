@@ -36,17 +36,19 @@ function facts(c){
 }
 /* keep: a card worth stopping the rerolls for comes before one that is not */
 const ORDER=['keep','buff','db','syn','grade','season','skill','leg','rec','last'];
+/* a BONUS cookie always has that said: as the reason, next to another reason, or beside why it came later */
+const aheadB=(a,b)=>{const t=ahead(a,b);return a.c.bonus&&!t.includes('보너스 쿠키')?'이번 시즌 보너스 쿠키이고, '+t:t},behindB=(a,b)=>(a.c.bonus?'보너스 쿠키지만 ':'')+behind(a,b);
 const diff=(a,b)=>ORDER.find(k=>a.k[k]!==b.k[k])||'';
 const before=(a,b)=>{const k=diff(a,b);return !k?0:a.k[k]>b.k[k]?-1:1};
 const tierN=f=>f.tier.title.replace(/^(\d순위):.*$/,'추천 $1');
 /* why a is ahead of b */
 function ahead(a,b){switch(diff(a,b)){
-  case 'keep':return `이 카드에만 ${jo(a.good[0],'이','가')} 있어요.`;
+  case 'keep':return a.c.bonus?'이번 시즌 보너스 쿠키라서 추천해요.':`이 카드에만 ${jo(a.good[0],'이','가')} 있어요.`;
   case 'buff':return b.only&&a.gi<0?'해골 디버프가 없어서 더 나아요.':`${a.c.grade} 버프가 붙어 버프 등급이 더 높아요.`;
   case 'db':return '버프 등급은 같지만 해골 디버프가 없어요.';
   case 'syn':return `${jo(a.name,'과','와')} ${a.syn.sure} 버프가 잘 맞아요.`;
   case 'grade':return `${a.e.rarity} 쿠키라 등급이 더 높아요.`;
-  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 쿠키예요.':'이번 시즌 조합 이벤트가 걸려 있어요.';
+  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 보너스 쿠키라서 추천해요.':'이번 시즌 조합 이벤트가 걸려 있어요.';
   case 'skill':return a.ti>=0&&a.ti!==b.ti?`${tierN(a)} 쿠키예요.`:`능력이 ${a.syn.may} 버프와 잘 맞을 수 있어요.`;
   case 'leg':return b.leg<0?`레전더리 보물이 있어요. ${a.legN}`:`레전더리 보물 순위가 더 높아요. ${a.legN}`;
   case 'rec':return `최근 ${a.rec.up?'상향된':'나온'} 보물이 있어요. ${a.rec.n}`;
@@ -66,7 +68,7 @@ function cardLines(f){const g=[],w=[],c=f.c;
   if(f.pos.length||f.gi>=0&&!f.only)g.push(`${f.gi>=0?c.grade+' 버프':'등급을 모르는 버프'}${f.pos.length?' ('+f.pos.join(', ')+')':''}`);
   if(f.syn.sure)g.push(`${jo(f.name,'과','와')} ${f.syn.sure} 버프가 잘 맞아요`);else if(f.syn.may)g.push(`능력에 ${jo(f.syn.may,'이','가')} 나와서 버프와 잘 맞을 수 있어요`);
   if(f.e)g.push(f.e.rarity+' 쿠키');
-  if(c.bonus)g.push('이번 시즌 쿠키 (카드에 BONUS 표시)');
+  if(c.bonus)g.push('이번 시즌 보너스 쿠키 (카드에 BONUS 표시)');
   for(const v of f.ev)g.push(`시즌 이벤트 "${v.t}": ${v.g}`);
   if(f.pick)g.push(`${tierN(f)}${f.pick.note?' ('+f.pick.note+')':''}`);
   if(f.leg>=0)g.push(`레전더리 보물 ${f.legN}`);
@@ -81,7 +83,7 @@ let rolls=true;
 function decide(){
   const cs=resCards(),el=$('ans');if(cs.length<2||!cs.some(c=>c.cookie)){verdict=null;renderRes();el.innerHTML='<p class="hint">카드마다 쿠키 이름을 적으면 순위가 나와요.</p>';$('copy').hidden=true;return}
   const F=cs.map(facts),ord=F.map((f,i)=>i).sort((a,b)=>before(F[a],F[b])||a-b),rank={};
-  ord.forEach((i,n)=>rank[i]={n:n+1,why:n?behind(F[i],F[ord[n-1]]):ahead(F[i],F[ord[1]])});
+  ord.forEach((i,n)=>rank[i]={n:n+1,why:n?behindB(F[i],F[ord[n-1]]):aheadB(F[i],F[ord[1]])});
   const flatAll=!!found&&F.every(f=>!f.good.length),none=flatAll&&F.every(f=>f.e),unsure=cs.some(c=>!c.cookie||!c.sure||c.grade===''),b=ord[0],out=[];
   verdict=none&&rolls?{reroll:'세 카드 모두 시즌 가산, 좋은 버프, 좋은 쿠키가 없어요.',rank:{}}:{rank};
   if(none&&rolls){if(unsure)out.push('잘못 읽은 카드가 있을 수 있으니, 다시 뽑기 전에 이름과 버프부터 확인해 주세요.');

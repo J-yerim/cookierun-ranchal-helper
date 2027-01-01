@@ -887,14 +887,17 @@ let found=null,verdict=null;
 
 /* sprite sheets as images, to compare a capture with */
 const sheets={};
-const sheetImg=k=>sheets[k]||(sheets[k]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=({c:'cookie.webp?v=6',t:'treasure.webp?v=2',p:'pet.webp?v=5',q:'pet2.webp?v=3',s:'skin.webp?v='+(SK.v||1)})[k]}));
+const sheetNow={};let sheetT=0;
+const freeSheets=()=>{if(busy){sheetT=setTimeout(freeSheets,30000);return}for(const k in sheets){delete sheets[k];sheetNow[k]?.close?.();delete sheetNow[k]}};
+const openSheet=async u=>{try{const r=await fetch(u);if(!r.ok)throw 0;const b=await createImageBitmap(await r.blob());b.naturalWidth=b.width;b.naturalHeight=b.height;return b}catch(e){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}};
+const sheetImg=k=>{clearTimeout(sheetT);sheetT=setTimeout(freeSheets,30000);return sheets[k]||(sheets[k]=openSheet(({c:'cookie.webp?v=6',t:'treasure.webp?v=2',p:'pet.webp?v=5',q:'pet2.webp?v=3',s:'skin.webp?v='+(SK.v||1)})[k]).then(i=>sheetNow[k]=i,e=>{delete sheets[k];throw e}))};
 /* reading a capture needs the whole sheets: start fetching them while the picture is being chosen */
 const warm=()=>{loadSkins().then(()=>{for(const k of 'ctpqs')sheetImg(k).catch(()=>{delete sheets[k]})});getReady()};
 const flat=t=>String(t||'').replace(/\s/g,'');
 /* the two pets of such a cookie, looked for in the upper left of the card where pets float: colour correlation, 1 is identical */
 const PG=96;let petTplP=null;
 const petTpl=()=>petTplP||(petTplP=(async()=>{const out=[];for(const [k,nm] of [['p','petName'],['q','petName2']]){const im=await sheetImg(k),z=im.naturalWidth/16;
-  for(const r of D){if(!r.cookie||!r.petName2)continue;const X=(r.si%16)*z,Y=Math.floor(r.si/16)*z,d=pix(im,X,Y,z,z,z,z);let x0=z,y0=z,x1=-1,y1=-1;
+  for(const r of D){if(!r.cookie||!r.petName2)continue;if(due())await nap();const X=(r.si%16)*z,Y=Math.floor(r.si/16)*z,d=pix(im,X,Y,z,z,z,z);let x0=z,y0=z,x1=-1,y1=-1;
     for(let y=0;y<z;y++)for(let x=0;x<z;x++)if(d[(y*z+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
     if(x1<0)continue;const bw=x1-x0+1,bh=y1-y0+1,sc=[];
     for(const f of [.2,.23,.26,.29,.32,.35,.38]){const k2=PG*f/Math.max(bw,bh),w=Math.max(6,Math.round(bw*k2)),h=Math.max(6,Math.round(bh*k2)),e=pix(im,X+x0,Y+y0,bw,bh,w,h),at=[],v=[];
@@ -945,37 +948,53 @@ const cvOf=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h
 function pix(src,sx,sy,sw,sh,w,h,bg){const c=cvOf(w,h),g=c.getContext('2d',{willReadFrequently:true});if(bg){g.fillStyle=bg;g.fillRect(0,0,w,h)}g.imageSmoothingQuality='high';g.drawImage(src,sx,sy,sw,sh,0,0,w,h);return g.getImageData(0,0,w,h).data}
 const TF=16,TIN=0.6;
 function tFeat(src,sx,sy,s,bg){const m=s*(1-TIN)/2;const d=pix(src,sx+m,sy+m,s*TIN,s*TIN,TF,TF,bg);const f=new Float32Array(TF*TF*3);for(let i=0,j=0;i<d.length;i+=4){f[j++]=d[i];f[j++]=d[i+1];f[j++]=d[i+2]}return f}
-async function refs(){
-  if(refCache)return refCache;
+const refs=()=>refCache||(refCache=readRefs().catch(e=>{refCache=null;throw e}));
+async function readRefs(){
   const ti=await sheetImg('t');
   const tz=ti.naturalWidth/16,T=[];
-  for(const r of D)if(r.treasure&&!r.noimg){const i=r.si;T.push({name:r.name,f:tFeat(ti,(i%16)*tz,Math.floor(i/16)*tz,tz,'#fff')})}
-  return refCache={T};
+  for(const r of D)if(r.treasure&&!r.noimg){if(due())await nap();const i=r.si;T.push({name:r.name,f:tFeat(ti,(i%16)*tz,Math.floor(i/16)*tz,tz,'#fff')})}
+  return {T};
 }
-function tBest(R,f){let b=1e9;for(const t of R.T){let d=0;for(let k=0;k<f.length;k++)d+=Math.abs(f[k]-t.f[k]);if(d<b)b=d}return b/f.length}
 function tTop(R,f){return R.T.map(t=>{let d=0;for(let k=0;k<f.length;k++)d+=Math.abs(f[k]-t.f[k]);return {name:t.name,d:d/f.length}}).sort((a,b)=>a.d-b.d).slice(0,6)}
+/* the two heaviest sums run as WebAssembly (fast.wat): several times quicker, most of all where the browser's own script speed-up is switched off. Without it the plain versions below give the same answer.
+   memory: 0 result, 64 one small picture, 1 MB the piece looked for, 2 MB all treasure pictures */
+let WA=null,waA=null,waR=null;
+try{WA=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('AGFzbQEAAAABHgJgEn9/f39/f39/f39/f39/fHx8fABgBH9/f38BfAMDAgABBQMBAEAHFQMDbWVtAgAEc2NhbgAABG5lYXIAAQreBQLJBAMHfwV7CHxEAAAAAAAA8L8hIkEIQeHyeTYCAEEMQeHyeTYCACAFQQNstyEeAkADQCASIAVODQEgBiASQQJ0aiADIBJBAnRqLgECIAFsIAMgEkECdGouAQBqQQJ0NgIAIBJBAWohEgwACwsgBiAFQQJ0aiEYIAshFAJAA0AgFCAMSg0BIBRBAE4gFCAIaiACTHEEQCAJIRMCQANAIBMgCkoNASATQQBOIBMgB2ogAUxxBEAgACAUIAFsIBNqQQJ0aiEV/QwAAAAAAAAAAAAAAAAAAAAAIRn9DAAAAAAAAAAAAAAAAAAAAAAhGv0MAAAAAAAAAAAAAAAAAAAAACEbIAQhFiAGIRcDQCAVIBcoAgBq/VwCAP2JAf2pASEcIBkgHP2uASEZIBogHCAc/bUB/a4BIRogGyAc/foBIBb9AAIA/eYB/eQBIRsgFkEMaiEWIBdBBGoiFyAYSA0ACyAZ/RsAtyEjIBn9GwG3ISQgGf0bArchJSAjICSgICWgIR8gGv0bALggGv0bAbigIBr9GwK4oCAfIB+iIB6joSEgICBEAAAAAAAAAABkBEAgG/0fALsgG/0fAbugIBv9HwK7oCAgIA6in6MgI0QAAAAAAAAIQKIgHqMgD6GZICREAAAAAAAACECiIB6jIBChmaAgJUQAAAAAAAAIQKIgHqMgEaGZoEQAAAAAAOiHQKOhISEgISAiZARAICEhIkEIIBM2AgBBDCAUNgIACwsLIBMgDWohEwwACwsLIBQgDWohFAwACwtBACAiOQMAC5ABAwF/AXsCfUMoa25OIQcDQP0MAAAAAAAAAAAAAAAAAAAAACEFQQAhBANAIAUgACAEav0ABAAgASAEav0ABAD95QH94AH95AEhBSAEQRBqIgQgA0gNAAsgBf0fACAF/R8BkiAF/R8CIAX9HwOSkiEGIAYgB10EQCAGIQcLIAEgA2ohASACQQFrIgINAAsgB7sL'),c=>c.charCodeAt(0)))).exports}catch(e){}
+/* best place of piece s on picture A (W by H) with its corner in x0..x1, y0..y1, st apart: [score, x, y], score -1 when nowhere */
+function spot(A,W,H,s,x0,x1,y0,y1,st){const n=s.v.length/3;if(s.v.length<30)return [-1,0,0];
+  if(!WA||A.length>1048000||n>20000){let b=[-1,0,0];for(let y=y0;y<=y1;y+=st)for(let x=x0;x<=x1;x+=st){const c=lookAt(A,W,H,s,x,y);if(c>b[0])b=[c,x,y]}return b}
+  const B=WA.mem.buffer,at=1<<20,v=at+80000,off=v+240016;if(waA!==A){new Uint8Array(B).set(A,64);waA=A}
+  new Int16Array(B,at,n*2).set(s.at);new Float32Array(B,v,n*3).set(s.v);
+  WA.scan(64,W,H,at,v,n,off,s.w,s.h,x0,x1,y0,y1,st,s.q,...s.mc);const c=new Float64Array(B,0,1)[0],p=new Int32Array(B,8,2);return c>-1?[c,p[0],p[1]]:[-1,0,0]}
+/* how far feature f is from the nearest treasure */
+function tBest(R,f){const n=f.length,at=2<<20;if(WA&&R.T.length&&at+R.T.length*n*4<WA.mem.buffer.byteLength){if(waR!==R){R.T.forEach((t,i)=>new Float32Array(WA.mem.buffer,at+i*n*4,n).set(t.f));waR=R}
+    new Float32Array(WA.mem.buffer,1<<20,n).set(f);return WA.near(1<<20,at,R.T.length,n*4)/n}
+  let b=1e9;for(const t of R.T){let d=0;for(let k=0;k<n;k++)d+=Math.abs(f[k]-t.f[k]);if(d<b)b=d}return b/n}
 /* the nine treasure slots of a screen keep fixed distances, so all nine are fitted together: x and y of the middle one, g the step between two slots */
 /* lets the page breathe between the heavy steps, and stops when the picture was taken away */
 const rest=sig=>new Promise((ok,no)=>setTimeout(()=>sig?.off?no(new Error('off')):ok(),20));
+/* the heavy loops ask due() and then wait on nap(), so scrolling and taps get a turn about every 12 ms. Most waits are nearly free; now and then a slower one lets the screen be drawn */
+let napT=0,napS=0;const due=()=>performance.now()-napT>12,
+nap=sig=>new Promise((ok,no)=>{const go=()=>{napT=performance.now();sig?.off?no(new Error('off')):ok()};if(performance.now()-napS>45)setTimeout(()=>{napS=performance.now();go()},0);else{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();go()};c.port2.postMessage(0)}});
 const PITCH=5.2,SL=.85;
 function slots(o){return [-1,0,1].map(c=>[-1,0,1].map(k=>({x:o.x+(c*PITCH+k)*o.g,y:o.y,s:SL*o.g})))}
 const flatF=f=>{let a=0,b=0;for(let i=1;i<f.length;i+=3){a+=f[i];b+=f[i]*f[i]}const n=f.length/3;return b/n-(a/n)**2<250};
-function fitAll(T,R,o,rounds){const W=T.cv.width,H=T.cv.height,memo=new Map();
-  const at=o=>{const k=[o.x,o.y,o.g].map(v=>v.toFixed(2)).join();if(memo.has(k))return memo.get(k);let l=[];for(const c of slots(o))for(const h of c){if(h.x-h.s/2<0||h.x+h.s/2>W||h.y-h.s/2<0||h.y+h.s/2>H){l.push(120);continue}const f=tFeat(T.cv,h.x-h.s/2,h.y-h.s/2,h.s);l.push(flatF(f)?90:tBest(R,f))}
+async function fitAll(T,R,o,rounds,sig){const W=T.cv.width,H=T.cv.height,memo=new Map();
+  const at=async o=>{const k=[o.x,o.y,o.g].map(v=>v.toFixed(2)).join();if(memo.has(k))return memo.get(k);if(due())await nap(sig);let l=[];for(const c of slots(o))for(const h of c){if(h.x-h.s/2<0||h.x+h.s/2>W||h.y-h.s/2<0||h.y+h.s/2>H){l.push(120);continue}const f=tFeat(T.cv,h.x-h.s/2,h.y-h.s/2,h.s);l.push(flatF(f)?90:tBest(R,f))}
     l.sort((a,b)=>a-b);const d=l.slice(0,7).reduce((a,b)=>a+b,0)/7;memo.set(k,d);return d};
-  let b={...o,d:at(o)};for(const st of rounds){let imp=true,n=0;while(imp&&n++<12){imp=false;for(const [dx,dy,dg] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){const c={x:b.x+dx*st*b.g,y:b.y+dy*st*b.g,g:b.g*(1+dg*st*.25)};c.d=at(c);if(c.d<b.d-.02){b=c;imp=true}}}}
+  let b={...o,d:await at(o)};for(const st of rounds){let imp=true,n=0;while(imp&&n++<12){imp=false;for(const [dx,dy,dg] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){const c={x:b.x+dx*st*b.g,y:b.y+dy*st*b.g,g:b.g*(1+dg*st*.25)};c.d=await at(c);if(c.d<b.d-.02){b=c;imp=true}}}}
   return b}
 /* a capture that keeps the full width but lost or gained height (cropped, browser bars): every usual screen ratio is tried at every height */
 async function bandSpots(T,R,sig){const W=T.cv.width,H=T.cv.height,l=[];
-  for(const ar of [1.72,1.78,1.9,2,2.08,2.16,2.22,2.33]){const h=W/ar,g=.085*h,x=W/2+.046*h;await rest(sig);for(let y=.6*g;y<H-.5*g;y+=.3*g){const o={x,y,g};let n=0,a=0,w=0;
+  for(const ar of [1.72,1.78,1.9,2,2.08,2.16,2.22,2.33]){const h=W/ar,g=.085*h,x=W/2+.046*h;await rest(sig);for(let y=.6*g;y<H-.5*g;y+=.3*g){if(due())await nap(sig);const o={x,y,g};let n=0,a=0,w=0;
       for(const c of slots(o))for(const k of c){const f=y-k.s/2<0||y+k.s/2>H?null:tFeat(T.cv,k.x-k.s/2,y-k.s/2,k.s),d=!f||flatF(f)?90:tBest(R,f);a+=d;if(d>w)w=d;if(++n===3&&a>210)break}
       if(n===9)l.push({...o,v:(a-w)/8})}}
   const out=[];for(const o of l.sort((a,b)=>a.v-b.v)){if(out.length>11)break;if(out.every(p=>Math.abs(p.y-o.y)>.35*o.g||Math.abs(p.g/o.g-1)>.05))out.push(o)}return out}
 async function locate(T,R,sig){const W=T.cv.width,H=T.cv.height;let best=null;
   const st={x:W/2+.046*H,y:.65*H,g:.085*H};
-  const go=o=>{const f=fitAll(T,R,o,[.25,.1,.04]);if(!best||f.d<best.d)best=f};
-  go(st);if(best.d>34)for(const o of await bandSpots(T,R,sig)){await rest(sig);go(o);if(best.d<30)break}
-  return fitAll(T,R,best,[.05,.02])}
+  const go=async o=>{const f=await fitAll(T,R,o,[.25,.1,.04],sig);if(!best||f.d<best.d)best=f};
+  await go(st);if(best.d>34)for(const o of await bandSpots(T,R,sig)){await go(o);if(best.d<30)break}
+  return fitAll(T,R,best,[.05,.02],sig)}
 
 /* the box under a card: its fill is one of four fixed colours, and the pictures in it are cut out by that colour */
 const BOXC=[['커먼',[66,33,0]],['레어',[20,51,98]],['에픽',[56,22,108]]];
@@ -1023,13 +1042,13 @@ function frameOf(T,hx){const g=(hx[2].x-hx[0].x)/2,c=T.cv.getContext('2d'),v={};
   const l=Object.entries(v).sort((a,b)=>b[1]-a[1]);return l.length&&l[0][1]>=3&&(!l[1]||l[0][1]>=2*l[1][1])?l[0][0]:null}
 /* everything a card can show: each cookie's own art (c), its pets (p, q) and the skin pictures (s: skin.webp, listed in skin.json) */
 let lookP=null;
-const looks=()=>lookP||(lookP=(async()=>{await loadSkins();const out=[],add=async(k,cookie,i,pet,label,pn)=>{const im=await sheetImg(k),z=im.naturalWidth/16,X=(i%16)*z,Y=Math.floor(i/16)*z;if(Y+z>im.naturalHeight+1)return;
+const looks=()=>lookP||(lookP=(async()=>{await loadSkins();const out=[],add=async(k,cookie,i,pet,label,pn)=>{if(due())await nap();const im=await sheetImg(k),z=im.naturalWidth/16,X=(i%16)*z,Y=Math.floor(i/16)*z;if(Y+z>im.naturalHeight+1)return;
     const N=64,d=pix(im,X,Y,z,z,N,N);let x0=N,y0=N,x1=-1,y1=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-    if(x1<0)return;const u=z/N;out.push({cookie,pet,label,pn,im,x:X+x0*u,y:Y+y0*u,w:(x1-x0+1)*u,h:(y1-y0+1)*u,rar:byName(cookie)?.rarity,t:{}})};
+    if(x1<0)return;const u=z/N;out.push({cookie,pet,label,pn,sk:k,x:X+x0*u,y:Y+y0*u,w:(x1-x0+1)*u,h:(y1-y0+1)*u,rar:byName(cookie)?.rarity,t:{}})};
   for(const r of D)if(r.cookie&&inRC(r)){if(!r.noimg)await add('c',r.name,r.si,false);if(r.petName)await add('p',r.name,r.si,true);if(r.petName2)await add('q',r.name,r.si,true)}
   for(const [i,s] of SK.list.entries())if(byName(s.cookie))await add('s',s.cookie,i,!!s.pet,s.name||'스킨',s.pn).catch(()=>{});
   return out})().catch(()=>{lookP=null;return []}));
-function lookTpl(e,G,f){const key=G+'|'+f;if(e.t[key])return e.t[key];const k=G*f/Math.max(e.w,e.h),w=Math.max(4,Math.round(e.w*k)),h=Math.max(4,Math.round(e.h*k)),d=pix(e.im,e.x,e.y,e.w,e.h,w,h),at=[],v=[];
+function lookTpl(e,G,f){const key=G+'|'+f;if(e.t[key])return e.t[key];const k=G*f/Math.max(e.w,e.h),w=Math.max(4,Math.round(e.w*k)),h=Math.max(4,Math.round(e.h*k)),d=pix(e.im||sheetNow[e.sk],e.x,e.y,e.w,e.h,w,h),at=[],v=[];
   /* a cookie stands before the card's dark brown wall, so its outline counts too: see-through parts are filled with that brown */
   /* the bigger pictures are compared on an even lattice of their points: the scores stay the same and it takes a third of the time */
   const th=e.pet?G>48?2:1:G>48?4:3;
@@ -1043,32 +1062,29 @@ function lookAt(A,W,H,s,x,y){if(x<0||y<0||x+s.w>W||y+s.h>H)return -1;let b=0,c=0
   const a=M[0]+M[1]+M[2],vr=b-a*a/n;if(!(vr>0))return -1;let d=0;for(let k=0;k<3;k++)d+=Math.abs(M[k]*3/n-s.mc[k]);
   return c/Math.sqrt(vr*s.q)-d/765}
 /* cookies in the order they look like the card. Three passes, each with fewer pictures: all of them on a small card, the better ones on a middle one, the best on a large one */
-function rankLooks(T,px,py,pw,ph,L,rar){
-  const pics={};for(const G of [24,32,48,96]){const H=Math.round(G*ph/pw);pics[G]={W:G,H,A:pix(T.cv,px,py,pw,ph,G,H)}}
+async function rankLooks(T,px,py,pw,ph,L,rar,sig){
+  await Promise.all([...'cpqs'].map(k=>sheetImg(k).catch(()=>0)));const pics={};for(const G of [24,32,48,96]){const H=Math.round(G*ph/pw);pics[G]={W:G,H,A:pix(T.cv,px,py,pw,ph,G,H)}}
   const FS={p:[.19,.22,.25,.285,.33],c:[.46,.58,.72]},best=(l,n,pet)=>l.filter(o=>o.e.pet===pet).sort((a,b)=>b.b[0]-a.b[0]).slice(0,n),l=[];
   /* the best place for every size is kept: on the small card the right one is often only second */
-  for(const e of L){if(rar&&e.rar!==rar)continue;const G=e.pet?32:24,{W,H,A}=pics[G],xe=(e.pet?.6:1)*W,ye=(e.pet?.8:1)*H,st=e.pet?1:2,at=[];
-    for(const f of FS[e.pet?'p':'c']){const s=lookTpl(e,G,f);let b=[-1,0,0,f];for(let y=0;y+s.h<=ye;y+=st)for(let x=0;x+s.w<=xe;x+=st){const c=lookAt(A,W,H,s,x,y);if(c>b[0])b=[c,(x+s.w/2)/G,(y+s.h/2)/G,f]}at.push(b)}
+  for(const e of L){if(rar&&e.rar!==rar)continue;if(due())await nap(sig);const G=e.pet?32:24,{W,H,A}=pics[G],xe=(e.pet?.6:1)*W,ye=(e.pet?.8:1)*H,st=e.pet?1:2,at=[];
+    for(const f of FS[e.pet?'p':'c']){const s=lookTpl(e,G,f);const [c,x,y]=spot(A,W,H,s,0,Math.floor(xe-s.w),0,Math.floor(ye-s.h),st);at.push(c>-1?[c,(x+s.w/2)/G,(y+s.h/2)/G,f]:[-1,0,0,f])}
     at.sort((a,b)=>b[0]-a[0]);l.push({e,b:at[0],a:at[0][0],at})}
   const mid=[...best(l,120,true),...best(l,60,false)];
-  {const {W,H,A}=pics[48];for(const o of mid){const r=o.e.pet?2:3;let b=[-1,0,0,0];
-    for(const [,cx,cy,f] of o.at.slice(0,3)){const s=lookTpl(o.e,48,f),x0=Math.round(cx*48-s.w/2),y0=Math.round(cy*48-s.h/2);
-      for(let y=y0-r;y<=y0+r;y++)for(let x=x0-r;x<=x0+r;x++){const c=lookAt(A,W,H,s,x,y);if(c>b[0])b=[c,x,y,f]}}
+  {const {W,H,A}=pics[48];for(const o of mid){if(due())await nap(sig);const r=o.e.pet?2:3;let b=[-1,0,0,0];
+    for(const [,cx,cy,f] of o.at.slice(0,3)){const s=lookTpl(o.e,48,f),x0=Math.round(cx*48-s.w/2),y0=Math.round(cy*48-s.h/2);const [c,x,y]=spot(A,W,H,s,x0-r,x0+r,y0-r,y0+r,1);if(c>b[0])b=[c,x,y,f]}
     o.b=b}}
   const top=[...best(mid,36,true),...best(mid,24,false)];
-  {const {W,H,A}=pics[96];for(const o of top){let best=-1;for(const m of [.86,.93,1,1.07,1.15]){const s=lookTpl(o.e,96,+(o.b[3]*m).toFixed(3));let c0=[-1,0,0];
-      for(let y=o.b[2]*2-4;y<=o.b[2]*2+5;y+=2)for(let x=o.b[1]*2-4;x<=o.b[1]*2+5;x+=2){const c=lookAt(A,W,H,s,x,y);if(c>c0[0])c0=[c,x,y]}
-      if(c0[0]>best-.08)for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const c=lookAt(A,W,H,s,c0[1]+dx,c0[2]+dy);if(c>best)best=c}}
+  {const {W,H,A}=pics[96];for(const o of top){if(due())await nap(sig);let best=-1;for(const m of [.86,.93,1,1.07,1.15]){const s=lookTpl(o.e,96,+(o.b[3]*m).toFixed(3));const X=o.b[1]*2,Y=o.b[2]*2,c0=spot(A,W,H,s,X-4,X+5,Y-4,Y+5,2);
+      if(c0[0]>best-.08)best=Math.max(best,spot(A,W,H,s,c0[1]-1,c0[1]+1,c0[2]-1,c0[2]+1,1)[0])}
     o.d=best}}
   const seen=new Set(top);for(const o of l)if(!seen.has(o)){o.d=Math.min(o.a,o.b[0])-1;top.push(o)}
   return top.map(o=>({cookie:o.e.cookie,pet:o.e.pet,skin:o.e.label||'',pn:o.e.pn||'',d:o.d})).sort((a,b)=>b.d-a.d)}
 /* dataLoaded: the lists and the season guide are both in */
 let dataN=0,dataOk;const dataLoaded=new Promise(r=>dataOk=r),dataIn=()=>{if(++dataN===2)dataOk()};
-/* get the pictures ready while the visitor is still choosing a capture, a few at a time so the page stays smooth */
+/* get the pictures ready once the visitor goes to choose a capture (warm), not on every visit: that made the page heavy for people who only look around */
 let readyP=null;
-const getReady=()=>readyP||(readyP=(async()=>{const nap=()=>new Promise(r=>setTimeout(r,0));await dataLoaded;await refs();await nap();await petTpl();await nap();await buffRefs();await bonusPic();const L=await looks();let t=performance.now();
-  for(const e of L){for(const f of e.pet?[.19,.22,.25,.285,.33]:[.46,.58,.72])lookTpl(e,e.pet?32:24,f);if(performance.now()-t>12){await nap();t=performance.now()}}})().catch(()=>{readyP=null}));
-dataLoaded.then(()=>setTimeout(()=>{if(!navigator.connection?.saveData&&document.querySelector('.tab[aria-selected=true]')?.dataset.v==='ask')warm()},1200));
+const getReady=()=>readyP||(readyP=(async()=>{await dataLoaded;await refs();await nap();await petTpl();await nap();await buffRefs();await bonusPic();const L=await looks();
+  for(const e of L)for(const f of e.pet?[.19,.22,.25,.285,.33]:[.46,.58,.72]){if(due())await nap();lookTpl(e,e.pet?32:24,f)}})().catch(()=>{readyP=null}));
 /* pets and art are scored on different scales, so each is judged by its lead over the next cookie.
    the comparison settles a name alone only when one of them leads clearly and the other does not clearly say something else */
 function lead(l){const a=l[0],b=a&&l.find(x=>x.cookie!==a.cookie);return {name:a?a.cookie:'',d:a?a.d:0,m:a?a.d-(b?b.d:0):0}}
@@ -1087,7 +1103,7 @@ async function scanCards(T,sig){
     const hx=HX[bi],tr=hx.map(h=>tTop(R,tFeat(T.cv,h.x-h.s/2,h.y-h.s/2,h.s))),cw=hx[1].s/0.2,cx=hx[1].x,hy=hx[1].y;
     const px=cx-cw/2,py=Math.max(0,hy-1.05*cw),phh=Math.max(10,hy-0.2*cw-py);
     /* pets and art are ranked apart: a pet without a skin is the surest sign, and either may wear one */
-    const frame=frameOf(T,hx),rk=rankLooks(T,px,py,cw,phh,all,frame),ps=rk.filter(o=>o.pet),cs=rk.filter(o=>!o.pet),mix=[];
+    const frame=frameOf(T,hx),rk=await rankLooks(T,px,py,cw,phh,all,frame,sig),ps=rk.filter(o=>o.pet),cs=rk.filter(o=>!o.pet),mix=[];
     for(let k=0;k<60;k++)mix.push(ps[k],...(k%2?[cs[k>>1]]:[]));
     const cookieC=[...new Set([...[lead(ps),lead(cs)].sort((a,b)=>b.m-a.m).map(o=>o.name),...mix.filter(Boolean).map(b=>b.cookie)].filter(Boolean))].slice(0,24);
     const box=buffBox(T,L,bi),ic=BR?box.icons.map(v=>buffName(v,BR)):[];
@@ -1172,17 +1188,19 @@ function facts(c){
 }
 /* keep: a card worth stopping the rerolls for comes before one that is not */
 const ORDER=['keep','buff','db','syn','grade','season','skill','leg','rec','last'];
+/* a BONUS cookie always has that said: as the reason, next to another reason, or beside why it came later */
+const aheadB=(a,b)=>{const t=ahead(a,b);return a.c.bonus&&!t.includes('보너스 쿠키')?'이번 시즌 보너스 쿠키이고, '+t:t},behindB=(a,b)=>(a.c.bonus?'보너스 쿠키지만 ':'')+behind(a,b);
 const diff=(a,b)=>ORDER.find(k=>a.k[k]!==b.k[k])||'';
 const before=(a,b)=>{const k=diff(a,b);return !k?0:a.k[k]>b.k[k]?-1:1};
 const tierN=f=>f.tier.title.replace(/^(\d순위):.*$/,'추천 $1');
 /* why a is ahead of b */
 function ahead(a,b){switch(diff(a,b)){
-  case 'keep':return `이 카드에만 ${jo(a.good[0],'이','가')} 있어요.`;
+  case 'keep':return a.c.bonus?'이번 시즌 보너스 쿠키라서 추천해요.':`이 카드에만 ${jo(a.good[0],'이','가')} 있어요.`;
   case 'buff':return b.only&&a.gi<0?'해골 디버프가 없어서 더 나아요.':`${a.c.grade} 버프가 붙어 버프 등급이 더 높아요.`;
   case 'db':return '버프 등급은 같지만 해골 디버프가 없어요.';
   case 'syn':return `${jo(a.name,'과','와')} ${a.syn.sure} 버프가 잘 맞아요.`;
   case 'grade':return `${a.e.rarity} 쿠키라 등급이 더 높아요.`;
-  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 쿠키예요.':'이번 시즌 조합 이벤트가 걸려 있어요.';
+  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 보너스 쿠키라서 추천해요.':'이번 시즌 조합 이벤트가 걸려 있어요.';
   case 'skill':return a.ti>=0&&a.ti!==b.ti?`${tierN(a)} 쿠키예요.`:`능력이 ${a.syn.may} 버프와 잘 맞을 수 있어요.`;
   case 'leg':return b.leg<0?`레전더리 보물이 있어요. ${a.legN}`:`레전더리 보물 순위가 더 높아요. ${a.legN}`;
   case 'rec':return `최근 ${a.rec.up?'상향된':'나온'} 보물이 있어요. ${a.rec.n}`;
@@ -1202,7 +1220,7 @@ function cardLines(f){const g=[],w=[],c=f.c;
   if(f.pos.length||f.gi>=0&&!f.only)g.push(`${f.gi>=0?c.grade+' 버프':'등급을 모르는 버프'}${f.pos.length?' ('+f.pos.join(', ')+')':''}`);
   if(f.syn.sure)g.push(`${jo(f.name,'과','와')} ${f.syn.sure} 버프가 잘 맞아요`);else if(f.syn.may)g.push(`능력에 ${jo(f.syn.may,'이','가')} 나와서 버프와 잘 맞을 수 있어요`);
   if(f.e)g.push(f.e.rarity+' 쿠키');
-  if(c.bonus)g.push('이번 시즌 쿠키 (카드에 BONUS 표시)');
+  if(c.bonus)g.push('이번 시즌 보너스 쿠키 (카드에 BONUS 표시)');
   for(const v of f.ev)g.push(`시즌 이벤트 "${v.t}": ${v.g}`);
   if(f.pick)g.push(`${tierN(f)}${f.pick.note?' ('+f.pick.note+')':''}`);
   if(f.leg>=0)g.push(`레전더리 보물 ${f.legN}`);
@@ -1217,7 +1235,7 @@ let rolls=true;
 function decide(){
   const cs=resCards(),el=$('ans');if(cs.length<2||!cs.some(c=>c.cookie)){verdict=null;renderRes();el.innerHTML='<p class="hint">카드마다 쿠키 이름을 적으면 순위가 나와요.</p>';$('copy').hidden=true;return}
   const F=cs.map(facts),ord=F.map((f,i)=>i).sort((a,b)=>before(F[a],F[b])||a-b),rank={};
-  ord.forEach((i,n)=>rank[i]={n:n+1,why:n?behind(F[i],F[ord[n-1]]):ahead(F[i],F[ord[1]])});
+  ord.forEach((i,n)=>rank[i]={n:n+1,why:n?behindB(F[i],F[ord[n-1]]):aheadB(F[i],F[ord[1]])});
   const flatAll=!!found&&F.every(f=>!f.good.length),none=flatAll&&F.every(f=>f.e),unsure=cs.some(c=>!c.cookie||!c.sure||c.grade===''),b=ord[0],out=[];
   verdict=none&&rolls?{reroll:'세 카드 모두 시즌 가산, 좋은 버프, 좋은 쿠키가 없어요.',rank:{}}:{rank};
   if(none&&rolls){if(unsure)out.push('잘못 읽은 카드가 있을 수 있으니, 다시 뽑기 전에 이름과 버프부터 확인해 주세요.');

@@ -1,8 +1,8 @@
 """원본 original/ -> AI 없이 도는 웹사이트 web/ (Vercel로 배포). 쓰는 법: 저장소 맨 위 폴더에서 python3 tools/web/build_web.py [내보낸 폴더]
 원본에서 적고 고치는 기능을 빼고(read_only.py) 캡처 인식과 추천을 AI 없는 것으로 바꾼다. 그림과 목록은 original/ 것을 그대로 복사한다.
 시즌 정보, 추천 쿠키, 보물 팁(guide.json)은 원본 사이트 저장소에만 있다. 그 내용을 내보낸 notes.jsonl, meta.jsonl, seasons.jsonl이 든 폴더를 주면 새로 만들고, 안 주면 지금 web/guide.json을 그대로 쓴다.
-추천 기준과 시즌 조합 이벤트는 judge.js, 카드 찾기는 find.js와 scan.js, 그림 비교는 rank.js, 버프 읽기는 buff.js."""
-import json,re,shutil,sys,pathlib
+추천 기준과 시즌 조합 이벤트는 judge.js, 카드 찾기는 find.js와 scan.js, 그림 비교는 rank.js, 그 안의 무거운 계산은 fast.js와 fast.wat, 버프 읽기는 buff.js."""
+import base64,json,re,shutil,sys,pathlib
 import read_only
 here=pathlib.Path(__file__).resolve().parent;root=here.parent.parent;src,out=root/'original',root/'web'
 guide=json.dumps(read_only.guide(sys.argv[1]),ensure_ascii=False,indent=1) if len(sys.argv)>1 else (out/'guide.json').read_text('utf-8')
@@ -44,6 +44,21 @@ r('추천하는 카드에 왕관을 씌우고 이유를 알려 드려요.','추�
 r('답변 복사</button>','추천 복사</button>')
 r('자주 쓰는 보물에는 팁도 적어 뒀어요.','맵이나 상황에 맞춰 쓰는 빌드 보물에는 팁도 적어 뒀어요.')
 # --- 동작 ---
+cut('function tBest(R,f){','function tTop(R,f){')
+# 오래 걸리는 준비도 잘게 나눈다
+r("pet,label,pn)=>{const im=await sheetImg(k)","pet,label,pn)=>{if(due())await nap();const im=await sheetImg(k)")
+r("  for(const r of D){if(!r.cookie||!r.petName2)continue;const X","  for(const r of D){if(!r.cookie||!r.petName2)continue;if(due())await nap();const X")
+r("async function refs(){\n  if(refCache)return refCache;","const refs=()=>refCache||(refCache=readRefs().catch(e=>{refCache=null;throw e}));\nasync function readRefs(){")
+r("if(r.treasure&&!r.noimg){const i=r.si;","if(r.treasure&&!r.noimg){if(due())await nap();const i=r.si;")
+r("return refCache={T};","return {T};")
+# 큰 그림판은 화면을 멈추지 않는 방법으로 풀고, 30초 동안 안 쓰면 메모리에서 내린다
+r("const sheetImg=k=>sheets[k]||(sheets[k]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=({c:","""const sheetNow={};let sheetT=0;
+const freeSheets=()=>{if(busy){sheetT=setTimeout(freeSheets,30000);return}for(const k in sheets){delete sheets[k];sheetNow[k]?.close?.();delete sheetNow[k]}};
+const openSheet=async u=>{try{const r=await fetch(u);if(!r.ok)throw 0;const b=await createImageBitmap(await r.blob());b.naturalWidth=b.width;b.naturalHeight=b.height;return b}catch(e){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}};
+const sheetImg=k=>{clearTimeout(sheetT);sheetT=setTimeout(freeSheets,30000);return sheets[k]||(sheets[k]=openSheet(({c:""")
+r("'skin.webp?v='+(SK.v||1)})[k]}));","'skin.webp?v='+(SK.v||1)})[k]).then(i=>sheetNow[k]=i,e=>{delete sheets[k];throw e}))};")
+r("out.push({cookie,pet,label,pn,im,x:","out.push({cookie,pet,label,pn,sk:k,x:")
+r("d=pix(e.im,e.x,e.y,e.w,e.h,w,h)","d=pix(e.im||sheetNow[e.sk],e.x,e.y,e.w,e.h,w,h)")
 r("d=two.map(n=>c.petD?.[e.name+'|'+n]??0)","d=two.map(n=>c.petD?.(e.name)[e.name+'|'+n]??0)")
 r("return {cv:c,blob:await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92))};",'return {cv:c};')
 r("sample=null,imgs=[]","imgs=[]")
@@ -64,7 +79,7 @@ cut('/* the buff box under a card: its colour',"const GR=","/* grades, low to hi
 cut('function buffGrade(T,hx){','/* captures: cut away black bars')
 cut('/* one card cut out of the capture','/* local picture matching')
 r("let PK=40;const LAY={cx:[-0.395,0.044,0.484],cw:0.39,y0:0.26,ch:0.56,hx:[0.29,0.51,0.72],hy:0.715,hs:0.2};\n",'')
-cut('/* find the three treasure hexagons',"/* the card's frame colour",J('find.js')+J('buff.js'))
+cut('/* find the three treasure hexagons',"/* the card's frame colour",J('fast.js').replace('@@WASM@@',base64.b64encode((here/'fast.wasm').read_bytes()).decode())+J('find.js')+J('buff.js'))
 cut('/* cookies in the order they look like the card: a rough pass','/* pets and art are scored',J('rank.js'))
 cut('async function scanCards(T,boxes){','/* one card never holds',J('scan.js'))
 cut('const evOf=r=>','function renderFound(){')
