@@ -285,7 +285,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 @media(max-width:860px){.tier,.day{grid-template-columns:minmax(0,1fr);padding:24px 0}.th{position:static}}
 /* event finder: type a title, read the choices */
 .evf{margin-bottom:28px}.evf label{display:block;font:700 20px/1.3 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;margin-bottom:10px}
-.evf input{max-width:560px}#evOut:not(:empty){margin-top:18px}
+.evf input{max-width:560px}#evOut:not(:empty){margin-top:18px}.noev{padding:18px 20px;border-radius:16px;border:3px solid var(--nerf);background:var(--card)}.noev b{display:block;font-size:20px;line-height:1.35;color:var(--nerf);word-break:keep-all}.noev p{margin:6px 0 14px;word-break:keep-all}.noev .row{display:flex;flex-wrap:wrap;gap:8px}
 .evg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.evg+.evg{margin-top:14px}.evg.ms{align-items:start}.evg>.wd{grid-column:1/-1}
 /* the season notes sit on the beige of the game's event window, in the dark theme too, as the window has one look */
 .ev,#sBody>.kv{color-scheme:light;--soft:#ffedbf;--soft2:#f3dfb0;background:#fff3d5;color:var(--ink);border-radius:18px}.ev{padding:16px 18px;min-width:0}#sBody>.kv{padding:4px 20px}.ev header{all:unset;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.ev header h3{flex:1 1 130px;min-width:0}.ev .ps.w{margin:-4px -2px -4px -5px}.art{width:var(--s);height:var(--s);background:url(event.webp?v=1) calc(var(--x)*-1*var(--s)) calc(var(--y)*-1*var(--s))/calc(5*var(--s)) auto no-repeat}.ev h3{font-size:18px;line-height:1.3}
@@ -1399,10 +1399,14 @@ function renderSeasonView(){
 }
 $('sTabs').onclick=e=>{const b=e.target.closest('button');if(b){sTab=b.dataset.k;renderSeasonView();[...$('sTabs').children].find(x=>x.dataset.k===sTab)?.focus({preventScroll:true})}};
 $('sBody').onclick=$('evOut').onclick=$('uSum').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openDlg(b.dataset.id)};
+const evSeen={};
+function noEvent(q){const k=evKey(q),at=Object.entries(seasons).filter(([id,v])=>id!==selSeason&&(evSeen[id]||(evSeen[id]=eventList(v.text||'').map(e=>[evKey(e.title),evKey(e.cond.join(' '))]))).some(([t,c])=>t.includes(k)||k.length>1&&c.includes(k)));
+  return `<div class="noev" role="status"><b>${esc(seasons[selSeason]?.name||'이 시즌')}에는 없는 이벤트예요</b><p>${at.length?'다른 시즌에서 찾았어요. 눌러서 바로 볼 수 있어요.':'다른 시즌에도 없어요. 제목을 더 짧게 적어 보세요.'}</p><div class="row">${at.map(([id,v])=>`<button type="button" class="btn" data-go="${esc(id)}">${esc(v.name)}</button>`).join('')}<button type="button" class="btn alt" data-clear>검색 지우기</button></div></div>`}
+$('evOut').addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-clear]');if(!b)return;if(b.dataset.go){sTab='';selSeason=b.dataset.go;renderSeasons()}else{$('evq').value='';renderEvents();$('evq').focus()}});
 function renderEvents(){
   const q=$('evq').value.trim(),on=!!evKey(q),l=findEvents(q);
-  $('evOut').innerHTML=l.length?`<div class="evg">${l.map(evCard).join('')}</div>`:on?'<p class="hint">이 시즌 정보에 그 제목이 없어요. 제목 일부만 적거나 검색을 지우고 아래에서 골라 보세요.</p>':'';
-  $('sView').hidden=l.length>0;
+  $('evOut').innerHTML=l.length?`<div class="evg">${l.map(evCard).join('')}</div>`:on?noEvent(q):'';
+  $('sView').hidden=on;
 }
 $('evq').oninput=renderEvents;
 
@@ -1437,7 +1441,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   }
   dataIn();
 /* tells a visitor who still has an older page open that a new one is out. version.json holds the build's mark; asked for when the page is looked at again and every five minutes while it is in view */
-(()=>{const mine='b2b3dbf12827';let last=Date.now(),no='';const bar=$('fresh');
+(()=>{const mine='cd73f6e4bed7';let last=Date.now(),no='';const bar=$('fresh');
 const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();
   try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(v&&v!==no)bar.hidden=v===mine;bar.dataset.v=v||''}catch(e){}};
 $('freshGo').onclick=()=>location.reload();$('freshNo').onclick=()=>{no=bar.dataset.v;bar.hidden=true};

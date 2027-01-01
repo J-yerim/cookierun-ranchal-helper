@@ -99,6 +99,15 @@ r('.rc .db{','.rc .bn{position:absolute;right:4px;top:30px;width:44px;height:aut
 cut("  (window.claude?.use?claude.use('sample')","  try{\n    const g=await")
 for bad in('sample','Claude','claude.use','waiting','lastQ',"$('q')","$('redo')","$('stop')",'kbFor','maxImg','물어보기'):
     assert bad not in s,(bad,s[max(0,s.index(bad)-60):s.index(bad)+60])
+# --- 시즌 이벤트 검색: 없으면 크게 알리고, 다른 시즌에 있으면 그 시즌으로 가는 버튼을 보여 준다 ---
+r("""on?'<p class="hint">이 시즌 정보에 그 제목이 없어요. 제목 일부만 적거나 검색을 지우고 아래에서 골라 보세요.</p>':'';""","on?noEvent(q):'';")
+r("$('sView').hidden=l.length>0;","$('sView').hidden=on;")
+r("function renderEvents(){","""const evSeen={};
+function noEvent(q){const k=evKey(q),at=Object.entries(seasons).filter(([id,v])=>id!==selSeason&&(evSeen[id]||(evSeen[id]=eventList(v.text||'').map(e=>[evKey(e.title),evKey(e.cond.join(' '))]))).some(([t,c])=>t.includes(k)||k.length>1&&c.includes(k)));
+  return `<div class="noev" role="status"><b>${esc(seasons[selSeason]?.name||'이 시즌')}에는 없는 이벤트예요</b><p>${at.length?'다른 시즌에서 찾았어요. 눌러서 바로 볼 수 있어요.':'다른 시즌에도 없어요. 제목을 더 짧게 적어 보세요.'}</p><div class="row">${at.map(([id,v])=>`<button type="button" class="btn" data-go="${esc(id)}">${esc(v.name)}</button>`).join('')}<button type="button" class="btn alt" data-clear>검색 지우기</button></div></div>`}
+$('evOut').addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-clear]');if(!b)return;if(b.dataset.go){sTab='';selSeason=b.dataset.go;renderSeasons()}else{$('evq').value='';renderEvents();$('evq').focus()}});
+function renderEvents(){""")
+r('#evOut:not(:empty){margin-top:18px}','#evOut:not(:empty){margin-top:18px}.noev{padding:18px 20px;border-radius:16px;border:3px solid var(--nerf);background:var(--card)}.noev b{display:block;font-size:20px;line-height:1.35;color:var(--nerf);word-break:keep-all}.noev p{margin:6px 0 14px;word-break:keep-all}.noev .row{display:flex;flex-wrap:wrap;gap:8px}')
 # --- 새 버전 안내: 사이트 파일이 하나라도 바뀌면 version.json의 표시가 바뀐다 ---
 r('</main>','''</main>
 <div id="fresh" role="status" hidden><span>새 버전이 나왔어요. 새로고침해 주세요.</span><button class="btn" id="freshGo">새로고침</button><button class="btn alt" id="freshNo" aria-label="안내 닫기">닫기</button></div>''')
