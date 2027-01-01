@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # 사용법: python3 tools/build_season_short.py share/guide.json share/season_short.json
+# 주의: 2026-12-31까지의 시즌 글 기준이라 지금 글로 돌리면 멈춘다. 지금 season_short.json은 그 뒤에 따로 고친 것이다.
 # season_short.json: 시즌 글의 한 줄 -> 화면에 보일 짧은 말. 글이 바뀌면 그 줄은 원문이 보인다.
 import json,sys
 g=json.load(open(sys.argv[1],encoding='utf-8'))
