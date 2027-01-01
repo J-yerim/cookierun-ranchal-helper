@@ -94,7 +94,7 @@ function decide(){
 }
 const blank=()=>({screen:'',cards:[1,2,3].map(i=>({label:`${i}번 카드`,cookie:'',pet:'',treasures:['','',''],buffs:[],buff:'',grade:'없음',sure:true,alts:[],trAlts:[]}))});
 async function recognize(sig){
-  const T=await trim(imgs[0]);await loadSkins();const s=await scanCards(T,sig);if(!s)return null;
+  await dataLoaded;const T=await trim(imgs[0]);await loadSkins();const s=await scanCards(T,sig);if(!s)return null;
   return {screen:'',cards:s.cards.map((c,i)=>{const sl=sureLook(c),cookie=sl||c.cookieC[0]||'';
     return {label:`${i+1}번 카드`,cookie,sure:!!sl,pet:petOf({cookie,petD:c.petD,rk:c.rk},''),petD:c.petD,rk:c.rk,grade:c.grade,buffs:c.buffs,buff:c.buffs.join(', '),alts:c.cookieC,trAlts:c.tr.map(l=>l.map(x=>x.name)),treasures:uniqTr(c.tr,[])}})};
 }

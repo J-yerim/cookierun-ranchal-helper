@@ -1,3 +1,5 @@
+/* which of a cookie's two pets is on the card: compared only for the cookie asked about, and remembered */
+function petLater(T,px,py,pw,ph,tp){const o={};return n=>o[n]||(o[n]=petScore(T,px,py,pw,ph,tp.filter(t=>t.key.split('|')[0]===n)))}
 async function scanCards(T,sig){
   const W=T.cv.width,H=T.cv.height;if(W<300||H<120)return null;
   const R=await refs(),L=await locate(T,R,sig);if(L.d>34)return null;
@@ -10,6 +12,6 @@ async function scanCards(T,sig){
     for(let k=0;k<60;k++)mix.push(ps[k],...(k%2?[cs[k>>1]]:[]));
     const cookieC=[...new Set([...[lead(ps),lead(cs)].sort((a,b)=>b.m-a.m).map(o=>o.name),...mix.filter(Boolean).map(b=>b.cookie)].filter(Boolean))].slice(0,24);
     const box=buffBox(T,L,bi),ic=BR?box.icons.map(v=>buffName(v,BR)):[];
-    out.push({tr,cookieC,frame,rk,petD:petScore(T,px,py,cw,phh,tp.filter(t=>cookieC.includes(t.key.split('|')[0]))),grade:box.grade,buffs:ic.map(x=>x.name),bl:ic.map(x=>x.l)})}
+    out.push({tr,cookieC,frame,rk,petD:petLater(T,px,py,cw,phh,tp),grade:box.grade,buffs:ic.map(x=>x.name),bl:ic.map(x=>x.l)})}
   return {d:L.d,cards:out};
 }

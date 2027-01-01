@@ -16,13 +16,13 @@ def cut(a,z,b=''):
     assert s.count(a)==1,(s.count(a),a[:80]); i=s.index(a); j=s.index(z,i+1); s=s[:i]+b+s[j:]
 # --- 글 ---
 r('<title>랜챌 도우미</title>','<title>쿠키런 랜챌 도우미</title>')
-DESC='랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요. 로그인 없이 쓸 수 있어요.'
+DESC='랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요.'
 n=len(s);s=re.sub(r'<meta name="claude:search"[^>]*>',lambda m:f'''<meta name="description" content="{DESC}">
 <meta property="og:type" content="website"><meta property="og:title" content="쿠키런 랜챌 도우미"><meta property="og:description" content="{DESC}">
 <meta property="og:image" content="{URL}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">''',s);assert len(s)!=n
 r('<i class="knob" aria-hidden="true"></i>질문하기</button>','<i class="knob" aria-hidden="true"></i>카드 고르기</button>')
-r('랜챌 화면을 캡처해 올리면 쿠키와 보물을 알아보고 골라 드려요.','랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드려요. 로그인은 필요 없어요.')
+r('랜챌 화면을 캡처해 올리면 쿠키와 보물을 알아보고 골라 드려요.','랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드려요. ')
 r('질문에 답할 때도 이 목록을 참고해요.','카드를 고를 때도 이 목록을 참고해요.',2)
 r(' multiple hidden>',' hidden>')
 r('끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. </span>최대 4장.','끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. </span>주자 선택 화면 전체가 나오게 찍어 주세요.')
@@ -38,8 +38,14 @@ r('\n          <button class="btn alt" id="redo">고친 이름으로 다시 답�
 r('잘못 읽은 이름은 직접 고칠 수 있어요.','잘못 읽은 이름과 버프는 직접 고칠 수 있어요.')
 r('추천하는 카드에 왕관을 씌우고 이유를 알려 드려요.','추천하는 카드에 왕관을 씌우고 이유를 알려 드려요. 셋 다 아쉬우면 다시 뽑기를 권해요.')
 r('답변 복사</button>','추천 복사</button>')
+r('자주 쓰는 보물에는 팁도 적어 뒀어요.','맵이나 상황에 맞춰 쓰는 빌드 보물에는 팁도 적어 뒀어요.')
 # --- 동작 ---
+r("d=two.map(n=>c.petD?.[e.name+'|'+n]??0)","d=two.map(n=>c.petD?.(e.name)[e.name+'|'+n]??0)")
+r("return {cv:c,blob:await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92))};",'return {cv:c};')
 r("sample=null,imgs=[]","imgs=[]")
+r('AB=a.items||{};abDate=a.date||\'\';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);','AB=a.items||{};abDate=a.date||\'\';renderDex();renderChanges()}).catch(()=>{}).finally(()=>{renderArt();dataIn()});')
+i=s.rindex('})();');s=s[:i]+'  dataIn();\n'+s[i:]
+r("k of 'ctpqs')sheetImg(k).catch(()=>{delete sheets[k]})})};","k of 'ctpqs')sheetImg(k).catch(()=>{delete sheets[k]})});getReady()};")
 cut('const PRE=[','function setImgs(list)')
 r('imgs=list.slice(0,4)','imgs=list.slice(0,1)')
 cut('/* a capture is a question by itself',"$('drop').onclick=",'''let busy=false,again=false;
@@ -55,6 +61,7 @@ cut('function buffGrade(T,hx){','/* captures: cut away black bars')
 cut('/* one card cut out of the capture','/* local picture matching')
 r("let PK=40;const LAY={cx:[-0.395,0.044,0.484],cw:0.39,y0:0.26,ch:0.56,hx:[0.29,0.51,0.72],hy:0.715,hs:0.2};\n",'')
 cut('/* find the three treasure hexagons',"/* the card's frame colour",J('find.js')+J('buff.js'))
+cut('/* cookies in the order they look like the card: a rough pass','/* pets and art are scored',J('rank.js'))
 cut('async function scanCards(T,boxes){','/* one card never holds',J('scan.js'))
 cut('const evOf=r=>','function renderFound(){')
 r(''' 틀린 것은 "틀렸어요, 다른 후보 보기"를 누르거나 직접 고친 뒤 "고친 이름으로 다시 답하기"를 눌러 주세요.''',''' 틀린 것을 고치면 추천이 바로 바뀌어요.''')

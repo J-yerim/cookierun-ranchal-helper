@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿠키런 랜챌 도우미</title>
-<meta name="description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요. 로그인 없이 쓸 수 있어요.">
-<meta property="og:type" content="website"><meta property="og:title" content="쿠키런 랜챌 도우미"><meta property="og:description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요. 로그인 없이 쓸 수 있어요.">
+<meta name="description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요.">
+<meta property="og:type" content="website"><meta property="og:title" content="쿠키런 랜챌 도우미"><meta property="og:description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요.">
 <meta property="og:image" content="https://cookierun-ranchal-helper.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -408,7 +408,7 @@ footer p{margin:0 0 4px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ovenW" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-joint)" stroke-width="1.5"/></pattern><pattern id="ovenB" y="54" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-gap)" stroke-width="1.5"/></pattern><radialGradient id="ovenG" gradientUnits="userSpaceOnUse" cx="48" cy="28" r="62"><stop offset=".25" stop-color="var(--ov-lit)"/><stop offset="1" stop-color="var(--ov-deep)"/></radialGradient><g id="oven"><path d="M0-300h96v600H0z" fill="var(--ov-wall)"/><path d="M0-300h96v600H0z" fill="url(#ovenW)"/><path d="M6 28V-1a42 42 0 0 1 84 0V28z" fill="var(--ov-gap)"/><path d="M15.5 28V-1a32.5 32.5 0 0 1 65 0V28z" fill="url(#ovenG)"/><path d="M6 -1A42 42 0 0 1 13.6 -25L21.2 -19.5A32.5 32.5 0 0 0 15.5 -1zM82.4 -25A42 42 0 0 1 90 -1L80.5 -1A32.5 32.5 0 0 0 74.8 -19.5z" fill="var(--ov-v1)"/><path d="M14.5 -26.3A42 42 0 0 1 34.3 -40.7L37.2 -31.7A32.5 32.5 0 0 0 22.2 -20.7zM61.7 -40.7A42 42 0 0 1 81.5 -26.3L73.8 -20.7A32.5 32.5 0 0 0 58.8 -31.7z" fill="var(--ov-v2)"/><path d="M35.8 -41.2A42 42 0 0 1 60.2 -41.2L57.3 -32.1A32.5 32.5 0 0 0 38.7 -32.1zM6 0.6h9.5v25.4h-9.5zM80.5 0.6h9.5v25.4h-9.5z" fill="var(--ov-v3)"/><path d="M0 26h96v4H0z" fill="var(--ov-sill)"/><path d="M0 30h96v24H0z" fill="var(--ov-floor)"/><path d="M0 54h96v300H0z" fill="var(--ov-v3)"/><path d="M0 54h96v300H0z" fill="url(#ovenB)"/><ellipse cx="48" cy="34" rx="24" ry="4" fill="var(--ov-shade)"/></g></defs></svg>
 <main class="wrap">
   <section id="v-ask">
-    <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드려요. 로그인은 필요 없어요.</p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
+    <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드려요. </p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
     <div class="ask">
       <div class="panel">
         <div class="drop" id="drop" tabindex="0" role="button" aria-label="캡처 올리기">
@@ -448,7 +448,7 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-dex" hidden>
-    <div class="band"><div><h2>도감</h2><p>쿠키, 펫, 보물을 누르면 능력을 볼 수 있어요. 자주 쓰는 보물에는 팁도 적어 뒀어요.</p></div></div>
+    <div class="band"><div><h2>도감</h2><p>쿠키, 펫, 보물을 누르면 능력을 볼 수 있어요. 맵이나 상황에 맞춰 쓰는 빌드 보물에는 팁도 적어 뒀어요.</p></div></div>
     <div class="filters">
       <input id="search" type="search" aria-label="도감에서 이름으로 찾기" placeholder="쿠키, 펫, 보물, 스킨 이름으로 찾기">
       <div class="segs">
@@ -889,7 +889,7 @@ let found=null,verdict=null;
 const sheets={};
 const sheetImg=k=>sheets[k]||(sheets[k]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=({c:'cookie.webp?v=6',t:'treasure.webp?v=2',p:'pet.webp?v=5',q:'pet2.webp?v=3',s:'skin.webp?v='+(SK.v||1)})[k]}));
 /* reading a capture needs the whole sheets: start fetching them while the picture is being chosen */
-const warm=()=>{loadSkins().then(()=>{for(const k of 'ctpqs')sheetImg(k).catch(()=>{delete sheets[k]})})};
+const warm=()=>{loadSkins().then(()=>{for(const k of 'ctpqs')sheetImg(k).catch(()=>{delete sheets[k]})});getReady()};
 const flat=t=>String(t||'').replace(/\s/g,'');
 /* the two pets of such a cookie, looked for in the upper left of the card where pets float: colour correlation, 1 is identical */
 const PG=96;let petTplP=null;
@@ -911,7 +911,7 @@ function petScore(T,px,py,pw,ph,tpl){
   return o}
 /* said: what the AI read; petD: petScore of the capture. Never a guess: '' when neither tells */
 function petOf(c,said){const e=byName(c.cookie);if(!e||!e.petName)return '';if(!e.petName2)return e.petName;
-  const two=[e.petName,e.petName2],hit=two.find(n=>flat(n)===flat(said)),d=two.map(n=>c.petD?.[e.name+'|'+n]??0),hi=Math.max(...d),gap=Math.abs(d[0]-d[1]),near=two[d[0]>d[1]?0:1];
+  const two=[e.petName,e.petName2],hit=two.find(n=>flat(n)===flat(said)),d=two.map(n=>c.petD?.(e.name)[e.name+'|'+n]??0),hi=Math.max(...d),gap=Math.abs(d[0]-d[1]),near=two[d[0]>d[1]?0:1];
   /* a pet wearing a known skin: the skin says which of the two it is */
   const w=(c.rk||[]).find(o=>o.pet&&o.cookie===e.name);if(w&&w.skin&&w.pn&&w.d>=.65)return w.pn;
   /* a clear picture match wins over the reading; a weak one only fills in when there is no reading */
@@ -937,7 +937,7 @@ async function trim(f){
   }catch{}
   if((r-l)*(b-t)<W*H*.1){t=0;b=H-1;l=0;r=W-1}
   const c=document.createElement('canvas');c.width=r-l+1;c.height=b-t+1;c.getContext('2d').drawImage(cv,l,t,c.width,c.height,0,0,c.width,c.height);
-  return {cv:c,blob:await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92))};
+  return {cv:c};
 }
 /* local picture matching: fixed card layout of the random-challenge screen, treasure icons and pets compared pixel by pixel */
 let refCache=null;
@@ -1037,19 +1037,33 @@ function lookAt(A,W,H,s,x,y){if(x<0||y<0||x+s.w>W||y+s.h>H)return -1;let b=0,c=0
   for(let i=0,j=0;j<n;i+=2,j+=3){const g=((y+s.at[i+1])*W+x+s.at[i])<<2;for(let k=0;k<3;k++){const p=A[g+k];M[k]+=p;b+=p*p;c+=p*s.v[j+k]}}
   const a=M[0]+M[1]+M[2],vr=b-a*a/n;if(!(vr>0))return -1;let d=0;for(let k=0;k<3;k++)d+=Math.abs(M[k]*3/n-s.mc[k]);
   return c/Math.sqrt(vr*s.q)-d/765}
-/* cookies in the order they look like the card: a rough pass over all of them, then a fine one over the best */
+/* cookies in the order they look like the card. Three passes, each with fewer pictures: all of them on a small card, the better ones on a middle one, the best on a large one */
 function rankLooks(T,px,py,pw,ph,L,rar){
-  const pics=[48,96].map(G=>{const H=Math.round(G*ph/pw);return {G,W:G,H,A:pix(T.cv,px,py,pw,ph,G,H)}}),FS={p:[.19,.22,.25,.285,.33],c:[.46,.58,.72]};
-  const l=[];for(const e of L){if(rar&&e.rar!==rar)continue;const {G,W,H,A}=pics[0],xe=e.pet?.6:1,ye=e.pet?.8:1,st=e.pet?1:2;let b=[-1,0,0,0];
-    for(const f of FS[e.pet?'p':'c']){const s=lookTpl(e,G,f);for(let y=0;y+s.h<=H*ye;y+=st)for(let x=0;x+s.w<=W*xe;x+=st){const c=lookAt(A,W,H,s,x,y);if(c>b[0])b=[c,x,y,f]}}
-    l.push({e,b})}
-  const top=[...l.filter(o=>o.e.pet).sort((a,b)=>b.b[0]-a.b[0]).slice(0,36),...l.filter(o=>!o.e.pet).sort((a,b)=>b.b[0]-a.b[0]).slice(0,24)];
-  const {G,W,H,A}=pics[1];for(const o of top){let best=-1;for(const m of [.86,.93,1,1.07,1.15]){const s=lookTpl(o.e,G,+(o.b[3]*m).toFixed(3));let c0=[-1,0,0];
+  const pics={};for(const G of [24,32,48,96]){const H=Math.round(G*ph/pw);pics[G]={W:G,H,A:pix(T.cv,px,py,pw,ph,G,H)}}
+  const FS={p:[.19,.22,.25,.285,.33],c:[.46,.58,.72]},best=(l,n,pet)=>l.filter(o=>o.e.pet===pet).sort((a,b)=>b.b[0]-a.b[0]).slice(0,n),l=[];
+  /* the best place for every size is kept: on the small card the right one is often only second */
+  for(const e of L){if(rar&&e.rar!==rar)continue;const G=e.pet?32:24,{W,H,A}=pics[G],xe=(e.pet?.6:1)*W,ye=(e.pet?.8:1)*H,st=e.pet?1:2,at=[];
+    for(const f of FS[e.pet?'p':'c']){const s=lookTpl(e,G,f);let b=[-1,0,0,f];for(let y=0;y+s.h<=ye;y+=st)for(let x=0;x+s.w<=xe;x+=st){const c=lookAt(A,W,H,s,x,y);if(c>b[0])b=[c,(x+s.w/2)/G,(y+s.h/2)/G,f]}at.push(b)}
+    at.sort((a,b)=>b[0]-a[0]);l.push({e,b:at[0],a:at[0][0],at})}
+  const mid=[...best(l,120,true),...best(l,60,false)];
+  {const {W,H,A}=pics[48];for(const o of mid){const r=o.e.pet?2:3;let b=[-1,0,0,0];
+    for(const [,cx,cy,f] of o.at.slice(0,3)){const s=lookTpl(o.e,48,f),x0=Math.round(cx*48-s.w/2),y0=Math.round(cy*48-s.h/2);
+      for(let y=y0-r;y<=y0+r;y++)for(let x=x0-r;x<=x0+r;x++){const c=lookAt(A,W,H,s,x,y);if(c>b[0])b=[c,x,y,f]}}
+    o.b=b}}
+  const top=[...best(mid,36,true),...best(mid,24,false)];
+  {const {W,H,A}=pics[96];for(const o of top){let best=-1;for(const m of [.86,.93,1,1.07,1.15]){const s=lookTpl(o.e,96,+(o.b[3]*m).toFixed(3));let c0=[-1,0,0];
       for(let y=o.b[2]*2-4;y<=o.b[2]*2+5;y+=2)for(let x=o.b[1]*2-4;x<=o.b[1]*2+5;x+=2){const c=lookAt(A,W,H,s,x,y);if(c>c0[0])c0=[c,x,y]}
       if(c0[0]>best-.08)for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const c=lookAt(A,W,H,s,c0[1]+dx,c0[2]+dy);if(c>best)best=c}}
-    o.d=best}
-  const seen=new Set(top);for(const o of l)if(!seen.has(o)){o.d=o.b[0]-1;top.push(o)}
+    o.d=best}}
+  const seen=new Set(top);for(const o of l)if(!seen.has(o)){o.d=Math.min(o.a,o.b[0])-1;top.push(o)}
   return top.map(o=>({cookie:o.e.cookie,pet:o.e.pet,skin:o.e.label||'',pn:o.e.pn||'',d:o.d})).sort((a,b)=>b.d-a.d)}
+/* dataLoaded: the lists and the season guide are both in */
+let dataN=0,dataOk;const dataLoaded=new Promise(r=>dataOk=r),dataIn=()=>{if(++dataN===2)dataOk()};
+/* get the pictures ready while the visitor is still choosing a capture, a few at a time so the page stays smooth */
+let readyP=null;
+const getReady=()=>readyP||(readyP=(async()=>{const nap=()=>new Promise(r=>setTimeout(r,0));await dataLoaded;await refs();await nap();await petTpl();await nap();await buffRefs();const L=await looks();let t=performance.now();
+  for(const e of L){for(const f of e.pet?[.19,.22,.25,.285,.33]:[.46,.58,.72])lookTpl(e,e.pet?32:24,f);if(performance.now()-t>12){await nap();t=performance.now()}}})().catch(()=>{readyP=null}));
+dataLoaded.then(()=>setTimeout(()=>{if(!navigator.connection?.saveData&&document.querySelector('.tab[aria-selected=true]')?.dataset.v==='ask')warm()},1200));
 /* pets and art are scored on different scales, so each is judged by its lead over the next cookie.
    the comparison settles a name alone only when one of them leads clearly and the other does not clearly say something else */
 function lead(l){const a=l[0],b=a&&l.find(x=>x.cookie!==a.cookie);return {name:a?a.cookie:'',d:a?a.d:0,m:a?a.d-(b?b.d:0):0}}
@@ -1058,6 +1072,8 @@ function sureLook(c){const p=lead((c.rk||[]).filter(o=>o.pet)),a=lead((c.rk||[])
   /* both name the same cookie: smaller leads are enough */
   if(p.name===a.name&&p.d>=.6&&p.m>=.08&&a.d>=.4&&a.m>=.1)return p.name;
   return P&&A&&P!==A?'':P||A}
+/* which of a cookie's two pets is on the card: compared only for the cookie asked about, and remembered */
+function petLater(T,px,py,pw,ph,tp){const o={};return n=>o[n]||(o[n]=petScore(T,px,py,pw,ph,tp.filter(t=>t.key.split('|')[0]===n)))}
 async function scanCards(T,sig){
   const W=T.cv.width,H=T.cv.height;if(W<300||H<120)return null;
   const R=await refs(),L=await locate(T,R,sig);if(L.d>34)return null;
@@ -1070,7 +1086,7 @@ async function scanCards(T,sig){
     for(let k=0;k<60;k++)mix.push(ps[k],...(k%2?[cs[k>>1]]:[]));
     const cookieC=[...new Set([...[lead(ps),lead(cs)].sort((a,b)=>b.m-a.m).map(o=>o.name),...mix.filter(Boolean).map(b=>b.cookie)].filter(Boolean))].slice(0,24);
     const box=buffBox(T,L,bi),ic=BR?box.icons.map(v=>buffName(v,BR)):[];
-    out.push({tr,cookieC,frame,rk,petD:petScore(T,px,py,cw,phh,tp.filter(t=>cookieC.includes(t.key.split('|')[0]))),grade:box.grade,buffs:ic.map(x=>x.name),bl:ic.map(x=>x.l)})}
+    out.push({tr,cookieC,frame,rk,petD:petLater(T,px,py,cw,phh,tp),grade:box.grade,buffs:ic.map(x=>x.name),bl:ic.map(x=>x.l)})}
   return {d:L.d,cards:out};
 }
 /* one card never holds the same treasure twice: keep the picks that are unique, and fill the rest with the closest unused candidates */
@@ -1209,7 +1225,7 @@ function decide(){
 }
 const blank=()=>({screen:'',cards:[1,2,3].map(i=>({label:`${i}번 카드`,cookie:'',pet:'',treasures:['','',''],buffs:[],buff:'',grade:'없음',sure:true,alts:[],trAlts:[]}))});
 async function recognize(sig){
-  const T=await trim(imgs[0]);await loadSkins();const s=await scanCards(T,sig);if(!s)return null;
+  await dataLoaded;const T=await trim(imgs[0]);await loadSkins();const s=await scanCards(T,sig);if(!s)return null;
   return {screen:'',cards:s.cards.map((c,i)=>{const sl=sureLook(c),cookie=sl||c.cookieC[0]||'';
     return {label:`${i+1}번 카드`,cookie,sure:!!sl,pet:petOf({cookie,petD:c.petD,rk:c.rk},''),petD:c.petD,rk:c.rk,grade:c.grade,buffs:c.buffs,buff:c.buffs.join(', '),alts:c.cookieC,trAlts:c.tr.map(l=>l.map(x=>x.name)),treasures:uniqTr(c.tr,[])}})};
 }
@@ -1379,7 +1395,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   try{D=await (await fetch('data.json?v=11')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>ORD(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
   for(const r of D)byId[r.id]=r;
   fetch('hue.json?v=10').then(r=>r.json()).then(h=>{HUE=h;renderDex()}).catch(()=>{});
-  fetch('ability.json?v=20').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(renderArt);
+  fetch('ability.json?v=20').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(()=>{renderArt();dataIn()});
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
   {const C=[['1번','용사',''],['2번','레몬','레어'],['3번','무화과','커먼']];$('demo').innerHTML='<h3>이렇게 나와요 (예시)</h3><div class="rh" style="--n:3">'+C.map(([l,n,g],i)=>`<div class="rc${i===1?' win':''}">${i===1?CROWN:''}<small>${l}</small>${face(byName(n),96)}<b>${n}</b>${g?`<span class="bf bf${GR.indexOf(g)}">${g} 버프</span>`:''}<span class="rk">${[3,1,2][i]}순위</span></div>`).join('')+'</div><p class="rw">레몬! 버프 등급이 가장 높아요.</p>'}
@@ -1393,6 +1409,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   }catch{
     $('sBody').innerHTML='<p class="hint">시즌 정보를 불러오지 못했어요.</p>';$('picks').innerHTML='<p class="hint">추천 목록을 불러오지 못했어요.</p>';
   }
+  dataIn();
 })();
 }
 </script>
