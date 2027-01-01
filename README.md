@@ -144,6 +144,7 @@ web/                   웹 버전 (읽기 전용, build_web.py가 만드는 폴�
   guide.json           시즌 정보, 추천 쿠키, 보물 팁 (웹 버전에만 있음)
   season_short.json    시즌 글을 화면용으로 줄인 말
   hue.json             상세 창 배경색
+  version.json         지금 버전 표시 (옛 화면을 열어 둔 사람에게 새로고침 안내를 띄울 때 씀)
   cut/                 화면에 보이는 그림을 나눠 담은 조각 (보이는 것만 불러옴)
   *.webp               캡처를 읽을 때 쓰는 그림판, 등급 문양, 이벤트 쿠키 그림
   bufficon.webp        버프 아이콘 그림

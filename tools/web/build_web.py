@@ -2,7 +2,7 @@
 원본에서 적고 고치는 기능을 빼고(read_only.py) 캡처 인식과 추천을 AI 없는 것으로 바꾼다. 그림과 목록은 original/ 것을 그대로 복사한다.
 시즌 정보, 추천 쿠키, 보물 팁(guide.json)은 원본 사이트 저장소에만 있다. 그 내용을 내보낸 notes.jsonl, meta.jsonl, seasons.jsonl이 든 폴더를 주면 새로 만들고, 안 주면 지금 web/guide.json을 그대로 쓴다.
 추천 기준과 시즌 조합 이벤트는 judge.js, 카드 찾기는 find.js와 scan.js, 그림 비교는 rank.js, 그 안의 무거운 계산은 fast.js와 fast.wat, 버프 읽기는 buff.js."""
-import base64,json,re,shutil,sys,pathlib
+import base64,hashlib,json,re,shutil,sys,pathlib
 import read_only
 here=pathlib.Path(__file__).resolve().parent;root=here.parent.parent;src,out=root/'original',root/'web'
 guide=json.dumps(read_only.guide(sys.argv[1]),ensure_ascii=False,indent=1) if len(sys.argv)>1 else (out/'guide.json').read_text('utf-8')
@@ -99,4 +99,13 @@ r('.rc .db{','.rc .bn{position:absolute;right:4px;top:30px;width:44px;height:aut
 cut("  (window.claude?.use?claude.use('sample')","  try{\n    const g=await")
 for bad in('sample','Claude','claude.use','waiting','lastQ',"$('q')","$('redo')","$('stop')",'kbFor','maxImg','물어보기'):
     assert bad not in s,(bad,s[max(0,s.index(bad)-60):s.index(bad)+60])
-(out/'index.html').write_text(s,'utf-8');[shutil.copy(here/f,out/f) for f in('bufficon.webp','bonus.webp','icon.png','og.jpg')];print(len(s))
+# --- 새 버전 안내: 사이트 파일이 하나라도 바뀌면 version.json의 표시가 바뀐다 ---
+r('</main>','''</main>
+<div id="fresh" role="status" hidden><span>새 버전이 나왔어요. 새로고침해 주세요.</span><button class="btn" id="freshGo">새로고침</button><button class="btn alt" id="freshNo" aria-label="안내 닫기">닫기</button></div>''')
+r('#rolls{margin-bottom:4px}','#fresh{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--card);color:var(--ink);border:3px solid var(--yel);font-weight:700;box-shadow:0 6px 24px #0006}#fresh[hidden]{display:none}#fresh span{flex:1;word-break:keep-all}#fresh .btn{flex:none;padding-inline:14px}\n#rolls{margin-bottom:4px}')
+i=s.rindex('})();');s=s[:i]+J('fresh.js')+s[i:]
+[shutil.copy(here/f,out/f) for f in('bufficon.webp','bonus.webp','icon.png','og.jpg')]
+h=hashlib.sha256(s.encode())
+for f in sorted(p for p in out.rglob('*') if p.is_file()):h.update(f.relative_to(out).as_posix().encode()+f.read_bytes())
+ver=h.hexdigest()[:12];r('@@VER@@',ver);(out/'version.json').write_text(json.dumps({'v':ver})+'\n','utf-8')
+(out/'index.html').write_text(s,'utf-8');print(len(s),ver)
