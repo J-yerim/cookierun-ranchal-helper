@@ -1,11 +1,15 @@
-"""배포용 share/ -> AI 없이 도는 웹사이트 web/ (Vercel로 배포). 쓰는 법: 저장소 맨 위 폴더에서 python3 tools/web/build_web.py
-share/를 통째로 복사한 뒤 index.html만 바꾸고 bufficon.webp, 아이콘, 링크 미리보기 그림을 더한다.
-추천 기준과 시즌 조합 이벤트는 judge.js, 카드 찾기는 find.js와 scan.js, 버프 읽기는 buff.js."""
-import re,shutil,pathlib
-here=pathlib.Path(__file__).resolve().parent;root=here.parent.parent;src,out=root/'share',root/'web'
+"""원본 original/ -> AI 없이 도는 웹사이트 web/ (Vercel로 배포). 쓰는 법: 저장소 맨 위 폴더에서 python3 tools/web/build_web.py [내보낸 폴더]
+원본에서 적고 고치는 기능을 빼고(read_only.py) 캡처 인식과 추천을 AI 없는 것으로 바꾼다. 그림과 목록은 original/ 것을 그대로 복사한다.
+시즌 정보, 추천 쿠키, 보물 팁(guide.json)은 원본 사이트 저장소에만 있다. 그 내용을 내보낸 notes.jsonl, meta.jsonl, seasons.jsonl이 든 폴더를 주면 새로 만들고, 안 주면 지금 web/guide.json을 그대로 쓴다.
+추천 기준과 시즌 조합 이벤트는 judge.js, 카드 찾기는 find.js와 scan.js, 그림 비교는 rank.js, 버프 읽기는 buff.js."""
+import json,re,shutil,sys,pathlib
+import read_only
+here=pathlib.Path(__file__).resolve().parent;root=here.parent.parent;src,out=root/'original',root/'web'
+guide=json.dumps(read_only.guide(sys.argv[1]),ensure_ascii=False,indent=1) if len(sys.argv)>1 else (out/'guide.json').read_text('utf-8')
 if out.exists():shutil.rmtree(out)
 shutil.copytree(src,out,ignore=shutil.ignore_patterns('buff.png','index.html'))
-s=(src/'index.html').read_text('utf-8');URL='https://cookierun-ranchal-helper.vercel.app'  # 사이트 주소가 바뀌면 여기도 고친다
+(out/'guide.json').write_text(guide,'utf-8')
+s=read_only.html;URL='https://cookierun-ranchal-helper.vercel.app'  # 사이트 주소가 바뀌면 여기도 고친다
 J=lambda n:(here/n).read_text('utf-8')
 def r(a,b,n=1):
     global s

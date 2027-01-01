@@ -1,21 +1,25 @@
-"""원본 index.html + DB 내보내기(notes.jsonl, meta.jsonl) -> 읽기 전용 배포용 site/index.html, site/guide.json"""
-import json,re
-rd=lambda f:{(o:=json.loads(l))['id']:o['data'] for l in open(f,encoding='utf-8') if l.strip().startswith('{')}
-N,M,S=rd('notes.jsonl'),rd('meta.jsonl'),rd('seasons.jsonl')
-notes={}
-# 운영자에게 묻는 메모 칸은 방문자용에서 뺀다
-clean=lambda t:re.sub(r'\n*\[아직 모르는 것[^\]]*\][\s\S]*?(?=\n\[|$)','',t or '').strip()
-seasons={i:{'name':v.get('name',''),'start':v.get('start',''),'text':clean(v.get('text'))} for i,v in S.items()}
-# 아직 채우지 않은 시즌 틀(※ 줄이나 [제목] 줄뿐)은 뺀다
-filled=lambda t:any(l.strip() and not re.match(r'※|\[[^\]]*\]$',l.strip()) for l in t.split('\n'))
-seasons={i:v for i,v in seasons.items() if filled(v['text'])}
-cur=M['season']['current']; assert cur in seasons
-for i,n in N.items():
-    v={k:n[k] for k in('ability','tip','change','changeDate','changeNote') if n.get(k) and (k!='tip' or i.startswith('t_'))}  # 팁은 보물만
-    if v: notes[i]=v
-picks={k:M['picks'][k] for k in('source','tiers')}
-json.dump({'notes':notes,'picks':picks,'currentSeason':cur,'seasons':seasons,'common':M['season'].get('common',''),'treasureGuide':M['treasureGuide']['text']},open('site/guide.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
-s=open('src.html',encoding='utf-8').read()
+"""원본(original/)에서 적고 고치는 기능을 빼고 읽기 전용으로 바꾸는 부분. build_web.py가 불러 쓴다.
+guide(폴더): 원본 사이트 저장소를 내보낸 notes.jsonl, meta.jsonl, seasons.jsonl로 guide.json 내용을 만든다.
+html: 원본 index.html을 읽기 전용으로 바꾼 결과."""
+import json,re,pathlib
+def guide(d):
+    rd=lambda f:{(o:=json.loads(l))['id']:o['data'] for l in open(pathlib.Path(d)/f,encoding='utf-8') if l.strip().startswith('{')}
+    N,M,S=rd('notes.jsonl'),rd('meta.jsonl'),rd('seasons.jsonl')
+    notes={}
+    # 운영자에게 묻는 메모 칸은 방문자용에서 뺀다
+    clean=lambda t:re.sub(r'\n*\[아직 모르는 것[^\]]*\][\s\S]*?(?=\n\[|$)','',t or '').strip()
+    seasons={i:{'name':v.get('name',''),'start':v.get('start',''),'text':clean(v.get('text'))} for i,v in S.items()}
+    # 아직 채우지 않은 시즌 틀(※ 줄이나 [제목] 줄뿐)은 뺀다
+    filled=lambda t:any(l.strip() and not re.match(r'※|\[[^\]]*\]$',l.strip()) for l in t.split('\n'))
+    seasons={i:v for i,v in seasons.items() if filled(v['text'])}
+    cur=M['season']['current']; assert cur in seasons
+    for i,n in N.items():
+        v={k:n[k] for k in('ability','tip','change','changeDate','changeNote') if n.get(k) and (k!='tip' or i.startswith('t_'))}  # 팁은 보물만
+        if v: notes[i]=v
+    picks={k:M['picks'][k] for k in('source','tiers')}
+    return {'notes':notes,'picks':picks,'currentSeason':cur,'seasons':seasons,'common':M['season'].get('common',''),'treasureGuide':M['treasureGuide']['text']}
+
+s=(pathlib.Path(__file__).resolve().parents[2]/'original'/'index.html').read_text('utf-8')
 def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
@@ -29,7 +33,7 @@ r('능력을 볼 수 있어요. 보물에 팁을 적어 두면 답이 더 정확
 r('새것부터 보여 드려요. 도감의 "버프·너프 기록 적기"에 적으면 그 내용이 먼저 보여요.','새것부터 보여 드려요.')
 cut('    <details class="sraw" id="sEdit">','</details>','    <details class="sraw"><summary>줄이지 않은 원문 보기</summary><div class="season"><div class="answer" id="sText"></div><div class="answer" id="common"></div></div>')
 r('.season textarea{min-height:360px}\n.season #common{min-height:220px}','.season .answer{font-size:16px;overflow-wrap:anywhere}')
-r('.skill .src{','#dNote{border-top:2px dotted var(--soft2)}\n.skill .src{')  # 배포용에는 hue.json도 함께 올린다
+r('.skill .src{','#dNote{border-top:2px dotted var(--soft2)}\n.skill .src{')  # 웹 버전에는 hue.json도 함께 올린다
 cut('    <label class="l" for="fAbility"','    <div class="row acts">','    <div class="skill" id="dNote" hidden></div>\n')
 r('      <button class="btn" id="dSave">저장</button>\n      <button class="btn alt" id="dDraft">AI로 초안 채우기</button>\n      <button class="btn alt" id="dPick">','      <button class="btn" id="dPick">')
 r("curSeason='',selSeason='',db=null,","curSeason='',selSeason='',")
@@ -69,5 +73,4 @@ cut("  const t=setTimeout(()=>{if(!db)","})();\n}\n</script>",'''  try{
 ''')
 r("claude.use('sample').then","(window.claude?.use?claude.use('sample'):Promise.resolve(null)).then")
 assert not re.search(r"\bdb\.(doc|coll)|[(!]db\b|dSave|dDraft|fAbility|fChg|fTip|saveSeason|saveCommon|setCur|labels/|keepCrop|stampFound|labelSoon|\bsName|seasonStatus",s),re.findall(r".{30}\bdb\b.{30}",s)
-open('site/index.html','w',encoding='utf-8').write(s)
-print(len(notes),len(s))
+html=s
