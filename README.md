@@ -6,7 +6,7 @@
 
 <sub>An unofficial, fan-made pick helper for Random Challenge in Cookie Run: OvenBreak.<br/>비공식 팬 프로젝트입니다. 이 콘텐츠는 데브시스터즈의 제휴, 후원 또는 승인을 받지 않은 콘텐츠입니다.</sub>
 
-[사이트 열기](https://claude.ai/artifact/K4LyTUnVUF6mrEYCwRJbx9) &nbsp;|&nbsp; [추천 기준](#추천-기준) &nbsp;|&nbsp; [저작권과 이용 범위](#저작권과-이용-범위) &nbsp;|&nbsp; [업데이트하기](#업데이트하기) &nbsp;|&nbsp; [개발](#개발)
+[사이트 열기](https://claude.ai/artifact/K4LyTUnVUF6mrEYCwRJbx9) &nbsp;|&nbsp; [로그인 없이 쓰는 웹 버전](https://cookierun-ranchal-helper.vercel.app) &nbsp;|&nbsp; [추천 기준](#추천-기준) &nbsp;|&nbsp; [저작권과 이용 범위](#저작권과-이용-범위) &nbsp;|&nbsp; [업데이트하기](#업데이트하기) &nbsp;|&nbsp; [개발](#개발)
 
 ![HTML](https://img.shields.io/badge/HTML-한_파일-e34f26?logo=html5&logoColor=fff)
 ![JavaScript](https://img.shields.io/badge/JavaScript-라이브러리_없음-f7df1e?logo=javascript&logoColor=000)
@@ -57,7 +57,9 @@
 
 ### 로그인 없이 쓰는 웹 버전
 
-`web/`은 AI를 쓰지 않는 버전입니다. 캡처 속 그림을 도감 그림과 비교해 쿠키, 보물, 버프를 읽고 정해 둔 규칙으로 순위를 매깁니다. 캡처는 방문자의 브라우저 안에서만 읽고 어디에도 보내지 않습니다.
+<https://cookierun-ranchal-helper.vercel.app>
+
+`web/`은 AI를 쓰지 않는 버전입니다. `main`에 올리면 Vercel이 자동으로 배포합니다. 캡처 속 그림을 도감 그림과 비교해 쿠키, 보물, 버프를 읽고 정해 둔 규칙으로 순위를 매깁니다. 캡처는 방문자의 브라우저 안에서만 읽고 어디에도 보내지 않습니다.
 
 - **다시 뽑기**: 세 카드 모두 시즌 가산(이번 시즌 쿠키·보물 조합 이벤트), 좋은 버프(레어 이상이거나 광속질주), 좋은 쿠키(레전더리이거나 추천 쿠키)가 없으면 권합니다.
 - **순위**: 셋 중 하나라도 있는 카드를 먼저 놓고, 그다음은 위 추천 기준을 따릅니다.
