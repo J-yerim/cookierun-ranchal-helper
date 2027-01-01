@@ -293,6 +293,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .ev .rar,.kv .rar{line-height:19px;padding:0 7px;vertical-align:1px}.rn{background:#756a62}
 .stabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .stabs button{font:400 16px/1 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;border:2px solid var(--soft2);background:var(--card);color:var(--ink);border-radius:12px;padding:0 14px;min-height:44px;cursor:var(--hand)}
+.sdn{white-space:nowrap}.sdn::before{content:"▼"/"";font-size:.62em;margin:0 1px 0 6px;vertical-align:.12em}
 .sno{align-self:center;margin-right:6px;font:400 19px/1 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;color:var(--plum);white-space:nowrap}
 .stabs button:hover{background:var(--soft)}.stabs button[aria-pressed=true]{background:var(--yel);border-color:var(--ginger);color:var(--yel-ink)}.stabs button span{font-size:13px;margin-left:5px;opacity:.7}
 :is(#sBody,#uSum) h3.sub{font-size:20px;margin:6px 0 4px}:is(#sBody,#uSum) .kv+h3.sub{margin-top:28px}#uLog>.hint{margin:0 0 14px}
@@ -1442,7 +1443,8 @@ function findEvents(q){
 let SHORT={tabs:{},lines:{}},WHO={},sTab='';
 fetch('season_short.json?v=6').then(r=>r.json()).then(j=>{SHORT=j;WHO={};for(const k in j.who||{}){const [a,b]=k.split('|');(WHO[evKey(a)]??=[]).push([b||'',j.who[k].split(', ')])}if(D.length)renderSeasonView()}).catch(()=>{});
 const small=t=>t.replace(/\s*\(([^()]*(?:제보|추정|의견|주의|무작위|보물 이름|이벤트|레어|에픽|순서대로|망치|저금통|젤리|깃털|절구|거품기|흑요석|다이너마이트|가위)[^()]*)\)/g,' <small>($1)</small>');
-const hl=t=>small(esc(t)).replace(/레전더리|에픽|레어|커먼/g,g=>`<span class="rar r${RANK[g]}">${g}</span>`).replace(/[+\-−][\d,.]+(?:%|만)?|티켓 \d+장/g,'<b>$&</b>');
+/* a stat that goes down gets a ▼, in the same color as the rest (not red: the owner asked) */
+const hl=t=>small(esc(t)).replace(/(?:근력|민첩|내공|행운)[-−]\d+/g,'<span class="sdn">$&</span>').replace(/레전더리|에픽|레어|커먼/g,g=>`<span class="rar r${RANK[g]}">${g}</span>`).replace(/[+\-−][\d,.]+(?:%|만)?|티켓 \d+장/g,'<b>$&</b>');
 const picOf=n=>{for(const [k,t] of [['name',''],['petName','p'],['petName2','q']]){const r=D.find(r=>r[k]===n);if(r)return {r,k:t||(r.type==='treasure'?'t':'c')}}};
 /* cookies are only taken when the text says so ("팝콘맛 쿠키"), because many names are everyday words */
 function picsIn(t,title){let l=[];for(const r of [...D].sort((a,b)=>b.name.length-a.name.length)){const at=r.type==='treasure'?t.indexOf(r.name):title===r.name?0:t.search(new RegExp('(^|[^가-힣])'+r.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(맛)? ?쿠키'));
