@@ -1220,7 +1220,7 @@ function cardLines(f){const g=[],w=[],c=f.c;
   if(f.pos.length||f.gi>=0&&!f.only)g.push(`${f.gi>=0?c.grade+' 버프':'등급을 모르는 버프'}${f.pos.length?' ('+f.pos.join(', ')+')':''}`);
   if(f.syn.sure)g.push(`${jo(f.name,'과','와')} ${f.syn.sure} 버프가 잘 맞아요`);else if(f.syn.may)g.push(`능력에 ${jo(f.syn.may,'이','가')} 나와서 버프와 잘 맞을 수 있어요`);
   if(f.e)g.push(f.e.rarity+' 쿠키');
-  if(c.bonus)g.push('이번 시즌 보너스 쿠키 (카드에 BONUS 표시)');
+  if(c.bonus)g.push('이번 시즌 보너스 쿠키');
   for(const v of f.ev)g.push(`시즌 이벤트 "${v.t}": ${v.g}`);
   if(f.pick)g.push(`${tierN(f)}${f.pick.note?' ('+f.pick.note+')':''}`);
   if(f.leg>=0)g.push(`레전더리 보물 ${f.legN}`);
