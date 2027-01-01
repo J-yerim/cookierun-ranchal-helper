@@ -1,0 +1,74 @@
+"""배포용 share/ -> AI 없이 도는 웹사이트 web/ (Vercel로 배포). 쓰는 법: 저장소 맨 위 폴더에서 python3 tools/web/build_web.py
+share/를 통째로 복사한 뒤 index.html만 바꾸고 bufficon.webp, 아이콘, 링크 미리보기 그림을 더한다.
+추천 기준과 시즌 조합 이벤트는 judge.js, 카드 찾기는 find.js와 scan.js, 버프 읽기는 buff.js."""
+import re,shutil,pathlib
+here=pathlib.Path(__file__).resolve().parent;root=here.parent.parent;src,out=root/'share',root/'web'
+if out.exists():shutil.rmtree(out)
+shutil.copytree(src,out,ignore=shutil.ignore_patterns('buff.png','index.html'))
+s=(src/'index.html').read_text('utf-8');URL='https://cookierun-ranchal-helper.vercel.app'  # 사이트 주소가 바뀌면 여기도 고친다
+J=lambda n:(here/n).read_text('utf-8')
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+def cut(a,z,b=''):
+    """a부터 z 앞까지를 b로"""
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); i=s.index(a); j=s.index(z,i+1); s=s[:i]+b+s[j:]
+# --- 글 ---
+r('<title>랜챌 도우미</title>','<title>쿠키런 랜챌 도우미</title>')
+DESC='랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요. 로그인 없이 쓸 수 있어요.'
+n=len(s);s=re.sub(r'<meta name="claude:search"[^>]*>',lambda m:f'''<meta name="description" content="{DESC}">
+<meta property="og:type" content="website"><meta property="og:title" content="쿠키런 랜챌 도우미"><meta property="og:description" content="{DESC}">
+<meta property="og:image" content="{URL}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">''',s);assert len(s)!=n
+r('<i class="knob" aria-hidden="true"></i>질문하기</button>','<i class="knob" aria-hidden="true"></i>카드 고르기</button>')
+r('랜챌 화면을 캡처해 올리면 쿠키와 보물을 알아보고 골라 드려요.','랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드려요. 로그인은 필요 없어요.')
+r('질문에 답할 때도 이 목록을 참고해요.','카드를 고를 때도 이 목록을 참고해요.',2)
+r(' multiple hidden>',' hidden>')
+r('끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. </span>최대 4장.','끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. </span>주자 선택 화면 전체가 나오게 찍어 주세요.')
+cut('        <label class="l" for="q">','        <label class="l">비교할 쿠키','''        <div class="l" id="rollsL" style="margin-top:16px">다시 뽑기가 남아 있나요?</div>
+        <div class="seg" id="rolls" role="group" aria-labelledby="rollsL"><button type="button" data-v="1" aria-pressed="true">남아 있어요</button><button type="button" data-v="0" aria-pressed="false">없어요</button></div>
+''')
+r('<button class="btn" id="go">물어보기</button>','<button class="btn" id="go">추천 보기</button>')
+cut('        <p class="hint" style="margin:12px 0 0">캡처를 올리면 각자의','        <p class="status" id="askStatus">','''        <div class="row" style="margin-top:8px"><button class="btn alt" id="hand3">캡처 없이 직접 적기</button><button class="btn alt" id="toEv">시즌 이벤트 선택지 찾기</button></div>
+        <p class="hint" style="margin:12px 0 0">캡처는 이 기기 안에서만 읽고 어디에도 보내지 않아요.</p>
+''')
+r('<h2>답변</h2><button class="btn alt" id="stop" hidden>멈추기</button>','<h2>추천</h2>')
+r('\n          <button class="btn alt" id="redo">고친 이름으로 다시 답하기</button>','')
+r('잘못 읽은 이름은 직접 고칠 수 있어요.','잘못 읽은 이름과 버프는 직접 고칠 수 있어요.')
+r('추천하는 카드에 왕관을 씌우고 이유를 알려 드려요.','추천하는 카드에 왕관을 씌우고 이유를 알려 드려요. 셋 다 아쉬우면 다시 뽑기를 권해요.')
+r('답변 복사</button>','추천 복사</button>')
+# --- 동작 ---
+r("sample=null,imgs=[]","imgs=[]")
+cut('const PRE=[','function setImgs(list)')
+r('imgs=list.slice(0,4)','imgs=list.slice(0,1)')
+cut('/* a capture is a question by itself',"$('drop').onclick=",'''let busy=false,again=false;
+function addImgs(list){if(!list.length)return;$('file').value='';setImgs(list);if(busy){again=true;ctrl.abort()}else run()}
+''')
+r('$(\'askStatus\').textContent=\'이 화면에서는 버튼으로 붙여 넣을 수 없어요. 질문 칸을 누른 뒤 Ctrl+V(휴대폰은 길게 눌러 붙여넣기)를 해 주세요.\'',"$('askStatus').textContent='이 화면에서는 버튼으로 붙여 넣을 수 없어요. Ctrl+V를 누르거나 캡처 파일을 골라 주세요.'")
+cut("function names(type){","const byName=")
+r("let found=null,lastQ='',verdict=null,shotsDone=null;","let found=null,verdict=null;")
+r('/* sprite sheets as images, for candidate boards sent to Claude */','/* sprite sheets as images, to compare a capture with */')
+cut('async function board(cards){','const flat=')
+cut('/* the buff box under a card: its colour',"const GR=","/* grades, low to high */\n")
+cut('function buffGrade(T,hx){','/* captures: cut away black bars')
+cut('/* one card cut out of the capture','/* local picture matching')
+r("let PK=40;const LAY={cx:[-0.395,0.044,0.484],cw:0.39,y0:0.26,ch:0.56,hx:[0.29,0.51,0.72],hy:0.715,hs:0.2};\n",'')
+cut('/* find the three treasure hexagons',"/* the card's frame colour",J('find.js')+J('buff.js'))
+cut('async function scanCards(T,boxes){','/* one card never holds',J('scan.js'))
+cut('const evOf=r=>','function renderFound(){')
+r(''' 틀린 것은 "틀렸어요, 다른 후보 보기"를 누르거나 직접 고친 뒤 "고친 이름으로 다시 답하기"를 눌러 주세요.''',''' 틀린 것을 고치면 추천이 바로 바뀌어요.''')
+r("사진에서 찾은 것${found.screen?' · '+esc(found.screen):''}${found.reroll?' · 다시 뽑기 '+esc(found.reroll):''}.","카드 내용이에요.")
+r('''${c.grade!=='없음'?`<div class="fr"><span>버프</span><input data-c="${i}" data-f="buff" value="${esc(c.buff||'')}" placeholder="예: 광속질주" aria-label="${esc(c.label)} 버프 효과"></div>`:''}''','''${c.grade!=='없음'?[0,1].map(j=>`<div class="fr"><span>버프 ${j+1}</span><select data-c="${i}" data-f="b${j}" aria-label="${esc(c.label)} 버프 ${j+1}">${['',...BUFFS.map(b=>b.n),ODD].map(n=>`<option value="${esc(n)}"${n===(c.buffs[j]||'')?' selected':''}>${esc(n||'없음')}</option>`).join('')}</select></div>`).join(''):''}''')
+r("c.pet=petOf(c,c.pet)}verdict=null;renderFound();renderRes()};","c.pet=petOf(c,c.pet)}renderFound();decide()};")
+r("else if(/^(pet|grade|buff)$/.test(t.dataset.f))c[t.dataset.f]=t.value;else c.treasures[+t.dataset.f]=t.value.trim();verdict=null;renderRes()};","else if(/^b\\d$/.test(t.dataset.f)){c.buffs[+t.dataset.f[1]]=t.value;c.buff=c.buffs.filter(Boolean).join(', ')}else if(/^(pet|grade)$/.test(t.dataset.f)){c[t.dataset.f]=t.value;if(t.value==='없음'){c.buffs=[];c.buff=''}}else c.treasures[+t.dataset.f]=t.value.trim();decide()};")
+cut('function kbFor(list){','/* the cards being compared')
+r("treasures:[],sure:true})):[];","treasures:[],buffs:[],grade:'없음',sure:true})):[];")
+cut('/* the answer opens with machine lines',"$('copy').onclick",J('judge.js'))
+i=s.index("$('copy').onclick",s.index(J('judge.js'))+len(J('judge.js'))); j=s.index('\n',i); s=s[:i]+s[j+1:]
+r("${GR.includes(c.grade)?`<span class=\"bf bf${GR.indexOf(c.grade)}\">${c.grade} 버프</span>`:''}","${GR.includes(c.grade)?`<span class=\"bf bf${GR.indexOf(c.grade)}\">${c.grade} 버프</span>`:''}${(c.buffs||[]).some(n=>BN[n])?`<span class=\"bi\">${c.buffs.filter(n=>BN[n]).map(n=>`<i role=\"img\" title=\"${esc(n)}\" aria-label=\"${esc(n)}\" style=\"--b:${BN[n].i}\"></i>`).join('')}</span>`:''}")
+r('.rc .db{','.rc .bi{display:flex;gap:4px;margin-bottom:6px}.rc .bi i{width:30px;height:30px;background:url(bufficon.webp?v=1) calc(var(--b)*-30px) 0/auto 30px no-repeat}.rc .db{background:none;padding:0;margin:0 0 6px}\n#rolls{margin-bottom:4px}\n.rc .db{')
+cut("  (window.claude?.use?claude.use('sample')","  try{\n    const g=await")
+for bad in('sample','Claude','claude.use','waiting','lastQ',"$('q')","$('redo')","$('stop')",'kbFor','maxImg','물어보기'):
+    assert bad not in s,(bad,s[max(0,s.index(bad)-60):s.index(bad)+60])
+(out/'index.html').write_text(s,'utf-8');[shutil.copy(here/f,out/f) for f in('bufficon.webp','icon.png','og.jpg')];print(len(s))
