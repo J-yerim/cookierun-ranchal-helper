@@ -1,4 +1,4 @@
-/* 이번 시즌의 쿠키·보물 조합 이벤트. 시즌이 바뀌면 여기를 새로 적는다: season이 현재 시즌과 다르면 시즌 가산은 쓰지 않는다 */
+/* 시즌 쿠키는 카드의 BONUS 표시로 읽으니 여기 적지 않는다. 이번 시즌의 쿠키·보물 조합 이벤트. 시즌이 바뀌면 여기를 새로 적는다: season이 현재 시즌과 다르면 시즌 가산은 쓰지 않는다 */
 const EVENTS={season:'snowbell',list:[
   {t:'산이라도 날리려고?',two:['잘 익은 멜론 다이너마이트','캔디 다이너마이트'],g:'장애물 파괴 점수 +150,000'},
   {t:'제 연주를 들어주세요',c:'민트초코',any:['볼통통 곰젤리 저금통'],g:'모든 코인 +50,000'},
@@ -27,12 +27,12 @@ function facts(c){
   const date=r=>{const a=AB[r.id]||{},n=notes[r.id];return {r:a.r||'',u:n?.change==='버프'?n.changeDate||'':a.x?'':a.u||''}},ds=T.map(r=>({n:r.name,...date(r)}));
   const rec=ds.map(x=>({n:x.n,d:[x.r,x.u].filter(isRecent).sort().pop()||'',up:x.u>x.r})).filter(x=>x.d).sort((a,b)=>b.d.localeCompare(a.d))[0],last=ds.filter(x=>x.r).sort((a,b)=>b.r.localeCompare(a.r))[0];
   const good=[];
-  if(ev.length)good.push('시즌 가산');
+  if(ev.length||c.bonus)good.push('시즌 가산');
   if(!only&&gi>=1)good.push(c.grade+' 버프');else if(pos.some(n=>BN[n]?.ok))good.push('광속질주 버프');
   if(e?.rarity==='레전더리')good.push('레전더리 쿠키');
   if(pick)good.push('추천 쿠키');
   return {c,e,name:e?e.name:'모르는 쿠키',pos,db,only,gi,syn,ev,ti,tier:ti<0?null:tiers[ti],pick,leg,legN:leg<0?'':LO[leg],rec,last,good,
-    k:{keep:good.length?1:0,buff:only?-1:gi+1,db:db?-1:0,syn:syn.sure?1:0,grade:e&&inRC(e)?RANK[e.rarity]:-1,season:ev.length,skill:(ti<0?0:tiers.length-ti)+(syn.may?.5:0),leg:leg<0?-99:-leg,rec:rec?.d||'',last:last?.r||''}};
+    k:{keep:good.length?1:0,buff:only?-1:gi+1,db:db?-1:0,syn:syn.sure?1:0,grade:e&&inRC(e)?RANK[e.rarity]:-1,season:ev.length+(c.bonus?1:0),skill:(ti<0?0:tiers.length-ti)+(syn.may?.5:0),leg:leg<0?-99:-leg,rec:rec?.d||'',last:last?.r||''}};
 }
 /* keep: a card worth stopping the rerolls for comes before one that is not */
 const ORDER=['keep','buff','db','syn','grade','season','skill','leg','rec','last'];
@@ -46,7 +46,7 @@ function ahead(a,b){switch(diff(a,b)){
   case 'db':return '버프 등급은 같지만 해골 디버프가 없어요.';
   case 'syn':return `${jo(a.name,'과','와')} ${a.syn.sure} 버프가 잘 맞아요.`;
   case 'grade':return `${a.e.rarity} 쿠키라 등급이 더 높아요.`;
-  case 'season':return '이번 시즌 조합 이벤트가 걸려 있어요.';
+  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 쿠키예요.':'이번 시즌 조합 이벤트가 걸려 있어요.';
   case 'skill':return a.ti>=0&&a.ti!==b.ti?`${tierN(a)} 쿠키예요.`:`능력이 ${a.syn.may} 버프와 잘 맞을 수 있어요.`;
   case 'leg':return b.leg<0?`레전더리 보물이 있어요. ${a.legN}`:`레전더리 보물 순위가 더 높아요. ${a.legN}`;
   case 'rec':return `최근 ${a.rec.up?'상향된':'나온'} 보물이 있어요. ${a.rec.n}`;
@@ -66,6 +66,7 @@ function cardLines(f){const g=[],w=[],c=f.c;
   if(f.pos.length||f.gi>=0&&!f.only)g.push(`${f.gi>=0?c.grade+' 버프':'등급을 모르는 버프'}${f.pos.length?' ('+f.pos.join(', ')+')':''}`);
   if(f.syn.sure)g.push(`${jo(f.name,'과','와')} ${f.syn.sure} 버프가 잘 맞아요`);else if(f.syn.may)g.push(`능력에 ${jo(f.syn.may,'이','가')} 나와서 버프와 잘 맞을 수 있어요`);
   if(f.e)g.push(f.e.rarity+' 쿠키');
+  if(c.bonus)g.push('이번 시즌 쿠키 (카드에 BONUS 표시)');
   for(const v of f.ev)g.push(`시즌 이벤트 "${v.t}": ${v.g}`);
   if(f.pick)g.push(`${tierN(f)}${f.pick.note?' ('+f.pick.note+')':''}`);
   if(f.leg>=0)g.push(`레전더리 보물 ${f.legN}`);
@@ -92,11 +93,11 @@ function decide(){
   out.push(ord.map(i=>cardLines(F[i])).join('\n\n'));
   renderRes();el.classList.remove('empty');el.innerHTML=md(out.join('\n\n'));$('copy').hidden=false;
 }
-const blank=()=>({screen:'',cards:[1,2,3].map(i=>({label:`${i}번 카드`,cookie:'',pet:'',treasures:['','',''],buffs:[],buff:'',grade:'없음',sure:true,alts:[],trAlts:[]}))});
+const blank=()=>({screen:'',cards:[1,2,3].map(i=>({label:`${i}번 카드`,cookie:'',pet:'',treasures:['','',''],buffs:[],buff:'',grade:'없음',bonus:false,sure:true,alts:[],trAlts:[]}))});
 async function recognize(sig){
   await dataLoaded;const T=await trim(imgs[0]);await loadSkins();const s=await scanCards(T,sig);if(!s)return null;
   return {screen:'',cards:s.cards.map((c,i)=>{const sl=sureLook(c),cookie=sl||c.cookieC[0]||'';
-    return {label:`${i+1}번 카드`,cookie,sure:!!sl,pet:petOf({cookie,petD:c.petD,rk:c.rk},''),petD:c.petD,rk:c.rk,grade:c.grade,buffs:c.buffs,buff:c.buffs.join(', '),alts:c.cookieC,trAlts:c.tr.map(l=>l.map(x=>x.name)),treasures:uniqTr(c.tr,[])}})};
+    return {label:`${i+1}번 카드`,cookie,sure:!!sl,pet:petOf({cookie,petD:c.petD,rk:c.rk},''),petD:c.petD,rk:c.rk,bonus:c.bonus,grade:c.grade,buffs:c.buffs,buff:c.buffs.join(', '),alts:c.cookieC,trAlts:c.tr.map(l=>l.map(x=>x.name)),treasures:uniqTr(c.tr,[])}})};
 }
 const toAnswer=()=>{const o=document.querySelector('.out'),t=o.getBoundingClientRect().top;if(t>innerHeight*.55||t<0)o.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 function byHand(msg){found=blank();verdict=null;renderFound();decide();$('fix').open=true;if(msg)$('askStatus').textContent=msg;toAnswer()}

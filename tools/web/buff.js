@@ -31,3 +31,8 @@ function buffName(v,refs){const a=pix(v,0,0,64,64,20,20),dist=(b,end)=>{let s=0,
   /* the yellow bear and the king bear differ by the crown alone: look at the top of the picture only */
   const G=['노란곰젤리 점수','왕곰젤리 점수'];if(G.includes(l[0].n)&&G.includes(l[1].n)&&dist(refs[l[1].i],480)<dist(refs[l[0].i],480))l.unshift(l.splice(1,1)[0]);
   return {name:l[0].d<58?l[0].n:ODD,l:l.slice(0,3)}}
+/* the yellow face with a BONUS ribbon, top right of a card's picture: this season's cookie. Not the green BONUS row under the treasures, which every card has */
+let bonusP=null;
+const bonusPic=()=>bonusP||(bonusP=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok({im:i,x:0,y:0,w:i.naturalWidth,h:i.naturalHeight,pet:true,t:{}});i.onerror=no;i.src='bonus.webp?v=1'}).catch(e=>{bonusP=null;throw e}));
+function bonusAt(T,L,ci,e){const g=L.g,W=46,H=42,u=1.266*g/30,A=pix(T.cv,L.x+(ci-1)*PITCH*g+1.52*g-W/2*u,L.y-3.27*g-H/2*u,W*u,H*u,W,H);let b=-1;
+  for(const w of [27,28.5,30,31.5,33]){const s=lookTpl(e,46,w/46);for(let y=0;y+s.h<=H;y++)for(let x=0;x+s.w<=W;x++){const c=lookAt(A,W,H,s,x,y);if(c>b)b=c}}return b}

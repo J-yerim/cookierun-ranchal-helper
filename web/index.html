@@ -146,7 +146,7 @@ label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 .rc b{font:700 17px/1.25 "CookieRun","NanumSquareNeo","NanumSquareNeo Rare",sans-serif;word-break:keep-all}.rc small{font-size:13px;color:var(--mute)}
 .rc .pt{font-size:12.5px;line-height:1.3;color:var(--mute);word-break:keep-all}
 .rc .bf{font-size:12.5px;line-height:1.3;font-weight:700;display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;white-space:nowrap}.bf::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--bf)}
-.rc .bi{display:flex;gap:4px;margin-bottom:6px}.rc .bi i{width:30px;height:30px;background:url(bufficon.webp?v=1) calc(var(--b)*-30px) 0/auto 30px no-repeat}.rc .db{background:none;padding:0;margin:0 0 6px}
+.rc .bn{position:absolute;right:4px;top:30px;width:44px;height:auto;z-index:1}@media(max-width:760px){.rc .bn{width:34px;right:2px;top:26px}}.rc .bi{display:flex;gap:4px;margin-bottom:6px}.rc .bi i{width:30px;height:30px;background:url(bufficon.webp?v=1) calc(var(--b)*-30px) 0/auto 30px no-repeat}.rc .db{background:none;padding:0;margin:0 0 6px}
 #rolls{margin-bottom:4px}
 .rc .db{font-size:12px;line-height:1.3;font-weight:700;color:var(--nerf);margin-bottom:6px;white-space:nowrap}
 .bf0{--bf:#a5681f}.bf1{--bf:#2f7be6}.bf2{--bf:#8a45d9}.bf3{--bf:linear-gradient(#a04be0,#18bfe0)}
@@ -1010,6 +1010,11 @@ function buffName(v,refs){const a=pix(v,0,0,64,64,20,20),dist=(b,end)=>{let s=0,
   /* the yellow bear and the king bear differ by the crown alone: look at the top of the picture only */
   const G=['노란곰젤리 점수','왕곰젤리 점수'];if(G.includes(l[0].n)&&G.includes(l[1].n)&&dist(refs[l[1].i],480)<dist(refs[l[0].i],480))l.unshift(l.splice(1,1)[0]);
   return {name:l[0].d<58?l[0].n:ODD,l:l.slice(0,3)}}
+/* the yellow face with a BONUS ribbon, top right of a card's picture: this season's cookie. Not the green BONUS row under the treasures, which every card has */
+let bonusP=null;
+const bonusPic=()=>bonusP||(bonusP=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok({im:i,x:0,y:0,w:i.naturalWidth,h:i.naturalHeight,pet:true,t:{}});i.onerror=no;i.src='bonus.webp?v=1'}).catch(e=>{bonusP=null;throw e}));
+function bonusAt(T,L,ci,e){const g=L.g,W=46,H=42,u=1.266*g/30,A=pix(T.cv,L.x+(ci-1)*PITCH*g+1.52*g-W/2*u,L.y-3.27*g-H/2*u,W*u,H*u,W,H);let b=-1;
+  for(const w of [27,28.5,30,31.5,33]){const s=lookTpl(e,46,w/46);for(let y=0;y+s.h<=H;y++)for(let x=0;x+s.w<=W;x++){const c=lookAt(A,W,H,s,x,y);if(c>b)b=c}}return b}
 /* the card's frame colour is the cookie's own grade (light blue 레어, violet 에픽, turquoise 레전더리). null when the sides do not agree */
 function frameOf(T,hx){const g=(hx[2].x-hx[0].x)/2,c=T.cv.getContext('2d'),v={};
   for(const dx of [-2.17,2.17])for(const dy of [-.3,0,.3,.6,.9]){const x=Math.round(hx[1].x+dx*g),y=Math.round(hx[1].y+dy*g);if(x<0||y<0||x>=T.cv.width||y>=T.cv.height)continue;
@@ -1061,7 +1066,7 @@ function rankLooks(T,px,py,pw,ph,L,rar){
 let dataN=0,dataOk;const dataLoaded=new Promise(r=>dataOk=r),dataIn=()=>{if(++dataN===2)dataOk()};
 /* get the pictures ready while the visitor is still choosing a capture, a few at a time so the page stays smooth */
 let readyP=null;
-const getReady=()=>readyP||(readyP=(async()=>{const nap=()=>new Promise(r=>setTimeout(r,0));await dataLoaded;await refs();await nap();await petTpl();await nap();await buffRefs();const L=await looks();let t=performance.now();
+const getReady=()=>readyP||(readyP=(async()=>{const nap=()=>new Promise(r=>setTimeout(r,0));await dataLoaded;await refs();await nap();await petTpl();await nap();await buffRefs();await bonusPic();const L=await looks();let t=performance.now();
   for(const e of L){for(const f of e.pet?[.19,.22,.25,.285,.33]:[.46,.58,.72])lookTpl(e,e.pet?32:24,f);if(performance.now()-t>12){await nap();t=performance.now()}}})().catch(()=>{readyP=null}));
 dataLoaded.then(()=>setTimeout(()=>{if(!navigator.connection?.saveData&&document.querySelector('.tab[aria-selected=true]')?.dataset.v==='ask')warm()},1200));
 /* pets and art are scored on different scales, so each is judged by its lead over the next cookie.
@@ -1077,7 +1082,7 @@ function petLater(T,px,py,pw,ph,tp){const o={};return n=>o[n]||(o[n]=petScore(T,
 async function scanCards(T,sig){
   const W=T.cv.width,H=T.cv.height;if(W<300||H<120)return null;
   const R=await refs(),L=await locate(T,R,sig);if(L.d>34)return null;
-  const BR=await buffRefs().catch(()=>null),all=await looks(),tp=await petTpl(),HX=slots(L),out=[];
+  const BR=await buffRefs().catch(()=>null),bp=await bonusPic().catch(()=>null),all=await looks(),tp=await petTpl(),HX=slots(L),out=[];
   for(let bi=0;bi<3;bi++){sig?.step?.(bi+1);await rest(sig);
     const hx=HX[bi],tr=hx.map(h=>tTop(R,tFeat(T.cv,h.x-h.s/2,h.y-h.s/2,h.s))),cw=hx[1].s/0.2,cx=hx[1].x,hy=hx[1].y;
     const px=cx-cw/2,py=Math.max(0,hy-1.05*cw),phh=Math.max(10,hy-0.2*cw-py);
@@ -1086,7 +1091,7 @@ async function scanCards(T,sig){
     for(let k=0;k<60;k++)mix.push(ps[k],...(k%2?[cs[k>>1]]:[]));
     const cookieC=[...new Set([...[lead(ps),lead(cs)].sort((a,b)=>b.m-a.m).map(o=>o.name),...mix.filter(Boolean).map(b=>b.cookie)].filter(Boolean))].slice(0,24);
     const box=buffBox(T,L,bi),ic=BR?box.icons.map(v=>buffName(v,BR)):[];
-    out.push({tr,cookieC,frame,rk,petD:petLater(T,px,py,cw,phh,tp),grade:box.grade,buffs:ic.map(x=>x.name),bl:ic.map(x=>x.l)})}
+    out.push({tr,cookieC,frame,rk,petD:petLater(T,px,py,cw,phh,tp),bonus:bp?bonusAt(T,L,bi,bp)>.6:false,grade:box.grade,buffs:ic.map(x=>x.name),bl:ic.map(x=>x.l)})}
   return {d:L.d,cards:out};
 }
 /* one card never holds the same treasure twice: keep the picks that are unique, and fill the rest with the closest unused candidates */
@@ -1104,7 +1109,7 @@ function renderFound(){
   const f=$('found');if(!found||!found.cards.length){$('fix').hidden=true;return}
   const un=found.cards.some(c=>!c.sure||!c.cookie||(!c.pet&&byName(c.cookie)?.petName2));$('fix').hidden=false;$('fixT').className=un?'warn':'';$('fixT').textContent=un?'확실하지 않은 이름이 있어요. 확인하기':'이름이 틀렸나요? 고치기';
   f.innerHTML=`<p class="hint" style="margin:0">카드 내용이에요. 틀린 것을 고치면 추천이 바로 바뀌어요.</p>`+found.cards.map((c,i)=>{const e=byName(c.cookie);
-    return `<div class="fc"><h3>${esc(c.label)} ${c.pick?`<span class="hint">${esc(c.pick)}</span>`:''}</h3><div class="row">${e?face(e,48):''}<span>${!c.sure?'<span class="unsure">확실하지 않음</span>':''}</span></div><div class="fr"><span>버프 등급</span><select data-c="${i}" data-f="grade" aria-label="${esc(c.label)} 버프 등급">${['',...GR.slice().reverse(),'없음'].map(g=>`<option value="${g}"${g===(c.grade||'')?' selected':''}>${g||'모름'}</option>`).join('')}</select></div>${c.grade!=='없음'?[0,1].map(j=>`<div class="fr"><span>버프 ${j+1}</span><select data-c="${i}" data-f="b${j}" aria-label="${esc(c.label)} 버프 ${j+1}">${['',...BUFFS.map(b=>b.n),ODD].map(n=>`<option value="${esc(n)}"${n===(c.buffs[j]||'')?' selected':''}>${esc(n||'없음')}</option>`).join('')}</select></div>`).join(''):''}
+    return `<div class="fc"><h3>${esc(c.label)} ${c.pick?`<span class="hint">${esc(c.pick)}</span>`:''}</h3><div class="row">${e?face(e,48):''}<span>${!c.sure?'<span class="unsure">확실하지 않음</span>':''}</span></div><div class="fr"><span>시즌 쿠키</span><select data-c="${i}" data-f="bonus" aria-label="${esc(c.label)} 시즌 쿠키"><option value="">아니요</option><option value="1"${c.bonus?' selected':''}>네 (BONUS 표시)</option></select></div><div class="fr"><span>버프 등급</span><select data-c="${i}" data-f="grade" aria-label="${esc(c.label)} 버프 등급">${['',...GR.slice().reverse(),'없음'].map(g=>`<option value="${g}"${g===(c.grade||'')?' selected':''}>${g||'모름'}</option>`).join('')}</select></div>${c.grade!=='없음'?[0,1].map(j=>`<div class="fr"><span>버프 ${j+1}</span><select data-c="${i}" data-f="b${j}" aria-label="${esc(c.label)} 버프 ${j+1}">${['',...BUFFS.map(b=>b.n),ODD].map(n=>`<option value="${esc(n)}"${n===(c.buffs[j]||'')?' selected':''}>${esc(n||'없음')}</option>`).join('')}</select></div>`).join(''):''}
     <div class="fr"><span>쿠키</span><input list="allNames" data-c="${i}" data-f="cookie" value="${esc(c.cookie)}"></div>
     ${(c.alts||[]).length?`<button type="button" class="more" data-k="${i}-c">${openAlts.has(i+'-c')?'후보 닫기':'틀렸어요, 다른 후보 보기'}</button><div class="alts" aria-label="다른 후보"${openAlts.has(i+'-c')?'':' hidden'}>${[...new Set([c.cookie,...c.alts])].map(n=>byName(n)).filter(e=>e&&e.cookie).slice(0,8).map(e=>`<button type="button" class="alt${e.name===c.cookie?' on':''}" data-c="${i}" data-n="${esc(e.name)}" title="${esc(e.name)}">${face(e,40)}<small>${esc(e.name)}</small></button>`).join('')}</div>`:''}
     ${e&&e.petName2?`<div class="fr"><span>펫</span><select data-c="${i}" data-f="pet" aria-label="${esc(c.label)} 펫">${[...(c.pet?[]:['']),e.petName,e.petName2].map(n=>`<option value="${esc(n)}"${n===(c.pet||'')?' selected':''}>${esc(n||'골라 주세요')}</option>`).join('')}</select></div>`:''}
@@ -1112,7 +1117,7 @@ function renderFound(){
 }
 const openAlts=new Set();
 $('found').onclick=e=>{const m=e.target.closest('.more');if(m){const k=m.dataset.k;openAlts.has(k)?openAlts.delete(k):openAlts.add(k);renderFound();return}const b=e.target.closest('.alt');if(!b)return;openAlts.clear();const c=found.cards[b.dataset.c];if(b.dataset.t!==undefined)c.treasures[+b.dataset.t]=b.dataset.n;else{c.cookie=b.dataset.n;c.sure=true;c.pet=petOf(c,c.pet)}renderFound();decide()};
-$('found').oninput=e=>{const t=e.target;if(!t.dataset.f)return;const c=found.cards[t.dataset.c];if(t.dataset.f==='cookie'){c.cookie=t.value.trim();c.sure=true;c.pet=petOf(c,c.pet)}else if(/^b\d$/.test(t.dataset.f)){c.buffs[+t.dataset.f[1]]=t.value;c.buff=c.buffs.filter(Boolean).join(', ')}else if(/^(pet|grade)$/.test(t.dataset.f)){c[t.dataset.f]=t.value;if(t.value==='없음'){c.buffs=[];c.buff=''}}else c.treasures[+t.dataset.f]=t.value.trim();decide()};
+$('found').oninput=e=>{const t=e.target;if(!t.dataset.f)return;const c=found.cards[t.dataset.c];if(t.dataset.f==='cookie'){c.cookie=t.value.trim();c.sure=true;c.pet=petOf(c,c.pet)}else if(t.dataset.f==='bonus')c.bonus=!!t.value;else if(/^b\d$/.test(t.dataset.f)){c.buffs[+t.dataset.f[1]]=t.value;c.buff=c.buffs.filter(Boolean).join(', ')}else if(/^(pet|grade)$/.test(t.dataset.f)){c[t.dataset.f]=t.value;if(t.value==='없음'){c.buffs=[];c.buff=''}}else c.treasures[+t.dataset.f]=t.value.trim();decide()};
 $('found').onchange=e=>{if(e.target.dataset.f==='cookie'||e.target.dataset.f==='grade')renderFound()};
 /* the cards being compared: from the capture, or the cookies picked in the dex when there is no capture */
 const resCards=()=>found?found.cards:picked.length>1&&picked.length<5?picked.map((id,i)=>({label:`${i+1}번`,cookie:byId[id].name,treasures:[],buffs:[],grade:'없음',sure:true})):[];
@@ -1124,12 +1129,12 @@ function renderRes(wait,flip){
   const v=verdict||{},rank=v.rank||{},best=v.reroll?-1:cs.findIndex((c,i)=>rank[i]?.n===1),had=el.querySelector('.crown');
   const nm=c=>c.cookie||'모르는 쿠키';
   el.innerHTML=`<div class="rh" style="--n:${cs.length}">${cs.map((c,i)=>{const e=byName(c.cookie),k=rank[i];
-    return `<${e?'button type="button"':'div'} class="rc${i===best?' win':''}${flip?' flip':''}" data-id="${e?e.id:''}">${i===best?CROWN.replace('"crown"',had?'"crown"':'"crown new"'):''}<small>${esc(c.label)}</small>${e?face(e,96):'<span class="noimg" style="--s:96px">?</span>'}<b>${esc(nm(c))}</b>${c.sure?'':'<span class="unsure">확실하지 않음</span>'}${e&&e.petName2&&found?`<span class="pt">${c.pet?'펫 '+esc(c.pet):'<span class="unsure">펫 확인 필요</span>'}</span>`:''}${c.treasures.length?`<span class="tr">${c.treasures.map(t=>byName(t)).filter(Boolean).map(t=>`<span title="${esc(t.name)}">${face(t,32)}</span>`).join('')}</span>`:''}${GR.includes(c.grade)?`<span class="bf bf${GR.indexOf(c.grade)}">${c.grade} 버프</span>`:''}${(c.buffs||[]).some(n=>BN[n])?`<span class="bi">${c.buffs.filter(n=>BN[n]).map(n=>`<i role="img" title="${esc(n)}" aria-label="${esc(n)}" style="--b:${BN[n].i}"></i>`).join('')}</span>`:''}${debuff(c)?`<span class="db">${debuff(c)}</span>`:''}<span class="rk">${k?k.n+'순위':c.pick&&/%/.test(c.pick)?esc(c.pick.match(/[\d.]+\s*%/)?.[0]||''):'&nbsp;'}</span></${e?'button':'div'}>`}).join('')}</div>`
+    return `<${e?'button type="button"':'div'} class="rc${i===best?' win':''}${flip?' flip':''}" data-id="${e?e.id:''}">${i===best?CROWN.replace('"crown"',had?'"crown"':'"crown new"'):''}<small>${esc(c.label)}</small>${c.bonus?'<img class="bn" src="bonus.webp?v=1" alt="이번 시즌 쿠키" title="이번 시즌 쿠키">':''}${e?face(e,96):'<span class="noimg" style="--s:96px">?</span>'}<b>${esc(nm(c))}</b>${c.sure?'':'<span class="unsure">확실하지 않음</span>'}${e&&e.petName2&&found?`<span class="pt">${c.pet?'펫 '+esc(c.pet):'<span class="unsure">펫 확인 필요</span>'}</span>`:''}${c.treasures.length?`<span class="tr">${c.treasures.map(t=>byName(t)).filter(Boolean).map(t=>`<span title="${esc(t.name)}">${face(t,32)}</span>`).join('')}</span>`:''}${GR.includes(c.grade)?`<span class="bf bf${GR.indexOf(c.grade)}">${c.grade} 버프</span>`:''}${(c.buffs||[]).some(n=>BN[n])?`<span class="bi">${c.buffs.filter(n=>BN[n]).map(n=>`<i role="img" title="${esc(n)}" aria-label="${esc(n)}" style="--b:${BN[n].i}"></i>`).join('')}</span>`:''}${debuff(c)?`<span class="db">${debuff(c)}</span>`:''}<span class="rk">${k?k.n+'순위':c.pick&&/%/.test(c.pick)?esc(c.pick.match(/[\d.]+\s*%/)?.[0]||''):'&nbsp;'}</span></${e?'button':'div'}>`}).join('')}</div>`
     +(v.reroll?`<p class="rw">다시 뽑기를 추천해요. ${esc(v.reroll)}</p>`:best>=0?`<p class="rw">${esc(nm(cs[best]))}! ${esc(rank[best].why)}</p>`:'')
     +(verdict&&!v.reroll?`<ul class="ro">${cs.map((c,i)=>[c,rank[i],i]).filter(x=>x[1]&&x[2]!==best).sort((a,b)=>a[1].n-b[1].n).map(([c,k])=>`<li><b>${k.n}순위 ${esc(nm(c))}</b> ${esc(k.why)}</li>`).join('')}</ul>`:'');
 }
 $('res').onclick=e=>{const b=e.target.closest('button.rc');if(b)openDlg(b.dataset.id)};
-/* 이번 시즌의 쿠키·보물 조합 이벤트. 시즌이 바뀌면 여기를 새로 적는다: season이 현재 시즌과 다르면 시즌 가산은 쓰지 않는다 */
+/* 시즌 쿠키는 카드의 BONUS 표시로 읽으니 여기 적지 않는다. 이번 시즌의 쿠키·보물 조합 이벤트. 시즌이 바뀌면 여기를 새로 적는다: season이 현재 시즌과 다르면 시즌 가산은 쓰지 않는다 */
 const EVENTS={season:'snowbell',list:[
   {t:'산이라도 날리려고?',two:['잘 익은 멜론 다이너마이트','캔디 다이너마이트'],g:'장애물 파괴 점수 +150,000'},
   {t:'제 연주를 들어주세요',c:'민트초코',any:['볼통통 곰젤리 저금통'],g:'모든 코인 +50,000'},
@@ -1158,12 +1163,12 @@ function facts(c){
   const date=r=>{const a=AB[r.id]||{},n=notes[r.id];return {r:a.r||'',u:n?.change==='버프'?n.changeDate||'':a.x?'':a.u||''}},ds=T.map(r=>({n:r.name,...date(r)}));
   const rec=ds.map(x=>({n:x.n,d:[x.r,x.u].filter(isRecent).sort().pop()||'',up:x.u>x.r})).filter(x=>x.d).sort((a,b)=>b.d.localeCompare(a.d))[0],last=ds.filter(x=>x.r).sort((a,b)=>b.r.localeCompare(a.r))[0];
   const good=[];
-  if(ev.length)good.push('시즌 가산');
+  if(ev.length||c.bonus)good.push('시즌 가산');
   if(!only&&gi>=1)good.push(c.grade+' 버프');else if(pos.some(n=>BN[n]?.ok))good.push('광속질주 버프');
   if(e?.rarity==='레전더리')good.push('레전더리 쿠키');
   if(pick)good.push('추천 쿠키');
   return {c,e,name:e?e.name:'모르는 쿠키',pos,db,only,gi,syn,ev,ti,tier:ti<0?null:tiers[ti],pick,leg,legN:leg<0?'':LO[leg],rec,last,good,
-    k:{keep:good.length?1:0,buff:only?-1:gi+1,db:db?-1:0,syn:syn.sure?1:0,grade:e&&inRC(e)?RANK[e.rarity]:-1,season:ev.length,skill:(ti<0?0:tiers.length-ti)+(syn.may?.5:0),leg:leg<0?-99:-leg,rec:rec?.d||'',last:last?.r||''}};
+    k:{keep:good.length?1:0,buff:only?-1:gi+1,db:db?-1:0,syn:syn.sure?1:0,grade:e&&inRC(e)?RANK[e.rarity]:-1,season:ev.length+(c.bonus?1:0),skill:(ti<0?0:tiers.length-ti)+(syn.may?.5:0),leg:leg<0?-99:-leg,rec:rec?.d||'',last:last?.r||''}};
 }
 /* keep: a card worth stopping the rerolls for comes before one that is not */
 const ORDER=['keep','buff','db','syn','grade','season','skill','leg','rec','last'];
@@ -1177,7 +1182,7 @@ function ahead(a,b){switch(diff(a,b)){
   case 'db':return '버프 등급은 같지만 해골 디버프가 없어요.';
   case 'syn':return `${jo(a.name,'과','와')} ${a.syn.sure} 버프가 잘 맞아요.`;
   case 'grade':return `${a.e.rarity} 쿠키라 등급이 더 높아요.`;
-  case 'season':return '이번 시즌 조합 이벤트가 걸려 있어요.';
+  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 쿠키예요.':'이번 시즌 조합 이벤트가 걸려 있어요.';
   case 'skill':return a.ti>=0&&a.ti!==b.ti?`${tierN(a)} 쿠키예요.`:`능력이 ${a.syn.may} 버프와 잘 맞을 수 있어요.`;
   case 'leg':return b.leg<0?`레전더리 보물이 있어요. ${a.legN}`:`레전더리 보물 순위가 더 높아요. ${a.legN}`;
   case 'rec':return `최근 ${a.rec.up?'상향된':'나온'} 보물이 있어요. ${a.rec.n}`;
@@ -1197,6 +1202,7 @@ function cardLines(f){const g=[],w=[],c=f.c;
   if(f.pos.length||f.gi>=0&&!f.only)g.push(`${f.gi>=0?c.grade+' 버프':'등급을 모르는 버프'}${f.pos.length?' ('+f.pos.join(', ')+')':''}`);
   if(f.syn.sure)g.push(`${jo(f.name,'과','와')} ${f.syn.sure} 버프가 잘 맞아요`);else if(f.syn.may)g.push(`능력에 ${jo(f.syn.may,'이','가')} 나와서 버프와 잘 맞을 수 있어요`);
   if(f.e)g.push(f.e.rarity+' 쿠키');
+  if(c.bonus)g.push('이번 시즌 쿠키 (카드에 BONUS 표시)');
   for(const v of f.ev)g.push(`시즌 이벤트 "${v.t}": ${v.g}`);
   if(f.pick)g.push(`${tierN(f)}${f.pick.note?' ('+f.pick.note+')':''}`);
   if(f.leg>=0)g.push(`레전더리 보물 ${f.legN}`);
@@ -1223,11 +1229,11 @@ function decide(){
   out.push(ord.map(i=>cardLines(F[i])).join('\n\n'));
   renderRes();el.classList.remove('empty');el.innerHTML=md(out.join('\n\n'));$('copy').hidden=false;
 }
-const blank=()=>({screen:'',cards:[1,2,3].map(i=>({label:`${i}번 카드`,cookie:'',pet:'',treasures:['','',''],buffs:[],buff:'',grade:'없음',sure:true,alts:[],trAlts:[]}))});
+const blank=()=>({screen:'',cards:[1,2,3].map(i=>({label:`${i}번 카드`,cookie:'',pet:'',treasures:['','',''],buffs:[],buff:'',grade:'없음',bonus:false,sure:true,alts:[],trAlts:[]}))});
 async function recognize(sig){
   await dataLoaded;const T=await trim(imgs[0]);await loadSkins();const s=await scanCards(T,sig);if(!s)return null;
   return {screen:'',cards:s.cards.map((c,i)=>{const sl=sureLook(c),cookie=sl||c.cookieC[0]||'';
-    return {label:`${i+1}번 카드`,cookie,sure:!!sl,pet:petOf({cookie,petD:c.petD,rk:c.rk},''),petD:c.petD,rk:c.rk,grade:c.grade,buffs:c.buffs,buff:c.buffs.join(', '),alts:c.cookieC,trAlts:c.tr.map(l=>l.map(x=>x.name)),treasures:uniqTr(c.tr,[])}})};
+    return {label:`${i+1}번 카드`,cookie,sure:!!sl,pet:petOf({cookie,petD:c.petD,rk:c.rk},''),petD:c.petD,rk:c.rk,bonus:c.bonus,grade:c.grade,buffs:c.buffs,buff:c.buffs.join(', '),alts:c.cookieC,trAlts:c.tr.map(l=>l.map(x=>x.name)),treasures:uniqTr(c.tr,[])}})};
 }
 const toAnswer=()=>{const o=document.querySelector('.out'),t=o.getBoundingClientRect().top;if(t>innerHeight*.55||t<0)o.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 function byHand(msg){found=blank();verdict=null;renderFound();decide();$('fix').open=true;if(msg)$('askStatus').textContent=msg;toAnswer()}

@@ -22,6 +22,6 @@ function rankLooks(T,px,py,pw,ph,L,rar){
 let dataN=0,dataOk;const dataLoaded=new Promise(r=>dataOk=r),dataIn=()=>{if(++dataN===2)dataOk()};
 /* get the pictures ready while the visitor is still choosing a capture, a few at a time so the page stays smooth */
 let readyP=null;
-const getReady=()=>readyP||(readyP=(async()=>{const nap=()=>new Promise(r=>setTimeout(r,0));await dataLoaded;await refs();await nap();await petTpl();await nap();await buffRefs();const L=await looks();let t=performance.now();
+const getReady=()=>readyP||(readyP=(async()=>{const nap=()=>new Promise(r=>setTimeout(r,0));await dataLoaded;await refs();await nap();await petTpl();await nap();await buffRefs();await bonusPic();const L=await looks();let t=performance.now();
   for(const e of L){for(const f of e.pet?[.19,.22,.25,.285,.33]:[.46,.58,.72])lookTpl(e,e.pet?32:24,f);if(performance.now()-t>12){await nap();t=performance.now()}}})().catch(()=>{readyP=null}));
 dataLoaded.then(()=>setTimeout(()=>{if(!navigator.connection?.saveData&&document.querySelector('.tab[aria-selected=true]')?.dataset.v==='ask')warm()},1200));
