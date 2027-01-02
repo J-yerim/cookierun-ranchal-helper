@@ -409,7 +409,7 @@ footer p{margin:0 0 4px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ovenW" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-joint)" stroke-width="1.5"/></pattern><pattern id="ovenB" y="54" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-gap)" stroke-width="1.5"/></pattern><radialGradient id="ovenG" gradientUnits="userSpaceOnUse" cx="48" cy="28" r="62"><stop offset=".25" stop-color="var(--ov-lit)"/><stop offset="1" stop-color="var(--ov-deep)"/></radialGradient><g id="oven"><path d="M0-300h96v600H0z" fill="var(--ov-wall)"/><path d="M0-300h96v600H0z" fill="url(#ovenW)"/><path d="M6 28V-1a42 42 0 0 1 84 0V28z" fill="var(--ov-gap)"/><path d="M15.5 28V-1a32.5 32.5 0 0 1 65 0V28z" fill="url(#ovenG)"/><path d="M6 -1A42 42 0 0 1 13.6 -25L21.2 -19.5A32.5 32.5 0 0 0 15.5 -1zM82.4 -25A42 42 0 0 1 90 -1L80.5 -1A32.5 32.5 0 0 0 74.8 -19.5z" fill="var(--ov-v1)"/><path d="M14.5 -26.3A42 42 0 0 1 34.3 -40.7L37.2 -31.7A32.5 32.5 0 0 0 22.2 -20.7zM61.7 -40.7A42 42 0 0 1 81.5 -26.3L73.8 -20.7A32.5 32.5 0 0 0 58.8 -31.7z" fill="var(--ov-v2)"/><path d="M35.8 -41.2A42 42 0 0 1 60.2 -41.2L57.3 -32.1A32.5 32.5 0 0 0 38.7 -32.1zM6 0.6h9.5v25.4h-9.5zM80.5 0.6h9.5v25.4h-9.5z" fill="var(--ov-v3)"/><path d="M0 26h96v4H0z" fill="var(--ov-sill)"/><path d="M0 30h96v24H0z" fill="var(--ov-floor)"/><path d="M0 54h96v300H0z" fill="var(--ov-v3)"/><path d="M0 54h96v300H0z" fill="url(#ovenB)"/><ellipse cx="48" cy="34" rx="24" ry="4" fill="var(--ov-shade)"/></g></defs></svg>
 <main class="wrap">
   <section id="v-ask">
-    <div class="band hero"><div><h2>셋 중 누구를 <br>고르시겠습니까?</h2><p>랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드립니다. </p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
+    <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드립니다. </p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
     <div class="ask">
       <div class="panel">
         <div class="drop" id="drop" tabindex="0" role="button" aria-label="캡처 올리기">
@@ -429,7 +429,7 @@ footer p{margin:0 0 4px}
       </div>
       <div class="out" aria-live="polite">
         <div class="oh"><h2>추천</h2></div>
-        <p class="dis">본 결과는 데이터베이스에 의한 추천일 뿐, 정답은 아닙니다.</p>
+        <p class="dis">선택을 돕기 위한 참고 자료일 뿐, 정답은 아닙니다.</p>
         <div id="res" hidden></div>
         <details class="fix" id="fix" hidden><summary id="fixT">이름이 틀렸습니까? 고치기</summary>
           <div id="found" class="found"></div>
@@ -1442,7 +1442,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   }
   dataIn();
 /* tells a visitor who still has an older page open that a new one is out. version.json holds the build's mark; asked for when the page is looked at again and every five minutes while it is in view */
-(()=>{const mine='d8bad5ad0271';let last=Date.now(),no='';const bar=$('fresh');
+(()=>{const mine='8bac34a2e1f3';let last=Date.now(),no='';const bar=$('fresh');
 const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();
   try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(v&&v!==no)bar.hidden=v===mine;bar.dataset.v=v||''}catch(e){}};
 $('freshGo').onclick=()=>location.reload();$('freshNo').onclick=()=>{no=bar.dataset.v;bar.hidden=true};

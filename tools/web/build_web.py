@@ -38,7 +38,7 @@ cut('        <p class="hint" style="margin:12px 0 0">캡처를 올리면 각자�
         <p class="hint" style="margin:12px 0 0">캡처는 이 기기 안에서만 읽고 어디에도 보내지 않아요.</p>
 ''')
 r('<h2>답변</h2><button class="btn alt" id="stop" hidden>멈추기</button>','<h2>추천</h2>')
-r('<div id="res" hidden></div>','<p class="dis">본 결과는 데이터베이스에 의한 추천일 뿐, 정답은 아닙니다.</p>\n        <div id="res" hidden></div>')
+r('<div id="res" hidden></div>','<p class="dis">선택을 돕기 위한 참고 자료일 뿐, 정답은 아닙니다.</p>\n        <div id="res" hidden></div>')
 r('.hint{font-size:14px;color:var(--mute)}','.hint{font-size:14px;color:var(--mute)}.dis{margin:4px 0 0;font-size:14px;color:var(--mute);word-break:keep-all}.dis:has(+#res[hidden]){display:none}')
 r('\n          <button class="btn alt" id="redo">고친 이름으로 다시 답하기</button>','')
 r('잘못 읽은 이름은 직접 고칠 수 있어요.','잘못 읽은 이름과 버프는 직접 고칠 수 있어요.')
