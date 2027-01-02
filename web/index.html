@@ -498,7 +498,7 @@ footer p{margin:0 0 4px}
   <p>이 콘텐츠는 데브시스터즈의 제휴, 후원 또는 승인을 받지 않은 콘텐츠입니다. This content is not affiliated, sponsored or approved by Devsisters.</p>
   <p>게임 이미지와 명칭의 권리는 데브시스터즈에 있습니다.</p>
   <p>이 사이트에는 데브시스터즈에서 제작한 <a href="https://www.cookierunfont.com" target="_blank" rel="noopener" style="color:inherit">쿠키런 글꼴</a>을 사용했습니다.</p>
-  <p>틀린 정보나 오류를 찾으면 <a href="https://github.com/J-yerim/cookierun-ranchal-helper/issues" target="_blank" rel="noopener" style="color:inherit">제보해 주십시오</a>.</p>
+  <p>틀린 정보나 오류를 찾으면 <a href="https://github.com/J-yerim/cookierun-ranchal-helper/issues" target="_blank" rel="noopener" style="color:inherit">제보해 주세요</a>.</p>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dName">
@@ -1445,7 +1445,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   }
   dataIn();
 /* tells a visitor who still has an older page open that a new one is out. version.json holds the build's mark; asked for when the page is looked at again and every five minutes while it is in view */
-(()=>{const mine='41f430d3189b';let last=Date.now(),no='';const bar=$('fresh');
+(()=>{const mine='12c66c687552';let last=Date.now(),no='';const bar=$('fresh');
 const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();
   try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(v&&v!==no)bar.hidden=v===mine;bar.dataset.v=v||''}catch(e){}};
 $('freshGo').onclick=()=>location.reload();$('freshNo').onclick=()=>{no=bar.dataset.v;bar.hidden=true};
