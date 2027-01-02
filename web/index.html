@@ -726,9 +726,9 @@ function tiersNow(){
   for(const c of changeRows().filter(c=>(c.k==='cookie'||c.k==='pet')&&isRecent(c.d)&&c.tag!=='너프')){
     const hit=now.find(n=>n.name===c.r.name)||up.find(n=>n.name===c.r.name);
     if(hit){if(c.d>hit.d)hit.d=c.d;hit.note+=' · '+lab(c);hit.show.push(say(c))}else up.push({name:c.r.name,d:c.d,note:lab(c),show:[say(c)]})}
-  const list=[...now,...up].sort((a,b)=>b.d.localeCompare(a.d));   // latest day first; on the same day a release goes before a buff
+  const all=[...now,...up].sort((a,b)=>b.d.localeCompare(a.d)),list=all.filter(c=>c.d===all[0].d);   // latest day first; on the same day a release goes before a buff
   const byDate=t=>({...t,cookies:t.cookies.map(c=>{const a=AB[byName(c.name)?.id]||{},[d,w]=[[a.r,'출시'],[a.x,'조정'],[a.u,'상향']].filter(x=>x[0]).sort((p,q)=>p[0].localeCompare(q[0])).pop()||['',''];return {...c,d,show:[d&&dayName(d)+' '+w,c.note].filter(Boolean)}}).sort((p,q)=>q.d.localeCompare(p.d))});
-  return picks.tiers.map(t=>t.sort==='date'?byDate(t):t).map(t=>/신쿠키/.test(t.title)&&list.length?{...t,title:'신쿠키·상향 쿠키',desc:'최근 한 달 안에 나왔거나 상향된 쿠키와 펫. 나오면 우선 고려',cookies:list}:t);
+  return picks.tiers.map(t=>t.sort==='date'?byDate(t):t).map(t=>/신쿠키/.test(t.title)&&list.length?{...t,title:'신쿠키·상향 쿠키',desc:`${dayName(list[0].d)} 업데이트에서 나왔거나 상향된 쿠키와 펫. 나오면 우선 고려`,cookies:list}:t).filter(t=>t.cookies.length);
 }
 function renderPicks(){
   if(!picks||!Array.isArray(picks.tiers)){$('picks').innerHTML='<p class="hint">아직 추천 목록이 없습니다.</p>';return}
@@ -1443,7 +1443,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   }
   dataIn();
 /* tells a visitor who still has an older page open that a new one is out. version.json holds the build's mark; asked for when the page is looked at again and every five minutes while it is in view */
-(()=>{const mine='98aa48f84bf8';let last=Date.now(),no='';const bar=$('fresh');
+(()=>{const mine='484d2dd1ec76';let last=Date.now(),no='';const bar=$('fresh');
 const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();
   try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(v&&v!==no)bar.hidden=v===mine;bar.dataset.v=v||''}catch(e){}};
 $('freshGo').onclick=()=>location.reload();$('freshNo').onclick=()=>{no=bar.dataset.v;bar.hidden=true};

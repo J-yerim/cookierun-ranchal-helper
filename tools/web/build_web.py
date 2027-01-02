@@ -105,6 +105,10 @@ for bad in('sample','Claude','claude.use','waiting','lastQ',"$('q')","$('redo')"
 # --- 추천 쿠키: sort가 date인 순위는 쿠키가 마지막으로 나오거나 상향, 조정된 날이 늦은 것부터 보여 준다 ---
 r("  return picks.tiers.map(t=>/신쿠키/.test","""  const byDate=t=>({...t,cookies:t.cookies.map(c=>{const a=AB[byName(c.name)?.id]||{},[d,w]=[[a.r,'출시'],[a.x,'조정'],[a.u,'상향']].filter(x=>x[0]).sort((p,q)=>p[0].localeCompare(q[0])).pop()||['',''];return {...c,d,show:[d&&dayName(d)+' '+w,c.note].filter(Boolean)}}).sort((p,q)=>q.d.localeCompare(p.d))});
   return picks.tiers.map(t=>t.sort==='date'?byDate(t):t).map(t=>/신쿠키/.test""")
+# 신쿠키 칸에는 가장 최근 업데이트 날에 나오거나 상향된 쿠키만 둔다 (한 달이 지나면 칸이 사라진다)
+r("  const list=[...now,...up].sort((a,b)=>b.d.localeCompare(a.d));","  const all=[...now,...up].sort((a,b)=>b.d.localeCompare(a.d)),list=all.filter(c=>c.d===all[0].d);")
+r("desc:'최근 한 달 안에 나왔거나 상향된 쿠키와 펫. 나오면 우선 고려'","desc:`${dayName(list[0].d)} 업데이트에서 나왔거나 상향된 쿠키와 펫. 나오면 우선 고려`")
+r("cookies:list}:t);","cookies:list}:t).filter(t=>t.cookies.length);")
 # --- 시즌 이벤트 검색: 없으면 크게 알리고, 다른 시즌에 있으면 그 시즌으로 가는 버튼을 보여 준다 ---
 r("""on?'<p class="hint">이 시즌 정보에 그 제목이 없어요. 제목 일부만 적거나 검색을 지우고 아래에서 골라 보세요.</p>':'';""","on?noEvent(q):'';")
 r("$('sView').hidden=l.length>0;","$('sView').hidden=on;")
