@@ -95,7 +95,7 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:va
 input:focus,textarea:focus{border-color:var(--plum);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--plum) 22%,transparent)}
 textarea{resize:vertical;line-height:1.55}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.hint{font-size:14px;color:var(--mute)}
+.hint{font-size:14px;color:var(--mute)}.dis{margin:4px 0 0;font-size:14px;color:var(--mute);word-break:keep-all}.dis:has(+#res[hidden]){display:none}
 .status{font-size:14px;color:var(--mute);min-height:1.4em;margin:8px 0 0}
 label.l{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
 
@@ -429,6 +429,7 @@ footer p{margin:0 0 4px}
       </div>
       <div class="out" aria-live="polite">
         <div class="oh"><h2>추천</h2></div>
+        <p class="dis">본 결과는 데이터베이스에 의한 추천일 뿐, 정답은 아닙니다.</p>
         <div id="res" hidden></div>
         <details class="fix" id="fix" hidden><summary id="fixT">이름이 틀렸나요? 고치기</summary>
           <div id="found" class="found"></div>
@@ -1441,7 +1442,7 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
   }
   dataIn();
 /* tells a visitor who still has an older page open that a new one is out. version.json holds the build's mark; asked for when the page is looked at again and every five minutes while it is in view */
-(()=>{const mine='cd73f6e4bed7';let last=Date.now(),no='';const bar=$('fresh');
+(()=>{const mine='dbbb3d54e09e';let last=Date.now(),no='';const bar=$('fresh');
 const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();
   try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(v&&v!==no)bar.hidden=v===mine;bar.dataset.v=v||''}catch(e){}};
 $('freshGo').onclick=()=>location.reload();$('freshNo').onclick=()=>{no=bar.dataset.v;bar.hidden=true};
