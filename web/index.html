@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿠키런 랜챌 도우미</title>
-<meta name="description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요.">
-<meta property="og:type" content="website"><meta property="og:title" content="쿠키런 랜챌 도우미"><meta property="og:description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드려요.">
+<meta name="description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드립니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="쿠키런 랜챌 도우미"><meta property="og:description" content="랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 셋 중 누구를 고를지 알려 드립니다.">
 <meta property="og:image" content="https://cookierun-ranchal-helper.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -409,35 +409,35 @@ footer p{margin:0 0 4px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ovenW" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-joint)" stroke-width="1.5"/></pattern><pattern id="ovenB" y="54" width="32" height="20" patternUnits="userSpaceOnUse"><path d="M0 .75h32M0 10.75h32M8 .75v10M24 10.75v10" fill="none" stroke="var(--ov-gap)" stroke-width="1.5"/></pattern><radialGradient id="ovenG" gradientUnits="userSpaceOnUse" cx="48" cy="28" r="62"><stop offset=".25" stop-color="var(--ov-lit)"/><stop offset="1" stop-color="var(--ov-deep)"/></radialGradient><g id="oven"><path d="M0-300h96v600H0z" fill="var(--ov-wall)"/><path d="M0-300h96v600H0z" fill="url(#ovenW)"/><path d="M6 28V-1a42 42 0 0 1 84 0V28z" fill="var(--ov-gap)"/><path d="M15.5 28V-1a32.5 32.5 0 0 1 65 0V28z" fill="url(#ovenG)"/><path d="M6 -1A42 42 0 0 1 13.6 -25L21.2 -19.5A32.5 32.5 0 0 0 15.5 -1zM82.4 -25A42 42 0 0 1 90 -1L80.5 -1A32.5 32.5 0 0 0 74.8 -19.5z" fill="var(--ov-v1)"/><path d="M14.5 -26.3A42 42 0 0 1 34.3 -40.7L37.2 -31.7A32.5 32.5 0 0 0 22.2 -20.7zM61.7 -40.7A42 42 0 0 1 81.5 -26.3L73.8 -20.7A32.5 32.5 0 0 0 58.8 -31.7z" fill="var(--ov-v2)"/><path d="M35.8 -41.2A42 42 0 0 1 60.2 -41.2L57.3 -32.1A32.5 32.5 0 0 0 38.7 -32.1zM6 0.6h9.5v25.4h-9.5zM80.5 0.6h9.5v25.4h-9.5z" fill="var(--ov-v3)"/><path d="M0 26h96v4H0z" fill="var(--ov-sill)"/><path d="M0 30h96v24H0z" fill="var(--ov-floor)"/><path d="M0 54h96v300H0z" fill="var(--ov-v3)"/><path d="M0 54h96v300H0z" fill="url(#ovenB)"/><ellipse cx="48" cy="34" rx="24" ry="4" fill="var(--ov-shade)"/></g></defs></svg>
 <main class="wrap">
   <section id="v-ask">
-    <div class="band hero"><div><h2>셋 중 누구를 <br>고를까요?</h2><p>랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드려요. </p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
+    <div class="band hero"><div><h2>셋 중 누구를 <br>고르시겠습니까?</h2><p>랜챌 화면을 캡처해 올리면 쿠키, 보물, 버프를 읽고 골라 드립니다. </p></div><div class="hand" id="hand" role="group" aria-label="최근에 나왔거나 상향된 쿠키"></div></div>
     <div class="ask">
       <div class="panel">
         <div class="drop" id="drop" tabindex="0" role="button" aria-label="캡처 올리기">
-          <div id="dropTxt"><div class="up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><b>랜챌 화면 캡처 올리기</b><span class="hint"><span class="pcOnly">끌어 놓거나 Ctrl+V로 붙여 넣어도 돼요. </span>주자 선택 화면 전체가 나오게 찍어 주세요.</span></div>
+          <div id="dropTxt"><div class="up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><b>랜챌 화면 캡처 올리기</b><span class="hint"><span class="pcOnly">끌어 놓거나 Ctrl+V로 붙여 넣어도 됩니다. </span>주자 선택 화면 전체가 나오게 찍어 주십시오.</span></div>
         </div>
         <input type="file" id="file" accept="image/*" hidden>
         <datalist id="allNames"></datalist>
         <div class="row" style="margin-top:8px"><button class="btn alt" id="pasteImg">복사한 이미지 붙여넣기</button><button class="btn alt" id="clearImg" hidden>사진 지우기</button></div>
-        <div class="l" id="rollsL" style="margin-top:16px">다시 뽑기가 남아 있나요?</div>
-        <div class="seg" id="rolls" role="group" aria-labelledby="rollsL"><button type="button" data-v="1" aria-pressed="true">남아 있어요</button><button type="button" data-v="0" aria-pressed="false">없어요</button></div>
-        <label class="l">비교할 쿠키 <span class="hint" style="font-weight:400">도감에서 쿠키를 눌러 추가해요</span></label>
-        <div class="chips" id="picked"><span class="hint">아직 없어요</span></div>
+        <div class="l" id="rollsL" style="margin-top:16px">다시 뽑기가 남아 있습니까?</div>
+        <div class="seg" id="rolls" role="group" aria-labelledby="rollsL"><button type="button" data-v="1" aria-pressed="true">남아 있습니다</button><button type="button" data-v="0" aria-pressed="false">없습니다</button></div>
+        <label class="l">비교할 쿠키 <span class="hint" style="font-weight:400">도감에서 쿠키를 눌러 추가합니다</span></label>
+        <div class="chips" id="picked"><span class="hint">아직 없습니다</span></div>
         <div class="row go"><button class="btn" id="go">추천 보기</button></div>
         <div class="row" style="margin-top:8px"><button class="btn alt" id="hand3">캡처 없이 직접 적기</button><button class="btn alt" id="toEv">시즌 이벤트 선택지 찾기</button></div>
-        <p class="hint" style="margin:12px 0 0">캡처는 이 기기 안에서만 읽고 어디에도 보내지 않아요.</p>
+        <p class="hint" style="margin:12px 0 0">캡처는 이 기기 안에서만 읽고 어디에도 보내지 않습니다.</p>
         <p class="status" id="askStatus"></p>
       </div>
       <div class="out" aria-live="polite">
         <div class="oh"><h2>추천</h2></div>
         <p class="dis">본 결과는 데이터베이스에 의한 추천일 뿐, 정답은 아닙니다.</p>
         <div id="res" hidden></div>
-        <details class="fix" id="fix" hidden><summary id="fixT">이름이 틀렸나요? 고치기</summary>
+        <details class="fix" id="fix" hidden><summary id="fixT">이름이 틀렸습니까? 고치기</summary>
           <div id="found" class="found"></div>
         </details>
         <div class="answer empty" id="ans"><ol class="steps">
-          <li><div><b>캡처 올리기</b><span>올리면 바로 카드를 읽기 시작해요.</span></div></li>
-          <li><div><b>카드 확인</b><span>잘못 읽은 이름과 버프는 직접 고칠 수 있어요.</span></div></li>
-          <li><div><b>1순위 확인</b><span>추천하는 카드에 왕관을 씌우고 이유를 알려 드려요. 셋 다 아쉬우면 다시 뽑기를 권해요.</span></div></li>
+          <li><div><b>캡처 올리기</b><span>올리면 바로 카드를 읽기 시작합니다.</span></div></li>
+          <li><div><b>카드 확인</b><span>잘못 읽은 이름과 버프는 직접 고칠 수 있습니다.</span></div></li>
+          <li><div><b>1순위 확인</b><span>추천하는 카드에 왕관을 씌우고 이유를 알려 드립니다. 셋 다 아쉬우면 다시 뽑기를 권합니다.</span></div></li>
         </ol><div id="demo" aria-hidden="true"></div></div>
         <div class="row" style="margin-top:16px"><button class="btn alt" id="copy" hidden>추천 복사</button></div>
       </div>
@@ -445,12 +445,12 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-picks" hidden>
-    <div class="band"><div><h2>떼탈출 추천 쿠키</h2><p id="picksSrc">떼탈출용으로 키워 두면 좋은 쿠키예요. 카드를 고를 때도 이 목록을 참고해요.</p></div></div>
+    <div class="band"><div><h2>떼탈출 추천 쿠키</h2><p id="picksSrc">떼탈출용으로 키워 두면 좋은 쿠키입니다. 카드를 고를 때도 이 목록을 참고합니다.</p></div></div>
     <div id="picks"><p class="hint">불러오는 중…</p></div>
   </section>
 
   <section id="v-dex" hidden>
-    <div class="band"><div><h2>도감</h2><p>쿠키, 펫, 보물을 누르면 능력을 볼 수 있어요. 맵이나 상황에 맞춰 쓰는 빌드 보물에는 팁도 적어 뒀어요.</p></div></div>
+    <div class="band"><div><h2>도감</h2><p>쿠키, 펫, 보물을 누르면 능력을 볼 수 있습니다. 맵이나 상황에 맞춰 쓰는 빌드 보물에는 팁도 적어 뒀습니다.</p></div></div>
     <div class="filters">
       <input id="search" type="search" aria-label="도감에서 이름으로 찾기" placeholder="쿠키, 펫, 보물, 스킨 이름으로 찾기">
       <div class="segs">
@@ -468,18 +468,18 @@ footer p{margin:0 0 4px}
   </section>
 
   <section id="v-changes" hidden>
-    <div class="band"><div><h2>게임 업데이트</h2><p>새로 나온 것과 바뀐 것을 업데이트 날짜별로 모아 뒀어요.</p></div></div>
+    <div class="band"><div><h2>게임 업데이트</h2><p>새로 나온 것과 바뀐 것을 업데이트 날짜별로 모아 뒀습니다.</p></div></div>
     <div class="stabs" id="uTabs" role="group" aria-label="볼 내용"><button type="button" data-k="sum" aria-pressed="true">업데이트 요약</button><button type="button" data-k="log" aria-pressed="false">버프·너프</button></div>
     <div id="uSum"><p class="hint">불러오는 중…</p></div>
     <div id="uLog" hidden>
-    <p class="hint">최근 한 달 동안 바뀐 것을 새것부터 보여 드려요.</p>
+    <p class="hint">최근 한 달 동안 바뀐 것을 새것부터 보여 드립니다.</p>
     <div class="filters"><div class="segs"><div class="seg" id="gt" data-v="" role="group" aria-label="종류"><button data-v="" aria-pressed="true">전체</button><button data-v="cookie" aria-pressed="false">쿠키</button><button data-v="pet" aria-pressed="false">펫</button><button data-v="treasure" aria-pressed="false">보물</button></div></div></div>
     <div class="list" id="chg"></div>
     </div>
   </section>
 
   <section id="v-season" hidden>
-    <div class="band"><div><h2>시즌 정보</h2><p>이번 시즌의 규칙과 이벤트를 모아 뒀어요.<span id="sSrc"></span></p></div></div>
+    <div class="band"><div><h2>시즌 정보</h2><p>이번 시즌의 규칙과 이벤트를 모아 뒀습니다.<span id="sSrc"></span></p></div></div>
     <div class="seg sfold" id="sList" role="group" aria-label="시즌"></div>
     <div class="evf">
       <label for="evq">이벤트 제목으로 선택지 찾기</label>
@@ -490,13 +490,13 @@ footer p{margin:0 0 4px}
     <details class="sraw"><summary>줄이지 않은 원문 보기</summary><div class="season"><div class="answer" id="sText"></div><div class="answer" id="common"></div></div></details>
   </section>
 </main>
-<div id="fresh" role="status" hidden><span>새 버전이 나왔어요. 새로고침해 주세요.</span><button class="btn" id="freshGo">새로고침</button><button class="btn alt" id="freshNo" aria-label="안내 닫기">닫기</button></div>
+<div id="fresh" role="status" hidden><span>새 버전이 나왔습니다. 새로고침해 주십시오.</span><button class="btn" id="freshGo">새로고침</button><button class="btn alt" id="freshNo" aria-label="안내 닫기">닫기</button></div>
 <footer><div class="wrap">
   <p>팬이 비상업 목적으로 만든 도구입니다.</p>
   <p>이 콘텐츠는 데브시스터즈의 제휴, 후원 또는 승인을 받지 않은 콘텐츠입니다. This content is not affiliated, sponsored or approved by Devsisters.</p>
   <p>게임 이미지와 명칭의 권리는 데브시스터즈에 있습니다.</p>
   <p>이 사이트에는 데브시스터즈에서 제작한 <a href="https://www.cookierunfont.com" target="_blank" rel="noopener" style="color:inherit">쿠키런 글꼴</a>을 사용했습니다.</p>
-  <p>틀린 정보나 오류를 찾으면 <a href="https://github.com/J-yerim/cookierun-ranchal-helper/issues" target="_blank" rel="noopener" style="color:inherit">제보해 주세요</a>.</p>
+  <p>틀린 정보나 오류를 찾으면 <a href="https://github.com/J-yerim/cookierun-ranchal-helper/issues" target="_blank" rel="noopener" style="color:inherit">제보해 주십시오</a>.</p>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dName">
@@ -624,8 +624,8 @@ function renderDex(){
     skins=sk.filter(s=>v===''||kindOf(s)===+v).sort((a,b)=>kindOf(a)-kindOf(b));
   }
   const head=(s,i)=>kinds&&$('fk').dataset.v===''&&(!i||kindOf(skins[i-1])!==kindOf(s))?`<h3 class="gh">${kindIn(kindOf(s))}<small>${skins.filter(x=>kindOf(x)===kindOf(s)).length}</small></h3>`:'';
-  $('grid').innerHTML=ck.map(cards).join('')+ps.map(pcard).join('')+tr.map(cards).join('')+skins.map((s,i)=>head(s,i)+skinCard(s)).join('')||`<p class="none">${only&&!SK.ok?'스킨을 불러오는 중이에요.':q?`"${esc(q)}"에 맞는 것이 없어요. 쿠키 이름이나 이름의 일부로 찾아보세요.`:'조건에 맞는 것이 없어요.'}</p>`;
-  $('dexStatus').textContent=only?`스킨 ${skins.length}개 보는 중`+(skins.length?". 누르면 크게 볼 수 있어요.":""):(sk.length?`스킨 ${sk.length}개를 포함해 `:'')+`${ck.length+ps.length+tr.length+sk.length}개 보는 중. 팁이 있는 보물은 ${Object.keys(notes).filter(hasMemo).length}개예요.`+(ps.length?' 펫을 누르면 짝꿍 쿠키 정보가 열려요.':'');
+  $('grid').innerHTML=ck.map(cards).join('')+ps.map(pcard).join('')+tr.map(cards).join('')+skins.map((s,i)=>head(s,i)+skinCard(s)).join('')||`<p class="none">${only&&!SK.ok?'스킨을 불러오는 중입니다.':q?`"${esc(q)}"에 맞는 것이 없습니다. 쿠키 이름이나 이름의 일부로 찾아보십시오.`:'조건에 맞는 것이 없습니다.'}</p>`;
+  $('dexStatus').textContent=only?`스킨 ${skins.length}개 보는 중`+(skins.length?". 누르면 크게 볼 수 있습니다.":""):(sk.length?`스킨 ${sk.length}개를 포함해 `:'')+`${ck.length+ps.length+tr.length+sk.length}개 보는 중. 팁이 있는 보물은 ${Object.keys(notes).filter(hasMemo).length}개입니다.`+(ps.length?' 펫을 누르면 짝꿍 쿠키 정보가 열립니다.':'');
 }
 /* skins: pictures and names listed in skin.json (cookie skins carry a grade; the few cut from captures have none and are only for comparing) */
 const SK={list:[],ok:false};let skP=null;
@@ -730,8 +730,8 @@ function tiersNow(){
   return picks.tiers.map(t=>/신쿠키/.test(t.title)&&list.length?{...t,title:'신쿠키·상향 쿠키',desc:'최근 한 달 안에 나왔거나 상향된 쿠키와 펫. 나오면 우선 고려',cookies:list}:t);
 }
 function renderPicks(){
-  if(!picks||!Array.isArray(picks.tiers)){$('picks').innerHTML='<p class="hint">아직 추천 목록이 없어요.</p>';return}
-  if(picks.source)$('picksSrc').textContent='떼탈출용으로 키워 두면 좋은 쿠키예요. 카드를 고를 때도 이 목록을 참고해요. 출처: '+picks.source;
+  if(!picks||!Array.isArray(picks.tiers)){$('picks').innerHTML='<p class="hint">아직 추천 목록이 없습니다.</p>';return}
+  if(picks.source)$('picksSrc').textContent='떼탈출용으로 키워 두면 좋은 쿠키입니다. 카드를 고를 때도 이 목록을 참고합니다. 출처: '+picks.source;
   $('picks').innerHTML=tiersNow().map(t=>`<div class="tier"><div><div class="th"><h3>${esc(t.title)}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:''}</div></div><div class="pk">${(t.cookies||[]).map(c=>{const r=byName(c.name);return `<button class="li"${r?` data-id="${r.id}"`:''}><svg class="oven" aria-hidden="true"><use href="#oven" y="50%"/></svg>${r?face(r,72):'<span class="spr" style="--s:72px"></span>'}<span><b>${esc(c.name)}</b>${r?tagHtml(recentTag(r),1)+tagHtml(recentTag(r,'p'),1,'펫 ')+tagHtml(recentTag(r,'q'),1,'펫 '):''}${c.show?`<small>${c.show.map(esc).join('<br>')}</small>`:c.note?`<small>${esc(c.note).replace(/\d{4}-\d\d-\d\d/g,'<span class="nb">$&</span>')}</small>`:''}</span></button>`}).join('')}</div></div>`).join('');
 }
 $('picks').onclick=e=>{const b=e.target.closest('.li[data-id]');if(b)openDlg(b.dataset.id)};
@@ -764,7 +764,7 @@ function renderChanges(){
   const k=$('gt').dataset.v,all=changeRows().filter(c=>!k||c.k===k),rows=chgAll?all:all.filter(c=>isRecent(c.d));
   const days=new Map();for(const c of rows)days.has(c.d)?days.get(c.d).push(c):days.set(c.d,[c]);
   const row=c=>`<button class="li" data-id="${c.r.id}"><svg class="oven" aria-hidden="true"><use href="#oven" y="50%"/></svg>${c.k==='pet'?spr(c.r,c.sp,72):face(c.r,72)}<span><span class="ti"><b>${esc(c.nm||c.r.name)}</b>${tagHtml(c.tag,1)}${c.k==='pet'?` <span class="hint">${esc(c.r.name)} 펫</span>`:''}</span>${c.s?`<span class="cg">${esc(c.s)}</span>`:''}</span></button>`;
-  $('chg').innerHTML=(rows.length?[...days].map(([d,l])=>`<div class="day"><div><div class="th"><h3>${esc(dayName(d))}</h3><p>${l.length}개 바뀜</p></div></div><div class="dl">${l.map(row).join('')}</div></div>`).join(''):'<p class="hint">최근 한 달 안에 바뀐 것이 없어요.</p>')
+  $('chg').innerHTML=(rows.length?[...days].map(([d,l])=>`<div class="day"><div><div class="th"><h3>${esc(dayName(d))}</h3><p>${l.length}개 바뀜</p></div></div><div class="dl">${l.map(row).join('')}</div></div>`).join(''):'<p class="hint">최근 한 달 안에 바뀐 것이 없습니다.</p>')
     +(all.length>rows.length?`<button class="btn alt" id="chgMore">이전 기록 ${all.length-rows.length}개 더 보기</button>`:'');
 }
 $('gt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('gt').dataset.v=b.dataset.v;for(const x of $('gt').children)x.setAttribute('aria-pressed',x===b);chgAll=false;renderChanges()};
@@ -862,7 +862,7 @@ $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('dPick').onclick=()=>{if(!picked.includes(cur.id))picked.push(cur.id);renderPicked();after=()=>{location.hash='ask'};$('dlg').close()};
 
 /* ask */
-function renderPicked(){$('picked').innerHTML=picked.length?picked.map(id=>{const r=byId[id];return `<span class="chip">${face(r,32)}${esc(r.name)}<button data-id="${id}" aria-label="빼기">×</button></span>`}).join(''):'<span class="hint">아직 없어요</span>'}
+function renderPicked(){$('picked').innerHTML=picked.length?picked.map(id=>{const r=byId[id];return `<span class="chip">${face(r,32)}${esc(r.name)}<button data-id="${id}" aria-label="빼기">×</button></span>`}).join(''):'<span class="hint">아직 없습니다</span>'}
 $('picked').onclick=e=>{const b=e.target.closest('button');if(b){picked=picked.filter(x=>x!==b.dataset.id);renderPicked()}};
 function setImgs(list){imgs=list.slice(0,1);const d=$('drop');d.querySelectorAll('img').forEach(x=>{URL.revokeObjectURL(x.src);x.remove()});
   $('dropTxt').hidden=!!imgs.length;$('clearImg').hidden=!imgs.length;
@@ -880,8 +880,8 @@ $('pasteImg').onclick=async()=>{warm();
   try{
     if(!navigator.clipboard?.read)throw 0;
     const out=[];for(const it of await navigator.clipboard.read()){const t=it.types.find(t=>t.startsWith('image/'));if(t){const b=await it.getType(t);out.push(new File([b],'paste.'+t.split('/')[1],{type:t}))}}
-    if(out.length)addImgs(out);else $('askStatus').textContent='복사된 이미지가 없어요. 이미지를 복사한 뒤 다시 눌러 주세요.';
-  }catch{$('askStatus').textContent='이 화면에서는 버튼으로 붙여 넣을 수 없어요. Ctrl+V를 누르거나 캡처 파일을 골라 주세요.'}
+    if(out.length)addImgs(out);else $('askStatus').textContent='복사된 이미지가 없습니다. 이미지를 복사한 뒤 다시 눌러 주십시오.';
+  }catch{$('askStatus').textContent='이 화면에서는 버튼으로 붙여 넣을 수 없습니다. Ctrl+V를 누르거나 캡처 파일을 골라 주십시오.'}
 };
 $('clearImg').onclick=()=>{$('file').value='';again=false;ctrl?.abort();setImgs([])};
 
@@ -1126,13 +1126,13 @@ function uniqTr(lists,pref){
 }
 function renderFound(){
   const f=$('found');if(!found||!found.cards.length){$('fix').hidden=true;return}
-  const un=found.cards.some(c=>!c.sure||!c.cookie||(!c.pet&&byName(c.cookie)?.petName2));$('fix').hidden=false;$('fixT').className=un?'warn':'';$('fixT').textContent=un?'확실하지 않은 이름이 있어요. 확인하기':'이름이 틀렸나요? 고치기';
-  f.innerHTML=`<p class="hint" style="margin:0">카드 내용이에요. 틀린 것을 고치면 추천이 바로 바뀌어요.</p>`+found.cards.map((c,i)=>{const e=byName(c.cookie);
+  const un=found.cards.some(c=>!c.sure||!c.cookie||(!c.pet&&byName(c.cookie)?.petName2));$('fix').hidden=false;$('fixT').className=un?'warn':'';$('fixT').textContent=un?'확실하지 않은 이름이 있습니다. 확인하기':'이름이 틀렸습니까? 고치기';
+  f.innerHTML=`<p class="hint" style="margin:0">카드 내용입니다. 틀린 것을 고치면 추천이 바로 바뀝니다.</p>`+found.cards.map((c,i)=>{const e=byName(c.cookie);
     return `<div class="fc"><h3>${esc(c.label)} ${c.pick?`<span class="hint">${esc(c.pick)}</span>`:''}</h3><div class="row">${e?face(e,48):''}<span>${!c.sure?'<span class="unsure">확실하지 않음</span>':''}</span></div><div class="fr"><span>시즌 쿠키</span><select data-c="${i}" data-f="bonus" aria-label="${esc(c.label)} 시즌 쿠키"><option value="">아니요</option><option value="1"${c.bonus?' selected':''}>네 (BONUS 표시)</option></select></div><div class="fr"><span>버프 등급</span><select data-c="${i}" data-f="grade" aria-label="${esc(c.label)} 버프 등급">${['',...GR.slice().reverse(),'없음'].map(g=>`<option value="${g}"${g===(c.grade||'')?' selected':''}>${g||'모름'}</option>`).join('')}</select></div>${c.grade!=='없음'?[0,1].map(j=>`<div class="fr"><span>버프 ${j+1}</span><select data-c="${i}" data-f="b${j}" aria-label="${esc(c.label)} 버프 ${j+1}">${['',...BUFFS.map(b=>b.n),ODD].map(n=>`<option value="${esc(n)}"${n===(c.buffs[j]||'')?' selected':''}>${esc(n||'없음')}</option>`).join('')}</select></div>`).join(''):''}
     <div class="fr"><span>쿠키</span><input list="allNames" data-c="${i}" data-f="cookie" value="${esc(c.cookie)}"></div>
-    ${(c.alts||[]).length?`<button type="button" class="more" data-k="${i}-c">${openAlts.has(i+'-c')?'후보 닫기':'틀렸어요, 다른 후보 보기'}</button><div class="alts" aria-label="다른 후보"${openAlts.has(i+'-c')?'':' hidden'}>${[...new Set([c.cookie,...c.alts])].map(n=>byName(n)).filter(e=>e&&e.cookie).slice(0,8).map(e=>`<button type="button" class="alt${e.name===c.cookie?' on':''}" data-c="${i}" data-n="${esc(e.name)}" title="${esc(e.name)}">${face(e,40)}<small>${esc(e.name)}</small></button>`).join('')}</div>`:''}
-    ${e&&e.petName2?`<div class="fr"><span>펫</span><select data-c="${i}" data-f="pet" aria-label="${esc(c.label)} 펫">${[...(c.pet?[]:['']),e.petName,e.petName2].map(n=>`<option value="${esc(n)}"${n===(c.pet||'')?' selected':''}>${esc(n||'골라 주세요')}</option>`).join('')}</select></div>`:''}
-    ${c.treasures.map((t,j)=>`<div class="fr"><span>보물 ${j+1}</span><input list="allNames" data-c="${i}" data-f="${j}" value="${esc(t)}"></div>${((c.trAlts||[])[j]||[]).length?`<button type="button" class="more" data-k="${i}-t${j}">${openAlts.has(i+'-t'+j)?'후보 닫기':'틀렸어요, 다른 후보 보기'}</button><div class="alts" aria-label="보물 ${j+1} 다른 후보"${openAlts.has(i+'-t'+j)?'':' hidden'}>${[...new Set([t,...c.trAlts[j]])].map(n=>byName(n)).filter(e=>e&&e.treasure).slice(0,6).map(e=>`<button type="button" class="alt${e.name===t?' on':''}" data-c="${i}" data-t="${j}" data-n="${esc(e.name)}" title="${esc(e.name)}">${face(e,40)}<small>${esc(e.name)}</small></button>`).join('')}</div>`:''}`).join('')}</div>`}).join('');
+    ${(c.alts||[]).length?`<button type="button" class="more" data-k="${i}-c">${openAlts.has(i+'-c')?'후보 닫기':'틀렸습니다, 다른 후보 보기'}</button><div class="alts" aria-label="다른 후보"${openAlts.has(i+'-c')?'':' hidden'}>${[...new Set([c.cookie,...c.alts])].map(n=>byName(n)).filter(e=>e&&e.cookie).slice(0,8).map(e=>`<button type="button" class="alt${e.name===c.cookie?' on':''}" data-c="${i}" data-n="${esc(e.name)}" title="${esc(e.name)}">${face(e,40)}<small>${esc(e.name)}</small></button>`).join('')}</div>`:''}
+    ${e&&e.petName2?`<div class="fr"><span>펫</span><select data-c="${i}" data-f="pet" aria-label="${esc(c.label)} 펫">${[...(c.pet?[]:['']),e.petName,e.petName2].map(n=>`<option value="${esc(n)}"${n===(c.pet||'')?' selected':''}>${esc(n||'골라 주십시오')}</option>`).join('')}</select></div>`:''}
+    ${c.treasures.map((t,j)=>`<div class="fr"><span>보물 ${j+1}</span><input list="allNames" data-c="${i}" data-f="${j}" value="${esc(t)}"></div>${((c.trAlts||[])[j]||[]).length?`<button type="button" class="more" data-k="${i}-t${j}">${openAlts.has(i+'-t'+j)?'후보 닫기':'틀렸습니다, 다른 후보 보기'}</button><div class="alts" aria-label="보물 ${j+1} 다른 후보"${openAlts.has(i+'-t'+j)?'':' hidden'}>${[...new Set([t,...c.trAlts[j]])].map(n=>byName(n)).filter(e=>e&&e.treasure).slice(0,6).map(e=>`<button type="button" class="alt${e.name===t?' on':''}" data-c="${i}" data-t="${j}" data-n="${esc(e.name)}" title="${esc(e.name)}">${face(e,40)}<small>${esc(e.name)}</small></button>`).join('')}</div>`:''}`).join('')}</div>`}).join('');
 }
 const openAlts=new Set();
 $('found').onclick=e=>{const m=e.target.closest('.more');if(m){const k=m.dataset.k;openAlts.has(k)?openAlts.delete(k):openAlts.add(k);renderFound();return}const b=e.target.closest('.alt');if(!b)return;openAlts.clear();const c=found.cards[b.dataset.c];if(b.dataset.t!==undefined)c.treasures[+b.dataset.t]=b.dataset.n;else{c.cookie=b.dataset.n;c.sure=true;c.pet=petOf(c,c.pet)}renderFound();decide()};
@@ -1149,7 +1149,7 @@ function renderRes(wait,flip){
   const nm=c=>c.cookie||'모르는 쿠키';
   el.innerHTML=`<div class="rh" style="--n:${cs.length}">${cs.map((c,i)=>{const e=byName(c.cookie),k=rank[i];
     return `<${e?'button type="button"':'div'} class="rc${i===best?' win':''}${flip?' flip':''}" data-id="${e?e.id:''}">${i===best?CROWN.replace('"crown"',had?'"crown"':'"crown new"'):''}<small>${esc(c.label)}</small>${c.bonus?'<img class="bn" src="bonus.webp?v=1" alt="이번 시즌 쿠키" title="이번 시즌 쿠키">':''}${e?face(e,96):'<span class="noimg" style="--s:96px">?</span>'}<b>${esc(nm(c))}</b>${c.sure?'':'<span class="unsure">확실하지 않음</span>'}${e&&e.petName2&&found?`<span class="pt">${c.pet?'펫 '+esc(c.pet):'<span class="unsure">펫 확인 필요</span>'}</span>`:''}${c.treasures.length?`<span class="tr">${c.treasures.map(t=>byName(t)).filter(Boolean).map(t=>`<span title="${esc(t.name)}">${face(t,32)}</span>`).join('')}</span>`:''}${GR.includes(c.grade)?`<span class="bf bf${GR.indexOf(c.grade)}">${c.grade} 버프</span>`:''}${(c.buffs||[]).some(n=>BN[n])?`<span class="bi">${c.buffs.filter(n=>BN[n]).map(n=>`<i role="img" title="${esc(n)}" aria-label="${esc(n)}" style="--b:${BN[n].i}"></i>`).join('')}</span>`:''}${debuff(c)?`<span class="db">${debuff(c)}</span>`:''}<span class="rk">${k?k.n+'순위':c.pick&&/%/.test(c.pick)?esc(c.pick.match(/[\d.]+\s*%/)?.[0]||''):'&nbsp;'}</span></${e?'button':'div'}>`}).join('')}</div>`
-    +(v.reroll?`<p class="rw">다시 뽑기를 추천해요. ${esc(v.reroll)}</p>`:best>=0?`<p class="rw">${esc(nm(cs[best]))}! ${esc(rank[best].why)}</p>`:'')
+    +(v.reroll?`<p class="rw">다시 뽑기를 추천합니다. ${esc(v.reroll)}</p>`:best>=0?`<p class="rw">${esc(nm(cs[best]))}! ${esc(rank[best].why)}</p>`:'')
     +(verdict&&!v.reroll?`<ul class="ro">${cs.map((c,i)=>[c,rank[i],i]).filter(x=>x[1]&&x[2]!==best).sort((a,b)=>a[1].n-b[1].n).map(([c,k])=>`<li><b>${k.n}순위 ${esc(nm(c))}</b> ${esc(k.why)}</li>`).join('')}</ul>`:'');
 }
 $('res').onclick=e=>{const b=e.target.closest('button.rc');if(b)openDlg(b.dataset.id)};
@@ -1198,55 +1198,55 @@ const before=(a,b)=>{const k=diff(a,b);return !k?0:a.k[k]>b.k[k]?-1:1};
 const tierN=f=>f.tier.title.replace(/^(\d순위):.*$/,'추천 $1');
 /* why a is ahead of b */
 function ahead(a,b){switch(diff(a,b)){
-  case 'keep':return a.c.bonus?'이번 시즌 보너스 쿠키라서 추천해요.':`이 카드에만 ${jo(a.good[0],'이','가')} 있어요.`;
-  case 'buff':return b.only&&a.gi<0?'해골 디버프가 없어서 더 나아요.':`${a.c.grade} 버프가 붙어 버프 등급이 더 높아요.`;
-  case 'db':return '버프 등급은 같지만 해골 디버프가 없어요.';
-  case 'syn':return `${jo(a.name,'과','와')} ${a.syn.sure} 버프가 잘 맞아요.`;
-  case 'grade':return `${a.e.rarity} 쿠키라 등급이 더 높아요.`;
-  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 보너스 쿠키라서 추천해요.':'이번 시즌 조합 이벤트가 걸려 있어요.';
-  case 'skill':return a.ti>=0&&a.ti!==b.ti?`${tierN(a)} 쿠키예요.`:`능력이 ${a.syn.may} 버프와 잘 맞을 수 있어요.`;
-  case 'leg':return b.leg<0?`레전더리 보물이 있어요. ${a.legN}`:`레전더리 보물 순위가 더 높아요. ${a.legN}`;
-  case 'rec':return `최근 ${a.rec.up?'상향된':'나온'} 보물이 있어요. ${a.rec.n}`;
-  case 'last':return `더 최신 보물이 있어요. ${a.last.n}`;
-  default:return '기준으로는 차이가 없어요.'}}
+  case 'keep':return a.c.bonus?'이번 시즌 보너스 쿠키라서 추천합니다.':`이 카드에만 ${jo(a.good[0],'이','가')} 있습니다.`;
+  case 'buff':return b.only&&a.gi<0?'해골 디버프가 없어서 더 낫습니다.':`${a.c.grade} 버프가 붙어 버프 등급이 더 높습니다.`;
+  case 'db':return '버프 등급은 같지만 해골 디버프가 없습니다.';
+  case 'syn':return `${jo(a.name,'과','와')} ${a.syn.sure} 버프가 잘 맞습니다.`;
+  case 'grade':return `${a.e.rarity} 쿠키라 등급이 더 높습니다.`;
+  case 'season':return a.c.bonus&&!b.c.bonus?'이번 시즌 보너스 쿠키라서 추천합니다.':'이번 시즌 조합 이벤트가 걸려 있습니다.';
+  case 'skill':return a.ti>=0&&a.ti!==b.ti?`${tierN(a)} 쿠키입니다.`:`능력이 ${a.syn.may} 버프와 잘 맞을 수 있습니다.`;
+  case 'leg':return b.leg<0?`레전더리 보물이 있습니다. ${a.legN}`:`레전더리 보물 순위가 더 높습니다. ${a.legN}`;
+  case 'rec':return `최근 ${a.rec.up?'상향된':'나온'} 보물이 있습니다. ${a.rec.n}`;
+  case 'last':return `더 최신 보물이 있습니다. ${a.last.n}`;
+  default:return '기준으로는 차이가 없습니다.'}}
 function behind(a,b){switch(diff(a,b)){
-  case 'keep':return '시즌 가산, 좋은 버프, 좋은 쿠키가 없어요.';
-  case 'buff':return a.only?'해골 디버프만 붙어 있어요.':a.gi<0?'카드 버프가 없어요.':'버프 등급이 더 낮아요.';
-  case 'db':return '해골 디버프가 붙어 있어요.';
-  case 'syn':return '쿠키와 버프의 궁합이 덜해요.';
-  case 'grade':return a.e?'쿠키 등급이 더 낮아요.':'쿠키 이름을 몰라 뒤에 뒀어요.';
-  case 'season':return '이번 시즌 가산이 더 적어요.';
-  case 'skill':return '추천 쿠키 순서에서 밀려요.';
-  case 'leg':case 'rec':case 'last':return '보물이 조금 아쉬워요.';
-  default:return '앞 카드와 거의 같아요.'}}
+  case 'keep':return '시즌 가산, 좋은 버프, 좋은 쿠키가 없습니다.';
+  case 'buff':return a.only?'해골 디버프만 붙어 있습니다.':a.gi<0?'카드 버프가 없습니다.':'버프 등급이 더 낮습니다.';
+  case 'db':return '해골 디버프가 붙어 있습니다.';
+  case 'syn':return '쿠키와 버프의 궁합이 덜합니다.';
+  case 'grade':return a.e?'쿠키 등급이 더 낮습니다.':'쿠키 이름을 몰라 뒤에 뒀습니다.';
+  case 'season':return '이번 시즌 가산이 더 적습니다.';
+  case 'skill':return '추천 쿠키 순서에서 밀립니다.';
+  case 'leg':case 'rec':case 'last':return '보물이 조금 아쉽습니다.';
+  default:return '앞 카드와 거의 같습니다.'}}
 function cardLines(f){const g=[],w=[],c=f.c;
   if(f.pos.length||f.gi>=0&&!f.only)g.push(`${f.gi>=0?c.grade+' 버프':'등급을 모르는 버프'}${f.pos.length?' ('+f.pos.join(', ')+')':''}`);
-  if(f.syn.sure)g.push(`${jo(f.name,'과','와')} ${f.syn.sure} 버프가 잘 맞아요`);else if(f.syn.may)g.push(`능력에 ${jo(f.syn.may,'이','가')} 나와서 버프와 잘 맞을 수 있어요`);
+  if(f.syn.sure)g.push(`${jo(f.name,'과','와')} ${f.syn.sure} 버프가 잘 맞습니다`);else if(f.syn.may)g.push(`능력에 ${jo(f.syn.may,'이','가')} 나와서 버프와 잘 맞을 수 있습니다`);
   if(f.e)g.push(f.e.rarity+' 쿠키');
   if(c.bonus)g.push('이번 시즌 보너스 쿠키');
   for(const v of f.ev)g.push(`시즌 이벤트 "${v.t}": ${v.g}`);
   if(f.pick)g.push(`${tierN(f)}${f.pick.note?' ('+f.pick.note+')':''}`);
   if(f.leg>=0)g.push(`레전더리 보물 ${f.legN}`);
   if(f.rec&&f.rec.n!==f.legN)g.push(`최근 ${f.rec.up?'상향된':'나온'} 보물 ${f.rec.n} (${f.rec.d})`);
-  if(f.db)w.push('해골 디버프라 장애물에 부딪히면 체력이 더 많이 줄어요');
-  if(f.pos.includes(ODD))w.push('처음 보는 버프 그림이 있어요. 게임에서 눌러 확인해 주세요');
-  if(c.grade===''&&found)w.push('버프 등급을 읽지 못했어요. "고치기"에서 골라 주세요');
-  if(!f.e)w.push('쿠키 이름을 몰라요. "고치기"에서 적어 주세요');
+  if(f.db)w.push('해골 디버프라 장애물에 부딪히면 체력이 더 많이 줄어듭니다');
+  if(f.pos.includes(ODD))w.push('처음 보는 버프 그림이 있습니다. 게임에서 눌러 확인해 주십시오');
+  if(c.grade===''&&found)w.push('버프 등급을 읽지 못했습니다. "고치기"에서 골라 주십시오');
+  if(!f.e)w.push('쿠키 이름을 모릅니다. "고치기"에서 적어 주십시오');
   return `**${c.label} ${f.name}**\n${g.length?'- '+g.join('\n- '):''}${w.length?(g.length?'\n':'')+w.map(x=>'- 주의: '+x).join('\n'):''}`}
 /* the whole recommendation: ranks for the cards, or a reroll when no card has a season bonus, a good buff or a good cookie */
 let rolls=true;
 function decide(){
-  const cs=resCards(),el=$('ans');if(cs.length<2||!cs.some(c=>c.cookie)){verdict=null;renderRes();el.innerHTML='<p class="hint">카드마다 쿠키 이름을 적으면 순위가 나와요.</p>';$('copy').hidden=true;return}
+  const cs=resCards(),el=$('ans');if(cs.length<2||!cs.some(c=>c.cookie)){verdict=null;renderRes();el.innerHTML='<p class="hint">카드마다 쿠키 이름을 적으면 순위가 나옵니다.</p>';$('copy').hidden=true;return}
   const F=cs.map(facts),ord=F.map((f,i)=>i).sort((a,b)=>before(F[a],F[b])||a-b),rank={};
   ord.forEach((i,n)=>rank[i]={n:n+1,why:n?behindB(F[i],F[ord[n-1]]):aheadB(F[i],F[ord[1]])});
   const flatAll=!!found&&F.every(f=>!f.good.length),none=flatAll&&F.every(f=>f.e),unsure=cs.some(c=>!c.cookie||!c.sure||c.grade===''),b=ord[0],out=[];
-  verdict=none&&rolls?{reroll:'세 카드 모두 시즌 가산, 좋은 버프, 좋은 쿠키가 없어요.',rank:{}}:{rank};
-  if(none&&rolls){if(unsure)out.push('잘못 읽은 카드가 있을 수 있으니, 다시 뽑기 전에 이름과 버프부터 확인해 주세요.');
-    out.push(`다시 뽑지 않는다면 ${cs[b].label} ${jo(F[b].name,'이','가')} 그나마 나아요. ${rank[b].why}`);
-    const l=F.find(f=>f.leg>=0);if(l)out.push(`다만 ${l.c.label}에 레전더리 보물 ${jo(l.legN,'이','가')} 있어요. 이 보물이 아까우면 그대로 골라도 돼요.`)}
-  else if(none)out.push('세 카드 모두 아쉽지만, 다시 뽑을 수 없으니 그중 나은 카드를 골랐어요.');
-  else if(flatAll&&rolls)out.push('쿠키 이름을 모르는 카드가 있어서, 다시 뽑는 게 나은지는 아직 알 수 없어요.');
-  if(F.some(f=>f.legN==='광휘의 곰젤리 인장'||f.c.treasures.includes('광휘의 곰젤리 인장')))out.push('곰젤리가 많은 맵이면 광휘의 곰젤리 인장이 1순위예요.');
+  verdict=none&&rolls?{reroll:'세 카드 모두 시즌 가산, 좋은 버프, 좋은 쿠키가 없습니다.',rank:{}}:{rank};
+  if(none&&rolls){if(unsure)out.push('잘못 읽은 카드가 있을 수 있으니, 다시 뽑기 전에 이름과 버프부터 확인해 주십시오.');
+    out.push(`다시 뽑지 않는다면 ${cs[b].label} ${jo(F[b].name,'이','가')} 그나마 낫습니다. ${rank[b].why}`);
+    const l=F.find(f=>f.leg>=0);if(l)out.push(`다만 ${l.c.label}에 레전더리 보물 ${jo(l.legN,'이','가')} 있습니다. 이 보물이 아까우면 그대로 골라도 됩니다.`)}
+  else if(none)out.push('세 카드 모두 아쉽지만, 다시 뽑을 수 없으니 그중 나은 카드를 골랐습니다.');
+  else if(flatAll&&rolls)out.push('쿠키 이름을 모르는 카드가 있어서, 다시 뽑는 게 나은지는 아직 알 수 없습니다.');
+  if(F.some(f=>f.legN==='광휘의 곰젤리 인장'||f.c.treasures.includes('광휘의 곰젤리 인장')))out.push('곰젤리가 많은 맵이면 광휘의 곰젤리 인장이 1순위입니다.');
   out.push(ord.map(i=>cardLines(F[i])).join('\n\n'));
   renderRes();el.classList.remove('empty');el.innerHTML=md(out.join('\n\n'));$('copy').hidden=false;
 }
@@ -1260,13 +1260,13 @@ const toAnswer=()=>{const o=document.querySelector('.out'),t=o.getBoundingClient
 function byHand(msg){found=blank();verdict=null;renderFound();decide();$('fix').open=true;if(msg)$('askStatus').textContent=msg;toAnswer()}
 async function run(){
   if(busy)return;$('askStatus').textContent='';
-  if(!imgs.length){if(picked.length>1){found=null;renderFound();decide();toAnswer()}else $('askStatus').textContent='캡처를 올리거나, 도감에서 비교할 쿠키를 둘 이상 골라 주세요.';return}
+  if(!imgs.length){if(picked.length>1){found=null;renderFound();decide();toAnswer()}else $('askStatus').textContent='캡처를 올리거나, 도감에서 비교할 쿠키를 둘 이상 골라 주십시오.';return}
   busy=true;const sig=ctrl={abort(){this.off=true},step:n=>$('ans').textContent=`카드를 읽는 중… (${n}/3)`};$('go').disabled=true;$('copy').hidden=true;
   try{verdict=null;found=null;renderFound();renderRes(3);$('ans').classList.remove('empty');$('ans').textContent='카드를 읽는 중…';$('fix').open=false;toAnswer();await rest(sig);
     const f=await recognize(sig);await rest(sig);
     if(f){found=f;renderFound();decide();renderRes(0,true)}
-    else byHand('카드 3장을 찾지 못했어요. 주자 선택 화면 전체가 나온 캡처를 올리거나, 아래에서 직접 적어 주세요.')}
-  catch(e){renderRes();if(sig.off){$('ans').textContent=''}else{$('ans').textContent='';byHand('캡처를 읽지 못했어요. 다시 올리거나 아래에서 직접 적어 주세요.')}}
+    else byHand('카드 3장을 찾지 못했습니다. 주자 선택 화면 전체가 나온 캡처를 올리거나, 아래에서 직접 적어 주십시오.')}
+  catch(e){renderRes();if(sig.off){$('ans').textContent=''}else{$('ans').textContent='';byHand('캡처를 읽지 못했습니다. 다시 올리거나 아래에서 직접 적어 주십시오.')}}
   busy=false;$('go').disabled=false;
   if(again){again=false;run()}
 }
@@ -1274,7 +1274,7 @@ $('go').onclick=()=>run();
 $('hand3').onclick=()=>{again=false;ctrl?.abort();byHand('')};
 $('rolls').onclick=e=>{const b=e.target.closest('button');if(!b)return;rolls=b.dataset.v==='1';for(const x of $('rolls').children)x.setAttribute('aria-pressed',x===b);if(found&&!busy)decide()};
 $('toEv').onclick=()=>{addEventListener('hashchange',()=>setTimeout(()=>$('evq').focus(),60),{once:true});document.querySelector('.tab[data-v=season]').click()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText([$('res').querySelector('.rw')?.innerText,$('ans').innerText].filter(Boolean).join('\n\n'));$('askStatus').textContent='복사했어요.'}catch{$('askStatus').textContent='복사하지 못했어요. 직접 선택해서 복사해 주세요.'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText([$('res').querySelector('.rw')?.innerText,$('ans').innerText].filter(Boolean).join('\n\n'));$('askStatus').textContent='복사했습니다.'}catch{$('askStatus').textContent='복사하지 못했습니다. 직접 선택해서 복사해 주십시오.'}};
 
 /* event finder: reads the notes of the season picked in the list, one event a line: title / condition / "choice" → result */
 function eventList(text=seasons[curSeason]?.text){
@@ -1356,7 +1356,7 @@ const part=x=>{const ev=[],kv=[];for(const l of x.l){const s=SHORT.lines[l];if(s
     const t=l.replace(/^[-•※]\s*/,''),k=t.match(/^([^:(]{1,14}):\s*(.+)$/);kv.push(k?{k:k[1],v:k[2]}:{k:'',v:t})}
   return {ev,kv,sub:x.sub,mix:MIX.test(x.t)}};
 const partHtml=x=>(x.sub?`<h3 class="sub">${esc(x.sub)}</h3>`:'')+(x.kv.length?`<dl class="kv evg">${x.kv.map(kvRow).join('')}</dl>`:'')+(x.ev.length?`<div class="evg${x.mix?' mix':''}">${x.ev.map(evCard).join('')}</div>`:'');
-function renderUpdates(){$('uSum').innerHTML=sections(common,'공통 규칙').filter(x=>UPD.test(x.t)).map(x=>partHtml(part({...x,sub:x.t.match(UPD)[1].trim()}))).join('')||'<p class="hint">아직 적힌 게임 업데이트가 없어요.</p>'}
+function renderUpdates(){$('uSum').innerHTML=sections(common,'공통 규칙').filter(x=>UPD.test(x.t)).map(x=>partHtml(part({...x,sub:x.t.match(UPD)[1].trim()}))).join('')||'<p class="hint">아직 적힌 게임 업데이트가 없습니다.</p>'}
 /* two cards share a row and end on the same line, so a row should hold cards of about the same height; a card with no match within 60px takes a whole row. Steps, quests and stamps keep their order. Where the order says nothing (events that come at random, combos, one event a cookie), cards are sorted by height first and the rows then follow the notes; two events of which the second names the first stay together. */
 const MIX=/^이벤트|조합 이벤트|^보너스|^쿠키(?:별)? 이벤트|선물 티켓/;
 /* l: card numbers in order. Returns rows [a,b] and wide rows [a], and the one card left over at the end */
@@ -1390,19 +1390,19 @@ function renderSeasonView(){
   renderUpdates();
   /* whose post the season text was written from: its own 출처 line, without the count of events and the note after it */
   const src=(seasons[selSeason]?.text||'').match(/^출처:\s*(.+)$/m)?.[1].split(/\.\s/)[0].replace(/,\s*\d+\/\d+(?=\))/,'').replace(/\.$/,'')||'';$('sSrc').textContent=src?' 참고: '+src:'';
-  if(src.includes('바이올렛 에버가든'))$('sSrc').innerHTML=' 쿠키런 공식 카페 <a href="https://m.cafe.naver.com/ca-fe/web/cafes/30058176/members/dyX1V8RBTCmbx4TeogRsDuVkRco2ZS1KuqnYQ89cIkA/articles" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">바이올렛 에버가든</a>님의 도움을 받았어요.';
+  if(src.includes('바이올렛 에버가든'))$('sSrc').innerHTML=' 쿠키런 공식 카페 <a href="https://m.cafe.naver.com/ca-fe/web/cafes/30058176/members/dyX1V8RBTCmbx4TeogRsDuVkRco2ZS1KuqnYQ89cIkA/articles" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">바이올렛 에버가든</a>님의 도움을 받았습니다.';
   const m=seasonTabs(),on=m.has(sTab)?sTab:[...m.keys()][0]||'';
   const P=new Map([...m].map(([k,l])=>[k,l.map(part)]));
   /* which run of this season it is, from the heading of its own text ([시즌 자료] … 시즌7); no number there, no label */
   const no=(seasons[selSeason]?.text||'').match(/^\[시즌 자료\][^\n]*?시즌\s*(\d+)/)?.[1];
   $('sTabs').innerHTML=(no?`<span class="sno">시즌 ${no}</span>`:'')+[...P].map(([k,l])=>{const n=l.reduce((a,x)=>a+x.ev.length,0);return `<button type="button" data-k="${esc(k)}" aria-pressed="${k===on}">${esc(k)}${n?`<span>${n}개</span>`:''}</button>`}).join('');
-  $('sBody').innerHTML=(P.get(on)||[]).map(partHtml).join('')||'<p class="hint">아직 적힌 시즌 정보가 없어요.</p>';pairRows();
+  $('sBody').innerHTML=(P.get(on)||[]).map(partHtml).join('')||'<p class="hint">아직 적힌 시즌 정보가 없습니다.</p>';pairRows();
 }
 $('sTabs').onclick=e=>{const b=e.target.closest('button');if(b){sTab=b.dataset.k;renderSeasonView();[...$('sTabs').children].find(x=>x.dataset.k===sTab)?.focus({preventScroll:true})}};
 $('sBody').onclick=$('evOut').onclick=$('uSum').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openDlg(b.dataset.id)};
 const evSeen={};
 function noEvent(q){const k=evKey(q),at=Object.entries(seasons).filter(([id,v])=>id!==selSeason&&(evSeen[id]||(evSeen[id]=eventList(v.text||'').map(e=>[evKey(e.title),evKey(e.cond.join(' '))]))).some(([t,c])=>t.includes(k)||k.length>1&&c.includes(k)));
-  return `<div class="noev" role="status"><b>${esc(seasons[selSeason]?.name||'이 시즌')}에는 없는 이벤트예요</b><p>${at.length?'다른 시즌에서 찾았어요. 눌러서 바로 볼 수 있어요.':'다른 시즌에도 없어요. 제목을 더 짧게 적어 보세요.'}</p><div class="row">${at.map(([id,v])=>`<button type="button" class="btn" data-go="${esc(id)}">${esc(v.name)}</button>`).join('')}<button type="button" class="btn alt" data-clear>검색 지우기</button></div></div>`}
+  return `<div class="noev" role="status"><b>${esc(seasons[selSeason]?.name||'이 시즌')}에는 없는 이벤트입니다</b><p>${at.length?'다른 시즌에서 찾았습니다. 눌러서 바로 볼 수 있습니다.':'다른 시즌에도 없습니다. 제목을 더 짧게 적어 보십시오.'}</p><div class="row">${at.map(([id,v])=>`<button type="button" class="btn" data-go="${esc(id)}">${esc(v.name)}</button>`).join('')}<button type="button" class="btn alt" data-clear>검색 지우기</button></div></div>`}
 $('evOut').addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-clear]');if(!b)return;if(b.dataset.go){sTab='';selSeason=b.dataset.go;renderSeasons()}else{$('evq').value='';renderEvents();$('evq').focus()}});
 function renderEvents(){
   const q=$('evq').value.trim(),on=!!evKey(q),l=findEvents(q);
@@ -1423,13 +1423,13 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
 /* load */
 (async()=>{
   $('dexStatus').textContent='도감 불러오는 중…';
-  try{D=await (await fetch('data.json?v=11')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>ORD(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했어요.';return}
+  try{D=await (await fetch('data.json?v=11')).json();D.forEach((r,i)=>{r.bi=i;r.si=r.si??i});const tr=r=>r.type==='treasure'?1:0,rk=r=>ORD(r.rarity);D.sort((a,b)=>tr(a)-tr(b)||rk(b)-rk(a)||(a.name<b.name?-1:a.name>b.name?1:0))}catch{$('dexStatus').textContent='도감을 불러오지 못했습니다.';return}
   for(const r of D)byId[r.id]=r;
   fetch('hue.json?v=10').then(r=>r.json()).then(h=>{HUE=h;renderDex()}).catch(()=>{});
   fetch('ability.json?v=20').then(r=>r.json()).then(a=>{AB=a.items||{};abDate=a.date||'';renderDex();renderChanges()}).catch(()=>{}).finally(()=>{renderArt();dataIn()});
   $('allNames').innerHTML=D.map(r=>`<option value="${esc(r.name)}">`).join('');
   renderDex();renderChanges();renderPicked();
-  {const C=[['1번','용사',''],['2번','레몬','레어'],['3번','무화과','커먼']];$('demo').innerHTML='<h3>이렇게 나와요 (예시)</h3><div class="rh" style="--n:3">'+C.map(([l,n,g],i)=>`<div class="rc${i===1?' win':''}">${i===1?CROWN:''}<small>${l}</small>${face(byName(n),96)}<b>${n}</b>${g?`<span class="bf bf${GR.indexOf(g)}">${g} 버프</span>`:''}<span class="rk">${[3,1,2][i]}순위</span></div>`).join('')+'</div><p class="rw">레몬! 버프 등급이 가장 높아요.</p>'}
+  {const C=[['1번','용사',''],['2번','레몬','레어'],['3번','무화과','커먼']];$('demo').innerHTML='<h3>이렇게 나옵니다 (예시)</h3><div class="rh" style="--n:3">'+C.map(([l,n,g],i)=>`<div class="rc${i===1?' win':''}">${i===1?CROWN:''}<small>${l}</small>${face(byName(n),96)}<b>${n}</b>${g?`<span class="bf bf${GR.indexOf(g)}">${g} 버프</span>`:''}<span class="rk">${[3,1,2][i]}순위</span></div>`).join('')+'</div><p class="rw">레몬! 버프 등급이 가장 높습니다.</p>'}
   loadSkins().then(()=>{const g=SGRADES.filter(g=>SK.list.some(s=>s.g===g));$('fs').innerHTML=[['','모든 등급'],...g.map(x=>[x,x])].map(([v,t],i)=>`<button data-v="${v}" aria-pressed="${!i}">${t}</button>`).join('');
     $('fk').innerHTML='<button data-v="" aria-pressed="true">한정 전체 <small></small></button>'+KINDS.map((k,i)=>`<button data-v="${i}" aria-pressed="false">${kindIn(i)} <small></small></button>`).join('');renderDex()});
   try{
@@ -1438,11 +1438,11 @@ $('sList').onclick=e=>{const b=e.target.closest('button');if(b){sTab='';selSeaso
     $('common').innerHTML=md(common);renderSeasons();
     renderDex();renderChanges();renderPicks();
   }catch{
-    $('sBody').innerHTML='<p class="hint">시즌 정보를 불러오지 못했어요.</p>';$('picks').innerHTML='<p class="hint">추천 목록을 불러오지 못했어요.</p>';
+    $('sBody').innerHTML='<p class="hint">시즌 정보를 불러오지 못했습니다.</p>';$('picks').innerHTML='<p class="hint">추천 목록을 불러오지 못했습니다.</p>';
   }
   dataIn();
 /* tells a visitor who still has an older page open that a new one is out. version.json holds the build's mark; asked for when the page is looked at again and every five minutes while it is in view */
-(()=>{const mine='dbbb3d54e09e';let last=Date.now(),no='';const bar=$('fresh');
+(()=>{const mine='d8bad5ad0271';let last=Date.now(),no='';const bar=$('fresh');
 const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();
   try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();if(v&&v!==no)bar.hidden=v===mine;bar.dataset.v=v||''}catch(e){}};
 $('freshGo').onclick=()=>location.reload();$('freshNo').onclick=()=>{no=bar.dataset.v;bar.hidden=true};

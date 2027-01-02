@@ -3,7 +3,7 @@
 시즌 정보, 추천 쿠키, 보물 팁(guide.json)은 원본 사이트 저장소에만 있다. 그 내용을 내보낸 notes.jsonl, meta.jsonl, seasons.jsonl이 든 폴더를 주면 새로 만들고, 안 주면 지금 web/guide.json을 그대로 쓴다.
 추천 기준과 시즌 조합 이벤트는 judge.js, 카드 찾기는 find.js와 scan.js, 그림 비교는 rank.js, 그 안의 무거운 계산은 fast.js와 fast.wat, 버프 읽기는 buff.js."""
 import base64,hashlib,json,re,shutil,sys,pathlib
-import read_only
+import read_only,tone
 here=pathlib.Path(__file__).resolve().parent;root=here.parent.parent;src,out=root/'original',root/'web'
 guide=json.dumps(read_only.guide(sys.argv[1]),ensure_ascii=False,indent=1) if len(sys.argv)>1 else (out/'guide.json').read_text('utf-8')
 if out.exists():shutil.rmtree(out)
@@ -115,6 +115,7 @@ r('</main>','''</main>
 <div id="fresh" role="status" hidden><span>새 버전이 나왔어요. 새로고침해 주세요.</span><button class="btn" id="freshGo">새로고침</button><button class="btn alt" id="freshNo" aria-label="안내 닫기">닫기</button></div>''')
 r('#rolls{margin-bottom:4px}','#fresh{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--card);color:var(--ink);border:3px solid var(--yel);font-weight:700;box-shadow:0 6px 24px #0006}#fresh[hidden]{display:none}#fresh span{flex:1;word-break:keep-all}#fresh .btn{flex:none;padding-inline:14px}\n#rolls{margin-bottom:4px}')
 i=s.rindex('})();');s=s[:i]+J('fresh.js')+s[i:]
+s=tone.formal(s);assert not tone.left(s),tone.left(s)
 [shutil.copy(here/f,out/f) for f in('bufficon.webp','bonus.webp','icon.png','og.jpg')]
 h=hashlib.sha256(s.encode())
 for f in sorted(p for p in out.rglob('*') if p.is_file()):h.update(f.relative_to(out).as_posix().encode()+f.read_bytes())
