@@ -10,7 +10,7 @@ const EVENTS={season:'snowbell',list:[
 function eventsOf(c){if(EVENTS.season!==curSeason)return [];const e=byName(c.cookie)?.name,t=c.treasures.map(n=>byName(n)?.name).filter(Boolean);
   return EVENTS.list.filter(v=>(!v.c||v.c===e)&&(!v.has||t.includes(v.has))&&(!v.any||v.any.some(n=>t.includes(n)))&&(!v.two||v.two.every(n=>t.includes(n))))}
 /* the buff's effect is named in what the cookie (or the pet on the card) does. sure: pairs the site owner named */
-const SYN=['거대화','곰젤리','코인','생명물약','보너스타임','보호막','점프'].map(k=>[k,new RegExp(k),new RegExp(k)]).concat([['광속질주',/광속질주/,/광속질주/],['장애물 파괴',/장애물파괴/,/장애물[^.,]*(부수|부숨|부서|파괴)|파괴 ?점수/]]),SYN_SURE={'광속질주':['레몬','용사','전기장어']};
+const SYN=['거대화','곰젤리','코인','생명물약','보너스타임','보호막','점프'].map(k=>[k,new RegExp(k),new RegExp(k)]).concat([['광속질주',/광속질주/,/광속질주/],['장애물 파괴',/장애물파괴/,/장애물[^.,]*(부수|부숨|부서|파괴)|파괴 ?점수/]]),SYN_SURE={'보너스타임':['레몬','용사'],'광속질주':['레몬','용사','전기장어']};
 /* the skull in a buff box is a penalty, not a buff */
 const debuff=c=>/디버프|충돌 ?피해|해골/.test(String(c.buff||''))?'충돌 피해 증가':'';
 function synergy(c){const e=byName(c.cookie),a=e&&AB[e.id],b=flat((c.buffs||[]).filter(n=>n!==SKULL).join(','));if(!e||!b||c.grade==='없음')return {};
