@@ -81,7 +81,7 @@
 |---|---|
 | 쿠키런 글꼴 | 데브시스터즈에서 제작한 [쿠키런 글꼴](https://www.cookierunfont.com). 글꼴 라이선스를 따릅니다. |
 | 나눔스퀘어 네오 | 네이버에서 제작한 글꼴. SIL Open Font License 1.1 |
-| 추천 쿠키와 시즌 정보 | 공식 카페 이용자들이 정리한 글을 참고했습니다. 추천 쿠키의 출처는 해당 탭에 적어 두었습니다. |
+| 추천 쿠키와 시즌 정보 | 공식 카페 이용자들이 정리한 글을 참고했습니다. 추천 쿠키는 '뉴비를 위한 육성 추천 에픽 쿠키들'(아쉬움 님, 2026.07.30)에서 시작해 웹 버전에서 따로 고쳤습니다. |
 
 ## 업데이트하기
 
@@ -106,7 +106,8 @@ flowchart LR
 | 능력, 출시일, 버프와 너프 | `original/ability.json` |
 | 새 스킨 | `ALL/`의 스킨 폴더에 그림을 넣고 `tools/build_skin.py` 실행. 출시일은 `data/skin_dates.json`, 파일 이름에 없는 펫 스킨의 한정 표시는 `data/pet_limited.json`. 끝나면 `tools/build_cut.py` 실행 |
 | 웹 버전의 화면, 인식, 추천 규칙 | `tools/web/`을 고친 뒤 `python3 tools/web/build_web.py` 실행. 시즌이 바뀌면 `tools/web/judge.js`의 `EVENTS`도 새로 적음 |
-| 시즌 정보, 추천 쿠키, 보물 팁 | 원본 사이트에서 수정하고 저장소를 내보낸 뒤 `python3 tools/web/build_web.py <내보낸 폴더>` 실행. `web/guide.json`으로 들어감 |
+| 추천 쿠키 | `tools/web/picks.json`을 고친 뒤 `python3 tools/web/build_web.py` 실행. `"sort": "date"`인 순위는 최근 상향·출시 순으로 저절로 정렬됨 |
+| 시즌 정보, 보물 팁 | 원본 사이트에서 수정하고 저장소를 내보낸 뒤 `python3 tools/web/build_web.py <내보낸 폴더>` 실행. `web/guide.json`으로 들어감 |
 
 패치노트를 반영하는 자세한 순서는 [`data/ability/업데이트_절차.md`](data/ability/업데이트_절차.md)에 있습니다.
 
